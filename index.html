@@ -1,465 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <title>ericka mae tyndall // mini tinfish</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="description" content="Ericka Mae Tyndall — IT student, cybersecurity enthusiast, builder."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Ericka Mae Tyndall — Information Technology &amp; Cybersecurity</title>
+  <meta name="description" content="Ericka Mae Tyndall (mini tinfish) — Information Technology student at Augusta University pursuing cybersecurity, governance, risk and compliance.">
+  <meta name="theme-color" content="#191612">
+  <meta name="color-scheme" content="dark">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/unifraktur-maguntia-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/im-fell-english-sc-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="shell">
-
-  <!-- HERO -->
-  <header class="hero" id="top">
-    <div class="hero-left">
-      <div class="hero-stars" aria-hidden="true">* &#9671; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * _</div>
-
-      <div class="figlet">
-        <span class="fig-first">ericka mae</span>
-        <span class="fig-last">tyndall</span>
-        <span class="fig-row2">
-          <span class="fig-aka">aka</span>
-          <span class="fig-alias">mini tinfish</span>
+  <!-- ===================================================== HEADER ===== -->
+  <header class="site-header" data-site-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top">
+        <img class="brand__emblem" src="assets/img/brand/emblem-tinfish-160.webp" width="160" height="75" alt="">
+        <span class="brand__text">
+          <span class="brand__name">Ericka Mae Tyndall</span>
+          <span class="brand__alias">mini tinfish</span>
         </span>
-      </div>
+      </a>
 
-      <p class="hero-bio">
-        is an <span class="hl">IT student &amp; cybersecurity enthusiast</span> at Augusta University,<br/>
-        building systems that are <span class="hl">secure, functional, and make sense for real people.</span>
-        <br/><br/>
-        <span class="dim">VP of Girls Who Code &middot; WiCyS &middot; ACM &middot; ZTA</span><br/>
-        <span class="dim">continuing into Augusta University's MS in Information Security Management</span>
-      </p>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden data-nav-toggle>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
 
-      <nav class="nav-bar" role="navigation" aria-label="Section navigation">
-        <button class="nav-btn active" data-panel="projects">Projects</button>
-        <button class="nav-btn" data-panel="about">About</button>
-        <button class="nav-btn" data-panel="coursework">Coursework</button>
-        <button class="nav-btn" data-panel="experience">Experience</button>
-        <button class="nav-btn" data-panel="gallery">Gallery</button>
-        <button class="nav-btn" data-panel="contact">Contact</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list" role="list">
+          <li><a class="site-nav__link" href="#about">About</a></li>
+          <li><a class="site-nav__link" href="#experience">Experience</a></li>
+          <li><a class="site-nav__link" href="#projects">Projects</a></li>
+          <li><a class="site-nav__link" href="#beyond">Beyond the Desk</a></li>
+          <li><a class="site-nav__link" href="#contact">Contact</a></li>
+          <li class="site-nav__resume">
+            <a class="button button--primary button--small" href="resume_ericka.pdf" target="_blank" rel="noopener">
+              Résumé<span class="visually-hidden"> (PDF, opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
       </nav>
-
-      <p class="prompt-hint" aria-hidden="true">
-        [<span>&#8592; &#8594;</span> arrow keys &middot; <span>click</span> to select]<span class="cursor"></span>
-      </p>
     </div>
   </header>
 
-  <hr class="divider"/>
+  <main id="main">
 
-  <!-- CONTENT PANELS -->
-  <main class="content" id="content">
+    <!-- ================================================ I. THE STUDY ===== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__room" aria-hidden="true"></div>
+      <div class="hero__wainscot" aria-hidden="true"></div>
 
-    <!-- PROJECTS -->
-    <section id="panel-projects" class="panel active" aria-label="Projects">
-      <div class="section-header"><h2>// projects</h2></div>
-      <div class="project-grid">
+      <div class="cornice cornice--slim hero__crown" aria-hidden="true"><div class="frieze"></div></div>
 
-        <article class="project-card">
-          <div class="pc-top"><h3>Web Vulnerability Scanner</h3><span class="pc-year">2026</span></div>
-          <div class="pc-type">Security &middot; CLI</div>
-          <p>Modular Python scanner for common web vulnerabilities — open redirects, reflected XSS, SSRF, JWT misconfigurations, sensitive file exposure, and missing security headers.</p>
-          <div class="pc-tags"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">Security</span></div>
-          <a class="pc-link" href="https://github.com/mini-tinfish/vulnscan" target="_blank" rel="noopener">&#8594; github</a>
-        </article>
-
-        <article class="project-card">
-          <div class="pc-top"><h3>Windows Process Monitor</h3><span class="pc-year">2026</span></div>
-          <div class="pc-type">Security &middot; Automation</div>
-          <p>Watches running processes and fires desktop alerts for suspicious activity — high CPU hogs, memory gluttons, or unknown processes not on your whitelist.</p>
-          <div class="pc-tags"><span class="tag">Python</span><span class="tag">psutil</span><span class="tag">Windows</span></div>
-          <a class="pc-link" href="https://github.com/mini-tinfish/procmon" target="_blank" rel="noopener">&#8594; github</a>
-        </article>
-
-        <article class="project-card">
-          <div class="pc-top"><h3>Pomodoro Focus Timer</h3><span class="pc-year">2026</span></div>
-          <div class="pc-type">Desktop App</div>
-          <p>Cozy productivity app with an animated sailor frog mascot. The frog reacts to your session state — focused during work, sipping tea on breaks, cheering on completion.</p>
-          <div class="pc-tags"><span class="tag">C#</span><span class="tag">.NET 6</span><span class="tag">WinForms</span></div>
-          <a class="pc-link" href="https://github.com/mini-tinfish/frogfocus" target="_blank" rel="noopener">&#8594; github</a>
-        </article>
-
-        <article class="project-card">
-          <div class="pc-top"><h3>Cursed Cup Cafe</h3><span class="pc-year">2026</span></div>
-          <div class="pc-type">Terminal Game &middot; Python</div>
-          <p>A cozy monster cafe terminal game. Serve spooky customers, earn gold, unlock menu items, and survive running a cafe for the undead. Zero external dependencies.</p>
-          <div class="pc-tags"><span class="tag">Python</span><span class="tag">CLI</span><span class="tag">Game</span></div>
-          <a class="pc-link" href="https://github.com/mini-tinfish/monstercafe" target="_blank" rel="noopener">&#8594; github</a>
-        </article>
-
-        <article class="project-card">
-          <div class="pc-top"><h3>Dungeon Crawler Roguelike</h3><span class="pc-year">2026</span></div>
-          <div class="pc-type">Terminal Game &middot; Rust</div>
-          <p>Classic fantasy roguelike in your terminal. Procedurally generated dungeons, FOV lighting, turn-based combat, 6 enemy types scaling per floor. First Rust project.</p>
-          <div class="pc-tags"><span class="tag">Rust</span><span class="tag">crossterm</span><span class="tag">Game</span></div>
-          <a class="pc-link" href="https://github.com/mini-tinfish/dungeonrs" target="_blank" rel="noopener">&#8594; github</a>
-        </article>
-
-        <article class="project-card">
-          <div class="pc-top"><h3>File Sorting Automation</h3><span class="pc-year">2025</span></div>
-          <div class="pc-type">Automation &middot; Python</div>
-          <p>Python script that automatically organizes files into folders by type. Includes user confirmation prompts and built-in error handling to prevent accidental data loss.</p>
-          <div class="pc-tags"><span class="tag">Python</span><span class="tag">OS Module</span><span class="tag">Automation</span></div>
-          <a class="pc-link" href="https://github.com/mini-tinfish/file-sorting" target="_blank" rel="noopener">&#8594; github</a>
-        </article>
-
+      <div class="hero__frame" aria-hidden="true">
+        <div class="frieze-v hero__border hero__border--l"></div>
+        <div class="frieze-v hero__border hero__border--r"></div>
       </div>
-      <div class="panel-footer">
-        <a href="archive.html" class="archive-link">view full project archive <span>&#8594;</span></a>
+
+      <div class="wrap hero__inner">
+        <div class="titlepage">
+          <p class="titlepage__kicker">
+            <span class="fleuron fleuron--turned-back" aria-hidden="true"></span>
+            Being the professional chronicle &amp; curiosities of
+          </p>
+
+          <h1 class="titlepage__name" id="hero-title">
+            <span class="titlepage__line gilt">Ericka Mae</span>
+            <span class="titlepage__line titlepage__line--last gilt">Tyndall</span>
+          </h1>
+
+          <div class="swash titlepage__swash" aria-hidden="true"></div>
+
+          <p class="titlepage__alias">
+            <span class="titlepage__alias-label">otherwise known as</span>
+            <span class="titlepage__alias-name">mini tinfish</span>
+          </p>
+
+          <p class="titlepage__field">
+            <span class="fleuron fleuron--turned-back" aria-hidden="true"></span>
+            <span>Information Technology &amp; Cybersecurity</span>
+            <span class="fleuron fleuron--turned" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero__lede illuminated">
+            An Information Technology student and cybersecurity enthusiast at Augusta University,
+            building systems that are secure, functional, and make sense for real people.
+          </p>
+
+          <div class="hero__actions">
+            <a class="button button--primary" href="resume_ericka.pdf" target="_blank" rel="noopener">
+              View Résumé<span class="visually-hidden"> (PDF, opens in a new tab)</span>
+            </a>
+            <a class="button button--secondary" href="https://github.com/mini-tinfish" target="_blank" rel="noopener">
+              GitHub<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a class="button button--secondary" href="https://www.linkedin.com/in/ericka-mae-tyndall/" target="_blank" rel="noopener">
+              LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="alcove">
+          <div class="alcove__arch" aria-hidden="true"></div>
+          <span class="alcove__keystone" aria-hidden="true"></span>
+
+          <div class="portrait">
+            <div class="portrait__frame">
+              <svg class="portrait__cords" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <line x1="50" y1="0" x2="23" y2="100"/>
+                <line x1="50" y1="0" x2="77" y2="100"/>
+              </svg>
+              <span class="portrait__hook" aria-hidden="true"></span>
+
+              <div class="portrait__photo">
+                <img src="assets/img/portraits/hero-portrait-640.webp"
+                     srcset="assets/img/portraits/hero-portrait-640.webp 640w,
+                             assets/img/portraits/hero-portrait-1000.webp 1000w"
+                     sizes="(max-width: 52em) 60vw, 20rem"
+                     width="640" height="800"
+                     alt="Portrait of Ericka Mae Tyndall, smiling, with long dark hair, wearing a black blazer over a striped shirt.">
+              </div>
+
+              <img class="portrait__gilt"
+                   src="assets/img/ornaments/frame-gilt-700.webp"
+                   srcset="assets/img/ornaments/frame-gilt-700.webp 700w,
+                           assets/img/ornaments/frame-gilt-1100.webp 1100w"
+                   sizes="(max-width: 52em) 80vw, 25rem"
+                   width="700" height="875" alt="">
+            </div>
+            <p class="portrait__plaque" aria-hidden="true">E. M. Tyndall</p>
+          </div>
+
+          <p class="marginal-note alcove__note" aria-hidden="true">a likeness of the author</p>
+        </div>
+
+        <dl class="particulars">
+          <div class="particulars__row">
+            <dt>Currently</dt>
+            <dd><strong>GRC Cyber Defense Student Assistant, Student Lead</strong> · Augusta University</dd>
+          </div>
+          <div class="particulars__row">
+            <dt>Studying</dt>
+            <dd><strong>B.S. Information Technology</strong>, minor in Business Administration · expected May 2027</dd>
+          </div>
+          <div class="particulars__row">
+            <dt>Leading</dt>
+            <dd><strong>Vice President</strong>, Girls Who Code · <strong>Executive of Marketing</strong>, AU JagHacks</dd>
+          </div>
+        </dl>
+
+        <p class="titlepage__imprint" aria-hidden="true">In the year MMXXVI</p>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="panel-about" class="panel" aria-label="About">
-      <div class="section-header"><h2>// about</h2></div>
-      <div class="about-grid">
-        <div class="about-col">
-          <div class="about-block">
-            <h4 class="block-label">who</h4>
-            <p>I'm an Information Technology student at Augusta University interested in cybersecurity and the systems that keep technology reliable and secure. I enjoy working at the intersection of <strong>design</strong>, <strong>functionality</strong>, and <strong>security</strong> — where technical solutions still have to make sense for real people.</p>
-            <p>I'm pursuing a B.S. in IT with a minor in Business Administration and plan to continue into Augusta University's MS in Information Security Management.</p>
-            <p>Outside of tech:
-              <span class="hobby" tabindex="0">bookworm<span class="hobby-tip">Read 11 books in a single month one summer.</span></span>,
-              <span class="hobby" tabindex="0">flute player<span class="hobby-tip">7 years of lessons. Placed 3rd chair in District Band. Reached the second audition round for All-State three times — still haven't cracked it yet &#128148;</span></span>,
-              <span class="hobby" tabindex="0">Animal Crossing fisher and bug catcher<span class="hobby-tip">9 million bells in my ABD. Completed the entire museum in the same save file.</span></span>, and
-              <span class="hobby" tabindex="0">baker<span class="hobby-tip">Made ~200 cookies by myself over 2 days for Christmas cookie package deliveries.</span></span>.
-            </p>
-          </div>
+    <!-- ========================== Transition: full-width carved frieze ===== -->
+    <div class="transition cornice" aria-hidden="true"><div class="frieze"></div></div>
 
-          <div class="about-block">
-            <h4 class="block-label">Why "mini tinfish"?</h4>
-            <p class="about-subhead">A small story behind the name I use across my projects, posts, and creative work.</p>
-            <p>The name mini tinfish comes from a few small things in my life that ended up meaning a lot to me.</p>
-            <p>The "tin" comes partly from my dad's old gamer tag, Tinrail, which itself comes from the beginning of our last name, Tyndall. Growing up around that made the name feel special to me, and I liked the idea of carrying a piece of that forward. It also happens to fit another small interest of mine — I have a bit of a fixation on trying and collecting different kinds of gourmet tinned fish, which makes the name feel even more personal.</p>
-            <p>The "mini" comes from a nickname given to me by a close friend who is about ten years older than I am. She is someone I have always looked up to and who has been like a big sister to me. At one point she jokingly said my Korean name would be Minji, and over time that turned into "mini." The nickname stuck, and it felt right to keep it.</p>
-            <p>Because of that, both parts of the name quietly honor people who have shaped my life. Mini tinfish is the name I use for the space where I document my journey through technology, learning, creativity, and the things I enjoy along the way.</p>
-          </div>
-        </div>
+    <!-- ==================================== II. PROFESSIONAL CHRONICLE ===== -->
+    <section class="chapter chapter--chronicle" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="desk">
+          <header class="chapter-head">
+            <span class="roundel" aria-hidden="true">II</span>
+            <div>
+              <p class="kicker">
+                <span>Chapter the Second</span>
+                <span class="fleuron fleuron--turned" aria-hidden="true"></span>
+                <span class="kicker__plain">Experience</span>
+              </p>
+              <h2 class="chapter-head__title gilt" id="experience-title">The Professional Chronicle</h2>
+              <div class="swash" aria-hidden="true"></div>
+            </div>
+          </header>
 
-        <div class="about-col">
-          <div class="about-block">
-            <h4 class="block-label">currently involved</h4>
-            <div class="tag-cloud">
-              <span class="tag tag--accent">VP @ Girls Who Code AU</span>
-              <span class="tag tag--accent">Women in CyberSecurity</span>
-              <span class="tag tag--accent">ACM Cybersecurity Branch</span>
-              <span class="tag tag--accent">Zeta Tau Alpha</span>
-              <span class="tag tag--accent">Web Dev Intern @ Creative Recovery LA</span>
-            </div>
-          </div>
-          <div class="about-block">
-            <h4 class="block-label">tech stack</h4>
-            <div class="tag-cloud">
-              <span class="tag">Python</span><span class="tag">C#</span><span class="tag">Rust</span>
-              <span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Bash</span>
-              <span class="tag">PowerShell</span><span class="tag">Kali Linux</span><span class="tag">Ubuntu</span>
-              <span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">Splunk</span>
-              <span class="tag">Git</span><span class="tag">VS Code</span>
-            </div>
-          </div>
-          <div class="about-block">
-            <h4 class="block-label">interests</h4>
-            <div class="tag-cloud">
-              <span class="tag">Governance, Risk &amp; Compliance</span>
-              <span class="tag">Network Security</span>
-              <span class="tag">Threat Analysis</span>
-              <span class="tag">Security Operations</span>
-              <span class="tag">Automation</span>
-              <span class="tag">Web Development</span>
-              <span class="tag">CTF Challenges</span>
+          <div class="chronicle">
+            <article class="post" aria-labelledby="post-grc-title">
+              <p class="post__dates"><time datetime="2026-01">January 2026</time> – Present</p>
+              <h3 class="post__title" id="post-grc-title">GRC Cyber Defense Student Assistant</h3>
+              <p class="post__rank">Student Lead</p>
+              <p class="post__org">Augusta University</p>
+              <p class="post__summary illuminated">
+                Supporting cybersecurity awareness, security policy, risk management, and compliance
+                activities, and developing GRC reporting automation using Excel, VBA, and PowerPoint.
+              </p>
+            </article>
+
+            <div class="chronicle__ledger">
+              <img class="marginalia marginalia--dragon"
+                   src="assets/img/vignettes/vignette-medieval-400.webp"
+                   srcset="assets/img/vignettes/vignette-medieval-400.webp 400w,
+                           assets/img/vignettes/vignette-medieval-800.webp 800w"
+                   sizes="16.5rem" width="400" height="267" alt="" loading="lazy">
+
+              <div class="ledger">
+                <p class="ledger__caption" aria-hidden="true"><span>Entries of record</span><span>Tally</span></p>
+                <dl class="ledger__list">
+                  <div class="ledger__row">
+                    <dt class="ledger__entry">Security Risk Reviews conducted</dt>
+                    <dd class="ledger__tally gilt">80<span class="ledger__plus">+</span></dd>
+                  </div>
+                  <div class="ledger__row">
+                    <dt class="ledger__entry">Standard Device Configuration Exception to Policy memos drafted and reviewed</dt>
+                    <dd class="ledger__tally gilt">20<span class="ledger__plus">+</span></dd>
+                  </div>
+                  <div class="ledger__row">
+                    <dt class="ledger__entry">Security Operations Center tours delivered</dt>
+                    <dd class="ledger__tally gilt">15<span class="ledger__plus">+</span></dd>
+                  </div>
+                </dl>
+                <p class="ledger__note">As GRC Cyber Defense Student Assistant, Augusta University.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- COURSEWORK -->
-    <section id="panel-coursework" class="panel" aria-label="Coursework">
-      <div class="section-header"><h2>// coursework</h2></div>
-      <p class="panel-intro">Relevant completed and in-progress coursework at Augusta University.</p>
-      <div class="course-grid">
+    <!-- ======================= Transition: a shelf of leather spines ===== -->
+    <div class="bookshelf" aria-hidden="true"></div>
 
-        <div class="course-card">
-          <div class="course-top"><h3>Networking &amp; Cyber Security</h3><span class="course-badge">Security</span></div>
-          <p>Core networking concepts applied to cybersecurity — protocols, vulnerabilities, defense strategies, and hands-on security fundamentals. (CYBR 2600)</p>
-          <div class="pc-tags"><span class="tag">Networking</span><span class="tag">Cybersecurity</span><span class="tag">Protocols</span></div>
-        </div>
+    <!-- ========================================= III. SELECTED WORKS ===== -->
+    <section class="chapter chapter--works tracery" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="works-head">
+          <span class="roundel" aria-hidden="true">III</span>
+          <p class="kicker">
+            <span>Chapter the Third</span>
+            <span class="fleuron fleuron--turned" aria-hidden="true"></span>
+            <span class="kicker__plain">Projects</span>
+          </p>
+          <h2 class="works-head__title" id="projects-title">
+            <span class="fleuron fleuron--turned-back" aria-hidden="true"></span>
+            Selected Works
+            <span class="fleuron fleuron--turned" aria-hidden="true"></span>
+          </h2>
+          <div class="swash" aria-hidden="true"></div>
+        </header>
 
-        <div class="course-card">
-          <div class="course-top"><h3>Security+ Bootcamp</h3><span class="course-badge">Security</span></div>
-          <p>Intensive prep course covering CompTIA Security+ exam domains including threats, cryptography, identity management, and risk management. In progress. (CSCI 4950)</p>
-          <div class="pc-tags"><span class="tag">CompTIA</span><span class="tag">Risk Management</span><span class="tag">Cryptography</span></div>
-        </div>
+        <ol class="works" role="list">
+          <li class="work work--a">
+            <figure class="work__plate plate">
+              <div class="plate__mount plate__mount--forthcoming">
+                <p class="plate__label">Plate I</p>
+                <p class="plate__note">Screenshot forthcoming</p>
+              </div>
+              <figcaption class="plate__caption"><span class="sc">Plate I.</span> GRC Reporting Automation Dashboard</figcaption>
+            </figure>
+            <div class="work__text">
+              <span class="work__numeral" aria-hidden="true">i</span>
+              <p class="work__kind">Governance, Risk &amp; Compliance</p>
+              <h3 class="work__title">GRC Reporting Automation Dashboard</h3>
+              <p class="work__materials"><span class="work__materials-label">Materials</span>Excel · VBA · PowerPoint</p>
+              <p class="draft-note">Full description and links to be supplied.</p>
+            </div>
+          </li>
 
-        <div class="course-card">
-          <div class="course-top"><h3>Scripting &amp; Automation</h3><span class="course-badge">Development</span></div>
-          <p>Writing scripts to automate system tasks, manage files, and streamline workflows. Focus on practical scripting for real IT environments. (AIST 2120)</p>
-          <div class="pc-tags"><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">Automation</span></div>
-        </div>
+          <li class="work work--b">
+            <div class="work__text">
+              <span class="work__numeral" aria-hidden="true">ii</span>
+              <h3 class="work__title">StudySync AI</h3>
+              <p class="draft-note">Description, materials and links to be supplied.</p>
+            </div>
+            <figure class="work__plate plate">
+              <div class="plate__mount plate__mount--forthcoming">
+                <p class="plate__label">Plate II</p>
+                <p class="plate__note">Screenshot forthcoming</p>
+              </div>
+              <figcaption class="plate__caption"><span class="sc">Plate II.</span> StudySync AI</figcaption>
+            </figure>
+          </li>
 
-        <div class="course-card">
-          <div class="course-top"><h3>Principles of Computer Programming I &amp; II</h3><span class="course-badge">Development</span></div>
-          <p>Foundational and intermediate programming — data structures, algorithms, OOP, and problem-solving applied across languages. (CSCI 1301 / 1302)</p>
-          <div class="pc-tags"><span class="tag">Java</span><span class="tag">OOP</span><span class="tag">Data Structures</span></div>
-        </div>
+          <li class="work work--c">
+            <figure class="work__plate plate">
+              <div class="plate__mount plate__mount--forthcoming">
+                <p class="plate__label">Plate III</p>
+                <p class="plate__note">Screenshot forthcoming</p>
+              </div>
+              <figcaption class="plate__caption"><span class="sc">Plate III.</span> Uvie</figcaption>
+            </figure>
+            <div class="work__text">
+              <span class="work__numeral" aria-hidden="true">iii</span>
+              <p class="work__kind">Hackathon project</p>
+              <h3 class="work__title">Uvie</h3>
+              <p class="draft-note">Description, materials and links to be supplied.</p>
+            </div>
+            <div class="work__seal seal">
+              <p class="seal__title">Best Design</p>
+              <p class="seal__detail">VandyHacks XII</p>
+            </div>
+          </li>
+        </ol>
 
-        <div class="course-card">
-          <div class="course-top"><h3>Internet Programming</h3><span class="course-badge">Web</span></div>
-          <p>Building dynamic web applications — server-side logic, APIs, and full-stack web development concepts. (CSCI 3600)</p>
-          <div class="pc-tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">APIs</span></div>
-        </div>
-
-        <div class="course-card">
-          <div class="course-top"><h3>Intro to Web Development</h3><span class="course-badge">Web</span></div>
-          <p>Semantic HTML, CSS layouts, responsive design, and JavaScript fundamentals for building accessible, well-structured websites. (AIST 2220)</p>
-          <div class="pc-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-        </div>
-
-        <div class="course-card">
-          <div class="course-top"><h3>Principles of Data Management &amp; Analysis</h3><span class="course-badge">Data</span></div>
-          <p>Database design, SQL querying, data modeling, and analysis techniques for managing information systems. (MINF 2650)</p>
-          <div class="pc-tags"><span class="tag">SQL</span><span class="tag">Data Modeling</span><span class="tag">Analysis</span></div>
-        </div>
-
-        <div class="course-card">
-          <div class="course-top"><h3>System Analysis and Design</h3><span class="course-badge">Systems</span></div>
-          <p>Methodologies for analyzing, designing, and implementing IT systems — requirements gathering, modeling, and documentation. In progress. (AIST 3610)</p>
-          <div class="pc-tags"><span class="tag">Systems Design</span><span class="tag">Requirements</span><span class="tag">UML</span></div>
-        </div>
-
-        <div class="course-card">
-          <div class="course-top"><h3>IT Project Management</h3><span class="course-badge">Business</span></div>
-          <p>Project lifecycle, Agile and waterfall methodologies, stakeholder communication, and risk management in IT contexts. (MINF 3625)</p>
-          <div class="pc-tags"><span class="tag">Agile</span><span class="tag">Risk Management</span><span class="tag">Stakeholders</span></div>
-        </div>
-
-        <div class="course-card">
-          <div class="course-top"><h3>Ethics in Computer Science</h3><span class="course-badge">Policy</span></div>
-          <p>Ethical frameworks for technology — privacy, intellectual property, professional responsibility, and the social impact of computing. (CSCI 2700)</p>
-          <div class="pc-tags"><span class="tag">Ethics</span><span class="tag">Privacy</span><span class="tag">Policy</span></div>
-        </div>
-
-        <div class="course-card">
-          <div class="course-top"><h3>Information Systems</h3><span class="course-badge">Systems</span></div>
-          <p>Overview of how organizations design, manage, and use information systems to support business and operational goals. In progress. (MINF 3650)</p>
-          <div class="pc-tags"><span class="tag">IS Strategy</span><span class="tag">Business Systems</span><span class="tag">Management</span></div>
-        </div>
-
-        <div class="course-card">
-          <div class="course-top"><h3>Fundamentals of Analytics for Business</h3><span class="course-badge">Data</span></div>
-          <p>Applied analytics using data to support business decision-making — statistical methods, visualization, and interpretation. (QUAN 3600)</p>
-          <div class="pc-tags"><span class="tag">Analytics</span><span class="tag">Statistics</span><span class="tag">Visualization</span></div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="panel-experience" class="panel" aria-label="Experience">
-      <div class="section-header"><h2>// experience</h2></div>
-      <div class="timeline">
-
-        <div class="t-item">
-          <div class="t-dot"></div>
-          <h3>GRC Analyst Intern</h3>
-          <div class="t-meta">Augusta University Information Technology &nbsp;&middot;&nbsp; Jan 2026 – Present</div>
-          <p>Working as part of the Governance, Risk, and Compliance team supporting the university's cybersecurity and risk management efforts. Conduct security risk reviews evaluating device, system, and process compliance with institutional policies. Assist in deploying phishing simulations and awareness campaigns, and collaborate with IT and departmental stakeholders to document risks and recommend mitigations.</p>
-        </div>
-
-        <div class="t-item">
-          <div class="t-dot"></div>
-          <h3>Fleece Sales Attendant</h3>
-          <div class="t-meta">Masters Tournament Foundation Inc., Augusta GA &nbsp;&middot;&nbsp; Apr 2026</div>
-          <p>Returning to the Masters Tournament — this time working fleece sales during one of the most prestigious golf events in the world.</p>
-        </div>
-
-        <div class="t-item">
-          <div class="t-dot"></div>
-          <h3>Front-End Web Development Intern</h3>
-          <div class="t-meta">Creative Recovery LA &nbsp;&middot;&nbsp; Oct 2025 – Present</div>
-          <p>Contributed to the organization's digital presence by designing and editing visuals for websites, social media, and marketing materials. Collaborated with senior staff on creative concepts and managed design assets.</p>
-        </div>
-
-        <div class="t-item">
-          <div class="t-dot"></div>
-          <h3>Vice President, Girls Who Code</h3>
-          <div class="t-meta">Augusta University &nbsp;&middot;&nbsp; May 2025 – Present</div>
-          <p>Leading technical workshops, coordinating collaborative TryHackMe sessions, and creating opportunities for women in tech. Partnered with the exec board to plan meetings and oversee project execution.</p>
-        </div>
-
-        <div class="t-item">
-          <div class="t-dot"></div>
-          <h3>Member, Zeta Tau Alpha</h3>
-          <div class="t-meta">Augusta University &nbsp;&middot;&nbsp; Sep 2025 – Present</div>
-          <p>Engaged in philanthropic, academic, and social initiatives promoting leadership and service. Supporting chapter events benefiting breast cancer education and awareness.</p>
-        </div>
-
-        <div class="t-item">
-          <div class="t-dot"></div>
-          <h3>Assistant Cashier</h3>
-          <div class="t-meta">Masters Tournament Foundation Inc., Augusta GA &nbsp;&middot;&nbsp; Apr 2022</div>
-          <p>Supported front-end operations in a high-volume retail environment during the Masters Tournament. Bagged purchases accurately and delivered customer service under pressure.</p>
-        </div>
-
-        <div class="t-item">
-          <div class="t-dot"></div>
-          <h3>Food Server</h3>
-          <div class="t-meta">Seoul Korean Kitchen, Evans GA &nbsp;&middot;&nbsp; Jun 2022 – Present</div>
-          <p>Providing prompt, friendly service in a fast-paced environment while collaborating closely with kitchen staff to ensure timely and accurate orders.</p>
-        </div>
-
-        <div class="t-item">
-          <div class="t-dot"></div>
-          <h3>B.S. Information Technology</h3>
-          <div class="t-meta">Augusta University &nbsp;&middot;&nbsp; Expected May 2027</div>
-          <p>Minor in Business Administration. Fall 2025 President's List (4.0 GPA). Fall 2023 &amp; Summer 2025 Dean's List. Member of WiCyS, ACM Cybersecurity Branch, Girls Who Code, and Zeta Tau Alpha.</p>
-        </div>
-
-      </div>
-      <div class="panel-footer">
-        <p class="dim">Want the full picture?
-          <a class="accent-link" href="resume_ericka.pdf" target="_blank" rel="noopener">View my resume <span>&#8594;</span></a>
+        <p class="works__footer">
+          <a class="link-arrow" href="archive.html">Browse the complete catalogue <span class="link-arrow__mark" aria-hidden="true">→</span></a>
         </p>
       </div>
     </section>
 
-    <!-- GALLERY -->
-    <section id="panel-gallery" class="panel" aria-label="Gallery">
-      <div class="section-header"><h2>// gallery</h2></div>
-      <p class="panel-intro">Photos from competitions, performances, and events along the way.</p>
+    <div class="cornice cornice--slim" aria-hidden="true"><div class="frieze"></div></div>
 
-      <div class="gallery-grid">
-
-        <!-- NCAE Carousel -->
-        <div class="gallery-item gallery-item--carousel">
-          <div class="gallery-img-wrap">
-            <div class="carousel" id="carousel-1">
-              <div class="carousel-slides">
-                <div class="carousel-slide active">
-                  <img src="images/ncae2026_preComp.jpg" alt="NCAE 2026 before competition"/>
-                </div>
-                <div class="carousel-slide">
-                  <img src="images/ncae2026_postComp.jpg" alt="NCAE 2026 after placing 3rd"/>
-                </div>
-              </div>
-              <button class="c-btn c-prev" data-carousel="carousel-1">&#8249;</button>
-              <button class="c-btn c-next" data-carousel="carousel-1">&#8250;</button>
-              <div class="c-dots" data-carousel="carousel-1"></div>
-            </div>
-          </div>
-          <div class="gallery-info">
-            <span class="gallery-date">2026</span>
-            <h3 class="gallery-title">NCAE Cyber Competition — 3rd Place, MVP</h3>
-            <p class="gallery-desc">First time competing at NCAE. Our team placed 3rd in Southeast Region 1, and I was voted MVP by my teammates.</p>
-          </div>
-        </div>
-
-        <!-- GWC Exec Board -->
-        <div class="gallery-item">
-          <div class="gallery-img-wrap">
-            <img src="images/gwc2025_execBoard.jpg" alt="Girls Who Code executive board Fall 2025"/>
-          </div>
-          <div class="gallery-info">
-            <span class="gallery-date">Fall 2025</span>
-            <h3 class="gallery-title">Girls Who Code — Executive Board</h3>
-            <p class="gallery-desc">The Fall 2025 exec board for Girls Who Code at Augusta University.</p>
-          </div>
-        </div>
-
-        <!-- GWC Club Fest -->
-        <div class="gallery-item">
-          <div class="gallery-img-wrap">
-            <img src="images/gwc2025_clubFest.png" alt="Girls Who Code Club Fest Fall 2025"/>
-          </div>
-          <div class="gallery-info">
-            <span class="gallery-date">Fall 2025</span>
-            <h3 class="gallery-title">Girls Who Code — Club Fest</h3>
-            <p class="gallery-desc">Recruiting at Club Fest with the exec board to get people excited about our first meeting of the semester.</p>
-          </div>
-        </div>
-
-        <!-- Jagathon -->
-        <div class="gallery-item">
-          <div class="gallery-img-wrap">
-            <img src="images/gwc2026_jagathon.jpg" alt="Jagathon 2026 GWC x WiCyS team"/>
-          </div>
-          <div class="gallery-info">
-            <span class="gallery-date">2026</span>
-            <h3 class="gallery-title">Jagathon — GWC x WiCyS</h3>
-            <p class="gallery-desc">Girls Who Code and Women in CyberSecurity teamed up for Jagathon, a fundraiser for the children's hospital in Georgia hosted by Jaguar Miracle. We raised $306.</p>
-          </div>
-        </div>
-
-        <!-- SCCS Employer Breakfast -->
-        <div class="gallery-item">
-          <div class="gallery-img-wrap">
-            <img src="images/sccs2026_employerBreakfast.PNG" alt="SCCS Employer Breakfast 2026"/>
-          </div>
-          <div class="gallery-info">
-            <span class="gallery-date">2026</span>
-            <h3 class="gallery-title">SCCS Employer Breakfast</h3>
-            <p class="gallery-desc">Augusta University's SCCS first-ever employer breakfast. Gained hands-on experience delivering elevator pitches to industry professionals.</p>
-          </div>
-        </div>
-
-        <!-- Wind Ensemble Performance -->
-        <div class="gallery-item">
-          <div class="gallery-img-wrap">
-            <img src="images/band2025_performance.jpg" alt="Wind Ensemble performance Fall 2025"/>
-          </div>
-          <div class="gallery-info">
-            <span class="gallery-date">Fall 2025</span>
-            <h3 class="gallery-title">Wind Ensemble Performance</h3>
-            <p class="gallery-desc">Performed with Augusta University's Wind Ensemble — continuing my passion for flute and piccolo after 7 years of lessons.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="panel-contact" class="panel" aria-label="Contact">
-      <div class="section-header"><h2>// contact</h2></div>
-      <div class="contact-block">
-        <p class="dim">I'm open to internships, research collaborations, and community projects.<br/>Best way to reach me is email or LinkedIn.</p>
-        <div class="contact-list">
-          <a href="/cdn-cgi/l/email-protection#31544358525a501f45485f55505d5d71565c50585d1f525e5c" class="contact-row">
-            <span class="c-label">email</span><span class="c-value"><span class="__cf_email__" data-cfemail="40253229232b216e34392e24212c2c00272d21292c6e232f2d">[email&#160;protected]</span></span>
-          </a>
-          <a href="https://www.linkedin.com/in/ericka-mae-tyndall/" target="_blank" rel="noopener" class="contact-row">
-            <span class="c-label">linkedin</span><span class="c-value">ericka-mae-tyndall</span>
-          </a>
-          <a href="https://github.com/mini-tinfish" target="_blank" rel="noopener" class="contact-row">
-            <span class="c-label">github</span><span class="c-value">mini-tinfish</span>
-          </a>
-          <a href="https://www.instagram.com/mini_tinfish/" target="_blank" rel="noopener" class="contact-row">
-            <span class="c-label">instagram</span><span class="c-value">@mini_tinfish</span>
-          </a>
-          <a href="https://www.instagram.com/tiinphiish.io/" target="_blank" rel="noopener" class="contact-row">
-            <span class="c-label">tech ig</span><span class="c-value">@tiinphiish.io</span>
-          </a>
-          <a href="resume_ericka.pdf" target="_blank" rel="noopener" class="contact-row contact-row--accent">
-            <span class="c-label">resume</span><span class="c-value">view PDF &#8594;</span>
-          </a>
+    <!-- ============== Prototype only: chapters still to be built ===== -->
+    <section class="chapter" aria-labelledby="contents-title">
+      <div class="wrap">
+        <div class="contents">
+          <h2 class="contents__title gilt" id="contents-title">Chapters in Preparation</h2>
+          <p class="draft-note">This prototype shows the opening of the study. The remaining chapters follow in later phases.</p>
+          <ol class="contents__list" role="list">
+            <li class="contents__item" id="about">
+              <span class="contents__num">I</span>
+              <span class="contents__name">Behind the Folio</span>
+              <span class="contents__leader" aria-hidden="true"></span>
+              <span class="contents__label">About</span>
+            </li>
+            <li class="contents__item">
+              <span class="contents__num">IV</span>
+              <span class="contents__name">Distinctions</span>
+              <span class="contents__leader" aria-hidden="true"></span>
+              <span class="contents__label">Achievements</span>
+            </li>
+            <li class="contents__item" id="beyond">
+              <span class="contents__num">V</span>
+              <span class="contents__name">Beyond the Desk</span>
+              <span class="contents__leader" aria-hidden="true"></span>
+              <span class="contents__label">Leadership &amp; Gallery</span>
+            </li>
+            <li class="contents__item" id="contact">
+              <span class="contents__num">VI</span>
+              <span class="contents__name">Correspondence</span>
+              <span class="contents__leader" aria-hidden="true"></span>
+              <span class="contents__label">Contact</span>
+              <span class="contents__links">
+                <a href="https://www.linkedin.com/in/ericka-mae-tyndall/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://github.com/mini-tinfish" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+              </span>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
-
   </main>
 
+  <!-- ===================================================== FOOTER ===== -->
+  <div class="cornice cornice--slim" aria-hidden="true"><div class="frieze"></div></div>
   <footer class="site-footer">
-    <span>&#169; <span id="year"></span> ericka mae tyndall</span>
-    <span class="footer-status">&#9679; online</span>
+    <div class="wrap">
+      <div class="bookplate">
+        <p class="bookplate__ex gilt" aria-hidden="true">Ex Libris</p>
+        <img class="bookplate__emblem" src="assets/img/brand/emblem-tinfish-480.webp" width="480" height="224" alt="" loading="lazy">
+        <p class="bookplate__name">Ericka Mae Tyndall</p>
+        <p class="bookplate__alias">mini tinfish</p>
+      </div>
+      <ul class="colophon__links" role="list">
+        <li><a href="#top">Return to the top</a></li>
+        <li><a href="archive.html">Project catalogue</a></li>
+      </ul>
+      <p class="colophon__note">© 2026 Ericka Mae Tyndall. Set in IM Fell English, EB Garamond, UnifrakturMaguntia &amp; Pinyon Script.</p>
+    </div>
   </footer>
-
-</div>
-
-<script src="main.js"></script>
 </body>
 </html>

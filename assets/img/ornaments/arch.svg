@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <!-- Original pointed (Gothic) arch silhouette for this site. Stretches to any
+       box; used as a CSS mask for the portrait alcove. -->
+  <path d="M0 100V46C0 22 30 7 50 0C70 7 100 22 100 46V100Z"/>
+</svg>

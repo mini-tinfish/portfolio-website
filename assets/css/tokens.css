@@ -1,0 +1,123 @@
+/* ==========================================================================
+   TOKENS — the single source of truth for colour, type, space and motion.
+   Change a value here and it updates everywhere.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Palette: primitives (approved) ---------------------------------- */
+  --ebony:      #191612;
+  --walnut:     #2C211B;
+  --forest:     #303C30;
+  --oxblood:    #632F36;
+  --brass:      #B89B65;
+  --parchment:  #E4D8BF;
+  --linen:      #B7AA96;
+
+  /* ---- Palette: derived shades ------------------------------------------ */
+  --ebony-deep:    #120F0C;   /* deepest shadows                            */
+  --walnut-deep:   #221913;   /* recessed panels                            */
+  --walnut-light:  #3A2B21;   /* moulding highlights                        */
+  --forest-deep:   #222C23;   /* wallpaper ground, ledger shading           */
+  --leather:       #3E2024;   /* deep oxblood leather (brass text 5.5:1)    */
+  --leather-deep:  #2B1518;
+  --oxblood-deep:  #4E242A;   /* button hover                               */
+  --brass-bright:  #D4BC8A;   /* hover, focus ring, gilt highlights         */
+  --brass-dim:     #8A7550;   /* decorative strokes only — never small text */
+  --gilt-shadow:   #6E5634;
+  --rule:          rgb(184 155 101 / 0.38);
+  --rule-faint:    rgb(184 155 101 / 0.18);
+  --shadow-ink:    rgb(10 7 5 / 0.6);
+
+  /* Gilt: a burnished gold gradient for display lettering (large text only) */
+  --gilt: linear-gradient(176deg, #F0DDB0 0%, var(--brass-bright) 30%, var(--brass) 55%,
+                                  #9C7F4D 78%, var(--brass-bright) 100%);
+
+  /* ---- Semantic roles ---------------------------------------------------- */
+  --color-bg:            var(--ebony);
+  --color-surface:       var(--walnut);
+  --color-surface-alt:   var(--forest);
+  --color-emphasis:      var(--oxblood);   /* fills only, never text        */
+  --color-accent:        var(--brass);
+  --color-accent-hover:  var(--brass-bright);
+  --color-text:          var(--parchment);
+  --color-text-muted:    var(--linen);
+  --color-border:        var(--rule);
+  --color-focus:         var(--brass-bright);
+
+  /* ---- Type families ------------------------------------------------------
+     blackletter  hero name, major chapter titles, ex libris (display only)
+     display      IM Fell English: headings, titles, title-page lines
+     smallcaps    IM Fell English SC: navigation, labels, buttons, numerals
+     script       Pinyon Script: calligraphic accents (alias, marginal notes)
+     body         EB Garamond: all running text and professional detail     */
+  --font-blackletter: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --font-display:     "IM Fell English", "EB Garamond", Georgia, serif;
+  --font-smallcaps:   "IM Fell English SC", "EB Garamond", Georgia, serif;
+  --font-script:      "Pinyon Script", "Snell Roundhand", cursive;
+  --font-body:        "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+
+  /* ---- Fluid type scale (≈360px → 1440px viewports) ---------------------- */
+  --step--2: clamp(0.82rem, 0.8rem + 0.1vw,   0.9rem);
+  --step--1: clamp(0.94rem, 0.9rem + 0.15vw,  1.03rem);
+  --step-0:  clamp(1.13rem, 1.08rem + 0.2vw,  1.25rem);   /* body 18 → 20px */
+  --step-1:  clamp(1.3rem,  1.2rem + 0.45vw,  1.6rem);
+  --step-2:  clamp(1.55rem, 1.36rem + 0.8vw,  2.1rem);
+  --step-3:  clamp(1.9rem,  1.58rem + 1.4vw,  2.9rem);
+  --step-4:  clamp(2.3rem,  1.8rem + 2.2vw,   3.9rem);
+  --step-5:  clamp(2.9rem,  2.05rem + 3.8vw,  5.6rem);
+  --step-6:  clamp(3.3rem,  2rem + 6.4vw,     8.4rem);
+  --step-7:  clamp(3.6rem,  2rem + 7.6vw,     9.6rem);   /* hero name       */
+
+  --leading-tight: 0.95;
+  --leading-snug:  1.2;
+  --leading-body:  1.62;
+  --tracking-sc:   0.08em;      /* IM Fell SC needs only light tracking     */
+
+  /* ---- Space ------------------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs:  0.75rem;
+  --space-s:   1rem;
+  --space-m:   1.5rem;
+  --space-l:   2rem;
+  --space-xl:  3rem;
+  --space-2xl: clamp(3.5rem, 2.8rem + 3vw, 5rem);
+  --space-3xl: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --space-section: clamp(4rem, 2.5rem + 5vw, 7rem);
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --content-max: 78rem;
+  --measure:     62ch;
+  --gutter:      clamp(1rem, 4vw, 3rem);
+  --header-h:    4.75rem;
+
+  /* ---- Borders & radii --------------------------------------------------- */
+  --border-thin:   1px solid var(--rule);
+  --border-faint:  1px solid var(--rule-faint);
+  --radius:        2px;
+  --tooled-size:   clamp(56px, 4vw + 36px, 88px);  /* corner size of tooled frames */
+
+  /* ---- Ornament assets (CSS masks, tinted with background-color) --------- */
+  --img-frieze:     url("../img/ornaments/ornament-rule-tile.webp");
+  --img-frieze-v:   url("../img/ornaments/ornament-rule-tile-vertical.webp");
+  --img-quatrefoil: url("../img/patterns/quatrefoil.svg");
+  --img-fleuron:    url("../img/ornaments/fleuron.svg");
+  --img-swash:      url("../img/ornaments/swash.svg");
+  --img-corner:     url("../img/ornaments/corner-flourish.svg");
+  --img-arch:       url("../img/ornaments/arch.svg");
+  --img-tooled:     url("../img/ornaments/frame-tooled.svg");
+  --img-bookshelf:  url("../img/ornaments/bookshelf.svg");
+  --img-walnut:     url("../img/textures/texture-walnut-1200.webp");
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-out:   cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast:   160ms;
+  --dur-medium: 320ms;
+  --dur-slow:   900ms;
+
+  /* ---- Layers ------------------------------------------------------------ */
+  --z-header: 50;
+  --z-skip:   100;
+}
