@@ -52,15 +52,6 @@ JOBS = {
 # can slice the edges off and stretch only the paper in between.
 PAPER = "textures/paper-scrap.png"
 
-# Photographs from the previous site (public/images/, already published) that
-# the new pages use. Clean copies, metadata stripped, go to src/assets/img/photos/.
-# Not used: ncae2026_postComp.jpg (a whiteboard in it shows credentials).
-LEGACY = ROOT / "public" / "images"
-PHOTOS = {
-    "band2025_performance.jpg": ("wind-ensemble", [600, 1000], 82),
-    "gwc2025_execBoard.jpg":    ("gwc-board", [600, 1000], 82),
-}
-
 # The botanical wallpaper repeats every ~722.4 x 430.3 px (measured by
 # self-similarity). One repeat is cut out so CSS can tile it without seams.
 BOTANICAL_REPEAT = (722, 430)
@@ -177,25 +168,6 @@ def run() -> None:
         centre.save(dest, "WEBP", lossless=True, method=6)
         report(dest, centre)
 
-    # Personal photographs: every image in masters/photos/<album>/ (see personal_photos)
-    personal_photos()
-
-    # Photographs from the previous site
-    for name, (slug, widths, quality) in PHOTOS.items():
-        src = LEGACY / name
-        if not src.exists():
-            print(f"skip (missing): {name}")
-            continue
-        print(f"public/images/{name}")
-        photo = clean_copy(ImageOps.exif_transpose(Image.open(src)))
-        for w in widths:
-            w = min(w, photo.width)
-            out = photo.resize((w, round(photo.height * w / photo.width)), Image.LANCZOS)
-            dest = OUT / "photos" / f"{slug}-{w}.webp"
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            out.save(dest, "WEBP", quality=quality, method=6)
-            report(dest, out)
-
     # Corner ornament: black line art -> alpha-only mask, trimmed flush to the
     # artwork so it sits exactly in a corner. Drawn as a bottom-left corner;
     # CSS mirrors it for the other three.
@@ -252,7 +224,12 @@ def monogram_icons() -> None:
 
 PHOTO_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 PROTECTED_ALBUM = "originals"   # masters/photos/originals/: kept for the record, never published
-PHOTO_WIDTHS = [600, 1200]
+MANIFEST = ROOT / "scripts" / "approved-assets.json"
+BLOCKED = ROOT / "scripts" / "blocked-assets.json"
+REGISTER = OUT / "published.json"
+PUBLISHABLE = {"approved", "preview"}
+WIDTHS = {"photo": [600, 1200], "screenshot": [800, 1600]}
+QUALITY = {"photo": 82, "screenshot": 88}
 
 
 def to_srgb(im: Image.Image) -> Image.Image:
@@ -271,96 +248,89 @@ def to_srgb(im: Image.Image) -> Image.Image:
         return im.convert("RGB")
 
 
-def personal_photos() -> None:
+def flatten(im: Image.Image) -> Image.Image:
+    """Transparent areas (e.g. in a PNG screenshot) become white, not black."""
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        flat = Image.new("RGBA", im.size, (255, 255, 255, 255))
+        flat.alpha_composite(im)
+        return flat
+    return im
+
+
+def publish_approved(manifest_path: Path = MANIFEST) -> None:
     """
-    Personal photographs live in masters/photos/<album>/ (git-ignored), e.g.
-    masters/photos/study-abroad/rome-colosseum.jpg. Each becomes
-    src/assets/img/photos/<album>/<name>-600.webp and -1200.webp: upright
-    (camera orientation applied), sRGB, and stripped of all metadata
-    (EXIF, GPS, camera details, XMP, colour profile). Originals are never
-    modified. HEIC files must be exported as JPEG first.
+    Photographs and project screenshots are PRIVATE unless
+    scripts/approved-assets.json lists them with status "approved" (cleared
+    for the public site) or "preview" (development and preview builds only).
+
+    1. Every previous derivative in src/assets/img/photos/ and projects/ is
+       deleted (the site bundles whatever is there, so nothing stale or
+       withdrawn may linger). Masters are never touched.
+    2. Each publishable photo/screenshot is made into metadata-free WebP
+       (upright, sRGB, never upscaled, aspect ratio kept):
+         photo       src/assets/img/photos/<album>/<id>-600|1200.webp
+         screenshot  src/assets/img/projects/<id>-800|1600.webp
+    3. src/assets/img/published.json records each derivative's asset id,
+       size and SHA-256; scripts/prerender.js checks dist/ against it.
+    4. Files in masters/photos/ and masters/projects/ without a publishable
+       entry are listed as private, and nothing is made from them.
     """
-    root = MASTERS / "photos"
-    if not root.exists():
-        return
-    for src in sorted(root.rglob("*")):
-        # Protected originals (e.g. the unredacted NCAE photo) are never processed.
-        if PROTECTED_ALBUM in src.relative_to(root).parts:
+    import hashlib, json, shutil
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))["assets"]
+    blocked = set(json.loads(BLOCKED.read_text(encoding="utf-8"))["sha256"])
+
+    for folder in ("photos", "projects"):
+        if (OUT / folder).exists():
+            shutil.rmtree(OUT / folder)
+    register = {}
+    used_sources = set()
+
+    for asset_id, entry in manifest.items():
+        kind, status = entry.get("kind"), entry.get("status", "private")
+        if kind not in WIDTHS or status not in PUBLISHABLE or entry.get("legacyOnly"):
             continue
-        if src.suffix.lower() == ".heic":
-            print(f"skip (export as JPEG first): {src.relative_to(ROOT)}")
+        src = (ROOT / entry["source"]).resolve()
+        rel = src.relative_to(ROOT).as_posix()
+        used_sources.add(rel)
+        if PROTECTED_ALBUM in src.relative_to(ROOT).parts:
+            raise SystemExit(f"refused: {rel} is in a protected originals folder")
+        if not src.exists():
+            print(f"skip (missing source): {asset_id} -> {rel}")
             continue
-        if not src.is_file() or src.suffix.lower() not in PHOTO_EXTENSIONS:
-            continue
-        album = src.parent.relative_to(root)
-        slug = "".join(c if c.isalnum() else "-" for c in src.stem.lower()).strip("-")
-        print(f"photos/{album.as_posix()}/{src.name}")
+        if hashlib.sha256(src.read_bytes()).hexdigest() in blocked:
+            raise SystemExit(f"refused: {rel} is listed in scripts/blocked-assets.json")
+        print(f"{asset_id} ({status}) <- {rel}")
         im = Image.open(src)
         if 0x8825 in im.getexif():
             print("  note: the original contains GPS location data (removed from the web copies)")
-        im = to_srgb(ImageOps.exif_transpose(im))
-        for w in PHOTO_WIDTHS:
-            w = min(w, im.width)
+        im = to_srgb(flatten(ImageOps.exif_transpose(im)))
+        folder = OUT / "photos" / entry["album"] if kind == "photo" else OUT / "projects"
+        folder.mkdir(parents=True, exist_ok=True)
+        for w in sorted({min(w, im.width) for w in WIDTHS[kind]}):
             out = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-            dest = OUT / "photos" / album / f"{slug}-{w}.webp"
-            dest.parent.mkdir(parents=True, exist_ok=True)
             clean = Image.new("RGB", out.size)
             clean.paste(out)                      # pixel data only
-            clean.save(dest, "WEBP", quality=82, method=6)
+            dest = folder / f"{asset_id}-{w}.webp"
+            clean.save(dest, "WEBP", quality=QUALITY[kind], method=6)
             report(dest, clean)
+            register[dest.relative_to(OUT).as_posix()] = {
+                "asset": asset_id, "kind": kind, "width": clean.width, "height": clean.height,
+                "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
+            }
 
+    REGISTER.write_text(json.dumps(register, indent=2) + "\n", encoding="utf-8")
+    print(f"published.json: {len(register)} derivative(s)")
 
-SCREENSHOT_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
-SCREENSHOT_WIDTHS = [800, 1600]
-
-
-def project_screenshots(src_root: Path | None = None, out_dir: Path | None = None) -> None:
-    """
-    Project screenshots live in masters/projects/ (git-ignored), e.g.
-    grc-dashboard.png, grc-dashboard-2.png. Each becomes
-    src/assets/img/projects/<name>-800.webp and -1600.webp (never upscaled,
-    aspect ratio kept), sRGB, stripped of all metadata, and is listed with its
-    size in screenshots.json. A screenshot appears on the site only once its
-    project in src/data/projects.js names it and gives it alt text.
-
-    Every previous derivative is deleted first: the site bundles whatever is
-    in the folder, so a screenshot removed from masters/ must not linger.
-    Check each screenshot for confidential content (workplace data, names,
-    internal systems) before adding it; use fictional data only.
-    """
-    import json
-    root = src_root or MASTERS / "projects"
-    out = out_dir or OUT / "projects"
-    out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("*.webp"):
-        old.unlink()
-    manifest = {}
-    for src in sorted(root.glob("*")) if root.exists() else []:
-        if not src.is_file() or src.suffix.lower() not in SCREENSHOT_EXTENSIONS:
-            continue
-        slug = "".join(c if c.isalnum() else "-" for c in src.stem.lower()).strip("-")
-        print(f"projects/{src.name}")
-        im = ImageOps.exif_transpose(Image.open(src))
-        if im.mode in ("RGBA", "LA", "P"):
-            im = im.convert("RGBA")
-            flat = Image.new("RGBA", im.size, (255, 255, 255, 255))
-            flat.alpha_composite(im)
-            im = flat
-        im = to_srgb(im)
-        widths = sorted({min(w, im.width) for w in SCREENSHOT_WIDTHS})
-        for w in widths:
-            resized = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-            clean = Image.new("RGB", resized.size)
-            clean.paste(resized)                  # pixel data only
-            dest = out / f"{slug}-{w}.webp"
-            clean.save(dest, "WEBP", quality=88, method=6)
-            report(dest, clean)
-        largest = widths[-1]
-        manifest[slug] = {"width": largest, "height": round(im.height * largest / im.width), "widths": widths}
-    (out / "screenshots.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"screenshots.json: {len(manifest)} screenshot(s)")
+    # Anything supplied but not cleared stays private: say so.
+    for root in (MASTERS / "photos", MASTERS / "projects"):
+        for f in sorted(root.rglob("*")) if root.exists() else []:
+            if f.is_file() and f.suffix.lower() in PHOTO_EXTENSIONS | {".heic"}:
+                rel = f.relative_to(ROOT).as_posix()
+                if rel not in used_sources:
+                    print(f"private (not in the approved list): {rel}")
 
 
 if __name__ == "__main__":
     run()
-    project_screenshots()
+    publish_approved()

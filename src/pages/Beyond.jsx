@@ -1,33 +1,242 @@
-import ChapterStub from './ChapterStub.jsx';
-import { curiosities, gallery, presently } from '../data/curiosities.js';
+import { pages } from '../data/pages.js';
+import { profile } from '../data/profile.js';
+import { cabinetIntro, campus, littleCuriosities, music, pursuits, reading, travels } from '../data/cabinet.js';
+import { albumPhotos, photos } from '../data/photos.js';
+import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
+import { ChapterLink } from '../components/content/Entries.jsx';
+import { PhotoAlbum } from '../components/content/Album.jsx';
+import { MountedPhoto } from '../components/ornament/Ornaments.jsx';
+import { Marginalia } from '../components/ornament/Marginalia.jsx';
 
+const ENTRIES = [
+  { id: 'travels', label: 'Travels & Adventures' },
+  { id: 'reading', label: 'The Literary Corner' },
+  { id: 'music', label: 'Musical Notes' },
+  { id: 'pursuits', label: 'Creative Pursuits' },
+  { id: 'campus', label: 'Life on Campus' },
+  { id: 'curiosities', label: 'Little Curiosities' },
+];
+
+/**
+ * Cabinet of Curiosities: the scrapbook itself. Unlike the other chapters,
+ * it is one continuous album page (dark leather) on which things are laid,
+ * rather than a stack of full-width bands:
+ *
+ *   opening    the title, a torn note with the introduction (signed, the fox
+ *              walking along its edge) and a clipped contents tag
+ *   travels    England, summer 2026: an open journal on a cloth board, a
+ *              left page of programme and courses, a right page of places,
+ *              a manuscript tucked behind and a fern pressed between; the
+ *              study-abroad album beneath, once photographs are cleared
+ *   reading    a reading record (ruled paper, the ribbon and key as its
+ *              bookmark) set beside
+ *   music      the Wind Ensemble photograph and a short musical journal
+ *   pursuits   three notes of different kinds: a recipe card with a pressed
+ *              flower, a note resting on lace, a plain paragraph
+ *   campus     an album of mounted photographs at different heights, the
+ *              dragon perched on one
+ *   curios     museum-style specimen labels on a small cloth board,
+ *              heralded by the rabbit
+ *
+ * On narrow screens everything settles into a single reading column and
+ * most overlaps are removed.
+ */
 export default function Beyond() {
+  const page = pages.find((entry) => entry.id === 'beyond');
+  const travelPhotos = albumPhotos('study-abroad');
+  const campusPhotos = campus.albums.flatMap(albumPhotos).filter((photo) => !campus.exclude.includes(photo.id));
+  const musicPhoto = photos[music.photo];
+  const bookList = (title, books) =>
+    books.length > 0 && (
+      <div className="reading__list">
+        <h3 className="reading__list-title">{title}</h3>
+        <ul role="list">
+          {books.map((book) => (
+            <li key={book.title}>
+              <cite>{book.title}</cite>
+              {book.author && <> · {book.author}</>}
+              {book.note && <span className="reading__note">{book.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+
   return (
-    <ChapterStub pageId="beyond">
-      <h2 className="chapter__subhead">Curiosities</h2>
-      <ul className="chapter__list" role="list">
-        {curiosities.map((curio) => (
-          <li key={curio.id}>
-            <strong>{curio.label}</strong> · {curio.note}
-          </li>
-        ))}
-      </ul>
-      <h2 className="chapter__subhead">Currently</h2>
-      <ul className="chapter__list" role="list">
-        {presently.map((item) => (
-          <li key={item.id}>
-            <strong>{item.label}</strong> · {item.value ?? 'to be supplied'}
-          </li>
-        ))}
-      </ul>
-      <h2 className="chapter__subhead">Photographs to be mounted</h2>
-      <ul className="chapter__list" role="list">
-        {gallery.map((photo) => (
-          <li key={photo.id}>
-            <strong>{photo.title}</strong> · {photo.date}
-          </li>
-        ))}
-      </ul>
-    </ChapterStub>
+    <div className="cabinet surface-leather surface-leather--deep">
+      {/* ------------------------------------------------------- opening */}
+      <div className="cabinet__opening">
+        <div className="cabinet__title">
+          <ChapterHead page={page} />
+        </div>
+        <div className="cabinet__note">
+          <div className="paper cabinet__note-paper">
+            {cabinetIntro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p className="cabinet__signature handwritten">{profile.signature}</p>
+          </div>
+          <Marginalia art="fox" sizes="10rem" className="cabinet__fox" />
+        </div>
+        <nav className="cabinet__contents paper-sheet" aria-label="In this cabinet">
+          <Marginalia art="clip" sizes="4rem" className="cabinet__contents-clip" />
+          <p className="cabinet__contents-title">In this cabinet</p>
+          <ol role="list">
+            {ENTRIES.map((entry) => (
+              <li key={entry.id}>
+                <a href={`#${entry.id}`}>{entry.label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+
+      {/* ------------------------------------------------------- travels */}
+      <section id="travels" className="cabinet__entry travels" aria-labelledby="travels-title">
+        <SectionHeader id="travels-title" kicker="Travels & Adventures" title="England, Summer 2026" />
+        <div className="journal surface-cloth">
+          <Marginalia art="manuscript" sizes="14rem" className="journal__manuscript" />
+          <Marginalia art="fern" sizes="7rem" className="journal__fern" />
+          <article className="journal__page journal__page--left paper-sheet" aria-labelledby="programme-title">
+            <p className="journal__date">
+              <time dateTime={travels.dates.start}>{travels.dates.label.split(' – ')[0]}</time> –{' '}
+              <time dateTime={travels.dates.end}>{travels.dates.label.split(' – ')[1]}</time>
+            </p>
+            <h3 className="journal__heading" id="programme-title">{travels.programme}</h3>
+            <p>{travels.summary}</p>
+            <h4 className="journal__subheading">Coursework</h4>
+            <ul className="journal__courses" role="list">
+              {travels.courses.map((course) => (
+                <li key={course.code}>
+                  <span className="journal__code">{course.code}</span> {course.title}
+                </li>
+              ))}
+            </ul>
+            <p className="journal__growth">{travels.growth}</p>
+          </article>
+          <article className="journal__page journal__page--right paper-sheet" aria-labelledby="places-title">
+            <h3 className="journal__heading" id="places-title">Places along the way</h3>
+            <h4 className="journal__subheading">In and around London</h4>
+            <ul className="journal__places" role="list">
+              {travels.london.map((place) => (
+                <li key={place}>{place}</li>
+              ))}
+            </ul>
+            <h4 className="journal__subheading">Further afield</h4>
+            <ul className="journal__further" role="list">
+              {travels.further.map((place) => (
+                <li key={place} className="handwritten">{place}</li>
+              ))}
+            </ul>
+          </article>
+        </div>
+        <PhotoAlbum photos={travelPhotos} label="Photographs from England" className="album--travel" />
+      </section>
+
+      {/* ----------------------------------------------- reading & music */}
+      <div className="cabinet__pair">
+        <section id="reading" className="cabinet__entry reading" aria-labelledby="reading-title">
+          <SectionHeader id="reading-title" title="The Literary Corner" />
+          <p className="reading__intro">{reading.intro}</p>
+          <div className="reading__book">
+          <div className="reading__record paper-sheet">
+            <p className="reading__record-title">A reading record</p>
+            <dl className="reading__fields">
+              <div>
+                <dt>Favourite shelves</dt>
+                <dd>{reading.genres.join(' · ')}</dd>
+              </div>
+              <div className="reading__tally">
+                <dt>{reading.record.label}</dt>
+                <dd>{reading.record.figure}</dd>
+              </div>
+              {reading.currentlyReading && (
+                <div>
+                  <dt>Currently reading</dt>
+                  <dd>
+                    <cite>{reading.currentlyReading.title}</cite>
+                    {reading.currentlyReading.author && <> · {reading.currentlyReading.author}</>}
+                  </dd>
+                </div>
+              )}
+            </dl>
+            {bookList('Favourites', reading.favourites)}
+            {bookList('Recommendations', reading.recommendations)}
+            {reading.reflections.map((reflection) => (
+              <p className="reading__reflection" key={reflection}>{reflection}</p>
+            ))}
+          </div>
+            <Marginalia art="ribbon" className="reading__ribbon" />
+          </div>
+        </section>
+
+        <section id="music" className="cabinet__entry music" aria-labelledby="music-title">
+          <SectionHeader id="music-title" title="Musical Notes" />
+          {musicPhoto && <MountedPhoto photo={musicPhoto} sizes="(max-width: 47.99em) 80vw, 17rem" className="music__photo" />}
+          <p className="music__intro">{music.intro}</p>
+          <dl className="music__notes">
+            {music.notes.map((note) => (
+              <div key={note.label}>
+                <dt>{note.label}</dt>
+                <dd>{note.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+
+      {/* ------------------------------------------------------ pursuits */}
+      <section id="pursuits" className="cabinet__entry pursuits" aria-labelledby="pursuits-title">
+        <SectionHeader id="pursuits-title" title="Creative Pursuits" />
+        <div className="pursuits__layout">
+          {pursuits.map((pursuit) => (
+            <article className={`pursuit pursuit--${pursuit.id}`} key={pursuit.id} aria-labelledby={`${pursuit.id}-title`}>
+              {pursuit.id === 'baking' && <Marginalia art="flower" sizes="7rem" className="pursuit__flower" />}
+              <div className={`pursuit__body${pursuit.id === 'baking' ? ' paper-sheet' : ''}`}>
+                <h3 className="pursuit__title" id={`${pursuit.id}-title`}>{pursuit.title}</h3>
+                <p>{pursuit.text}</p>
+                {pursuit.id === 'design' && (
+                  <p className="pursuit__link">
+                    <ChapterLink to="/projects/#catalogue">See the catalogue of works</ChapterLink>
+                  </p>
+                )}
+              </div>
+              {pursuit.id === 'knitting' && <Marginalia art="lace" sizes="20rem" className="pursuit__lace" />}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------- campus */}
+      <section id="campus" className="cabinet__entry campus" aria-labelledby="campus-title">
+        <SectionHeader id="campus-title" title="Life on Campus" />
+        <p className="campus__intro">{campus.intro}</p>
+        <PhotoAlbum
+          photos={campusPhotos}
+          label="Photographs from campus"
+          className="album--campus"
+          decorations={{ 1: <Marginalia art="dragon" sizes="8rem" className="campus__dragon" /> }}
+        />
+      </section>
+
+      {/* --------------------------------------------- little curiosities */}
+      <section id="curiosities" className="cabinet__entry curios-board surface-cloth" aria-labelledby="curiosities-title">
+        <Marginalia art="rabbit" sizes="7rem" className="curios-board__herald" />
+        <SectionHeader id="curiosities-title" title="Little Curiosities" />
+        <ol className="specimens" role="list">
+          {littleCuriosities.map((curio, index) => (
+            <li className="specimen paper-sheet" key={curio.id}>
+              <p className="specimen__number" aria-hidden="true">No. {index + 1}</p>
+              <h3 className="specimen__title">{curio.title}</h3>
+              <p className="specimen__text">{curio.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <p className="chapter-turn cabinet__turn">
+        <ChapterLink to="/contact/">Chapter V · Correspondence</ChapterLink>
+      </p>
+    </div>
   );
 }

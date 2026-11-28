@@ -74,11 +74,14 @@ contains location data. Clean, metadata-free copies of those used on the new pag
 
 | Photograph | Used on | Rights |
 |---|---|---|
-| `band2025_performance.jpg` (Wind Ensemble performance, Fall 2025) | About | **⚠ To confirm:** photographer credit; other people appear, so confirm they are happy to be shown. |
-| `gwc2025_execBoard.jpg` (Girls Who Code executive board, Fall 2025) | About | **⚠ To confirm:** photographer credit; consent of the other board members. |
-| `ncae2026_postComp.jpg` | **Not used as it stands:** the whiteboard behind the team shows credentials. Redacted copies (solid patches over the writing; full frame and a tighter crop) are made by `tools/redact_photos.py` into `masters/photos/redacted/`, with web copies in `src/assets/img/photos/redacted/`. On this branch `public/images/ncae2026_postComp.jpg` is now the redacted copy; the original is kept only in `masters/photos/originals/` (git-ignored) and the build fails if it reaches `dist/`. The original remains public on the live site and in the repository history until Ericka decides on remediation. | **⚠ To confirm:** photographer credit; consent of the other team members. |
+| `band2025_performance.jpg` (Wind Ensemble performance, Fall 2025) | About, Beyond the Desk | **⚠ To confirm:** photographer credit; other people appear, so confirm they are happy to be shown. |
+| `gwc2025_execBoard.jpg` (Girls Who Code executive board, Fall 2025) | About, Beyond the Desk | **⚠ To confirm:** photographer credit; consent of the other board members. |
+| `gwc2025_clubFest.png` (Girls Who Code Club Fest, Fall 2025) | Beyond the Desk | **⚠ To confirm:** photographer credit; consent of the people shown. |
+| `gwc2026_jagathon.jpg` (Jagathon, 2026) | Beyond the Desk | **⚠ To confirm:** consent of the other three people. |
+| `sccs2026_employerBreakfast.PNG` (SCCS Employer Breakfast, 2026) | Beyond the Desk | **⚠ To confirm:** consent of the students and the employer representative. |
+| `ncae2026_postComp.jpg` | **Not used as it stands:** the whiteboard behind the team shows credentials. Redacted copies (solid patches over the writing; full frame and a tighter crop) are made by `tools/redact_photos.py` into `masters/photos/redacted/` (private in `scripts/approved-assets.json` until Ericka reviews them; no web copies are made). On this branch `public/images/ncae2026_postComp.jpg` is now the redacted copy; the original is kept only in `masters/photos/originals/` (git-ignored) and the build fails if it reaches `dist/`. The original remains public on the live site and in the repository history until Ericka decides on remediation. | **⚠ To confirm:** photographer credit; consent of the other team members. |
 
-The remaining photographs will be reviewed and optimised in the Beyond the Desk phase.
+Publication of every photograph is recorded in `scripts/approved-assets.json` (all currently `preview`: not yet cleared for a public release). `ncae2026_preComp.jpg` is used only by the legacy page: it shows laptop screens and printed sheets and needs review before any use.
 
 ## Software
 

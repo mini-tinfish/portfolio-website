@@ -143,25 +143,35 @@ and thoughtful composition, not from generated ornament.
   the parts present, the principal screenshot; then on cloth only the parts with content (context,
   motivation, contributions, features, how it works, screenshots, challenges & lessons, outcomes)
   beside a paper "catalogue record"; then links to the neighbouring plates. All from `projects.js`.
-- **Photographs:** use only clean copies in `src/assets/img/photos/`. Personal photographs go in
-  `masters/photos/<album>/` (e.g. `study-abroad/`; git-ignored, back them up like other masters);
-  `tools/optimize_images.py` writes `src/assets/img/photos/<album>/<name>-600|1200.webp`, upright,
-  converted to sRGB and stripped of all metadata, and warns when an original carries GPS data.
-  HEIC must be exported as JPEG first. Check every photograph for sensitive content (screens,
-  whiteboards, papers, badges) before use. Captions and alt text come from the data, never
-  guessed; do not identify people in group photographs.
-- **Project screenshots:** masters in `masters/projects/` (git-ignored; e.g. `uvie.png`,
-  `uvie-2.png`). `project_screenshots()` in `tools/optimize_images.py` clears
-  `src/assets/img/projects/`, then writes metadata-free WebP at 800/1600px (never upscaled, aspect
-  kept) and `screenshots.json`. Every derivative there is bundled, so only put reviewed,
-  publishable screenshots in `masters/projects/` (GRC: fictional data only). A screenshot is shown
-  once its project's `screenshots` entry in `projects.js` has alt text; until then a plain
-  placeholder board stands in. Screenshots are never cropped or rotated more than slightly.
+- **Photographs and screenshots are private by default.** Nothing reaches the site because it is
+  in `masters/`, has a filename, or has alt text: only an entry in `scripts/approved-assets.json`
+  with status `approved` (Ericka cleared it) or `preview` (development/preview builds only)
+  publishes it. Never set `approved` without Ericka's explicit word. See "Publishing a photograph
+  or screenshot" below. Check every photograph for sensitive content (screens, whiteboards,
+  papers, badges) before proposing it; captions and alt text come from the data, never guessed; do
+  not identify people in group photographs. Masters: `masters/photos/<album>/` (study-abroad,
+  university, hackathons, leadership, personal) and `masters/projects/`; HEIC must be exported as
+  JPEG first. Screenshots are never cropped or rotated more than slightly (GRC: fictional data only).
 - **Redaction:** `tools/redact_photos.py` paints solid patches (never blur) over listed regions and
   writes redacted copies to `masters/photos/redacted/`. `ncae2026_postComp.jpg` must never be used
   unredacted (its whiteboard shows credentials); redacted copies exist.
 - **Unconfirmed content** is kept out of the site and listed in `drafts/private-content.js`
-  (course statuses, open dates, project details still to supply: `projectChecklist`).
+  (course statuses, open dates, project details: `projectChecklist`; personal details and
+  photographs still to supply: `cabinetChecklist`).
+- **Beyond the Desk ("Cabinet of Curiosities"):** the most scrapbook-like page and deliberately not
+  a stack of full-width bands: one continuous dark-leather album page with objects laid on it at
+  different heights. Opening (title; a torn note with the introduction, signed, the fox walking
+  along its top edge; a clipped contents tag). Travels (England 2026: an open journal on a cloth
+  board, programme and courses on the left page, places on the right with Edinburgh and the Lake
+  District in Pinyon as "further afield", a manuscript tucked behind and a fern slipped under the
+  board; the study-abroad album beneath once cleared). The Literary Corner (a ruled reading record
+  with the ribbon and key as bookmark; favourites, currently reading, recommendations and
+  reflections appear only when supplied) beside Musical Notes (the Wind Ensemble photograph and a
+  short journal), set lower. Creative Pursuits (a recipe card with a pressed flower, a knitting
+  note on lace, a plain paragraph on design). Life on Campus (an album at staggered heights, the
+  dragon perched on one; photos open in an accessible viewer). Little Curiosities (specimen labels
+  on a small cloth board, the rabbit heralding). Content in `src/data/cabinet.js`; the roses and
+  wax seal are kept for Contact.
 - **Layering rules:** decorative layers (artwork, ribbon, clip, lace, botanicals) may overlap
   mounts, papers and section edges, but must never cover essential text or links at any width.
   Check with a browser probe (elementsFromPoint over text-line rectangles, full-page viewport)
@@ -224,19 +234,20 @@ src/App.jsx                routes (mirror src/data/pages.js)
 src/data/                  ALL content: pages, profile, links, education (+ coursework, skills),
                            experience (+ leadership, memberships), distinctions, projects
                            (+ categories; feeds Home, Projects and case studies), screenshots
-                           (resolves projects/ derivatives), curiosities (pastimes, gallery)
+                           and photos (resolve cleared derivatives via published.json), albums
+                           (photo captions/alt), cabinet (Beyond the Desk), curiosities (pastimes)
 src/components/layout/     FolioLayout, Masthead, OrnamentalNav, Colophon
 src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia (every supplied
                            piece of artwork: dragon, rabbit, fox, flowers, roses, fern, seal,
                            ribbon, clip, lace, manuscript)
 src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader), Ledger,
                            Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text,
-                           Works (ScreenshotMount, Materials, ProjectLinks), Catalogue
-src/pages/                 Home, About, Experience, Projects, CaseStudy (complete); ChapterStub +
-                           Beyond/Contact (in preparation); NotFound
-src/data/photos.js         photographs in use (clean derivatives + captions from the gallery data)
+                           Works (ScreenshotMount, Materials, ProjectLinks), Catalogue,
+                           Album (PhotoAlbum: mounted photos + <dialog> viewer)
+src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond (complete);
+                           ChapterStub + Contact (in preparation); NotFound
 src/styles/                tokens · base · ornament · layout · home · about · experience · works ·
-                           pages (index.css imports all)
+                           cabinet · pages (index.css imports all)
 src/assets/fonts/          woff2 + OFL licences
 src/assets/img/<group>/    metadata-free derivatives (banners, ornaments, portraits, photos,
                            projects, textures, vignettes)
@@ -281,6 +292,10 @@ and `homepage-approved` (the approved homepage, before the About page).
   public-safe résumé.
 - The preserved old site (`public/legacy.html`, `archive.html`, `styles.css`, `main.js`,
   `images/`) still carries the retired branding: decide whether to drop it before publishing.
+- Every photograph and public image is still `preview` in `scripts/approved-assets.json`: a
+  release build (`PUBLISH_MODE=release`) fails until Ericka approves them and confirms rights.
+- Artwork licences (CREDITS.md), photography permissions, public contact details and final
+  accessibility testing.
 
 GitHub Pages currently serves `main` as plain files. The React site must be **built**, so going
 live will need either a GitHub Actions workflow that builds and deploys `dist/` (recommended;
@@ -299,3 +314,26 @@ npm run preview      # http://localhost:4173/portfolio-website/ (serves dist/ as
 ```
 To regenerate images after adding or replacing a master in `masters/`:
 `python tools/optimize_images.py` (needs Pillow, in a venv).
+
+### Publishing a photograph or screenshot
+
+1. Put the original in `masters/photos/<album>/` or `masters/projects/` (git-ignored; back it up).
+   It is private: re-running the image script lists it as "private" and makes nothing from it.
+2. Review it at full size: screens, whiteboards, papers, badges, other people, location data.
+3. Add an entry to `scripts/approved-assets.json` under `assets`, keyed by a short id:
+   `{ "kind": "photo" | "screenshot", "album": "<album>" (photos), "source": "masters/…",
+   "status": "approved", "approved": "<date>", "rights": "own-work" | "confirmed" | "to-confirm",
+   "notes": "…" }`. Only Ericka decides `approved`; use `preview` for local review.
+4. Run `python tools/optimize_images.py`. It deletes every previous photo/screenshot derivative,
+   then writes clean WebP copies (no metadata) for publishable entries only and records them in
+   `src/assets/img/published.json`.
+5. Describe it: a photo in `src/data/albums.js` (`photoDetails[id]`: album, title, alt, optional
+   date, location, credit, caption); a screenshot in its project's `screenshots` in
+   `projects.js` (`file: id`, alt, caption). Nothing shows without alt text.
+6. `npm run build`. The build fails if any image in `dist/` is not design artwork, a recorded
+   derivative of a cleared asset, or a cleared `public/` file; if a derivative was placed or
+   changed by hand; or if a blocked file (the original NCAE photo) appears.
+   `PUBLISH_MODE=release` (PowerShell: `$env:PUBLISH_MODE='release'; npm.cmd run build`) also
+   rejects `preview` assets and unconfirmed rights: use it before any deployment.
+
+To withdraw an image: set its status to `private` (or remove the entry) and re-run step 4.

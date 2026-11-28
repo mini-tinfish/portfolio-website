@@ -1,0 +1,61 @@
+{
+  "about": "The publication record for photographs, project screenshots and public/ images. A file is private unless it has an entry here with status 'approved' (Ericka has cleared it for the public site) or 'preview' (allowed in local development and preview builds only; a release build rejects it). tools/optimize_images.py processes only those entries, and scripts/prerender.js fails the build if any other photograph or screenshot reaches dist/. Alt text or a filename in src/data/ never authorises anything. See CLAUDE.md, 'Publishing a photograph or screenshot'.",
+  "statuses": {
+    "approved": "Cleared by Ericka for the public site. Record the date in 'approved'.",
+    "preview": "Development and preview builds only (legacy files and anything not yet cleared). Rejected by a release build.",
+    "private": "Never processed or published. The default for anything not listed."
+  },
+  "assets": {
+    "wind-ensemble": {
+      "kind": "photo", "album": "university", "source": "public/images/band2025_performance.jpg",
+      "status": "preview", "approved": null, "rights": "to-confirm",
+      "notes": "Previous site photo. Reviewed November 2026: nothing sensitive. Photographer credit and consent of the other performers to confirm."
+    },
+    "gwc-board": {
+      "kind": "photo", "album": "leadership", "source": "public/images/gwc2025_execBoard.jpg",
+      "status": "preview", "approved": null, "rights": "to-confirm",
+      "notes": "Previous site photo. Reviewed November 2026: nothing sensitive. Photographer credit and consent of the other board members to confirm."
+    },
+    "gwc-clubfest": {
+      "kind": "photo", "album": "leadership", "source": "public/images/gwc2025_clubFest.png",
+      "status": "preview", "approved": null, "rights": "to-confirm",
+      "notes": "Previous site photo. Reviewed 28 November 2026: outdoor club table, a sign-up sheet with a QR code; no screens or personal data. Photographer credit and consent to confirm."
+    },
+    "jagathon": {
+      "kind": "photo", "album": "university", "source": "public/images/gwc2026_jagathon.jpg",
+      "status": "preview", "approved": null, "rights": "to-confirm",
+      "notes": "Previous site photo. Reviewed 28 November 2026: event badges carry no names; a blank projector screen. Consent of the other three people to confirm."
+    },
+    "sccs-breakfast": {
+      "kind": "photo", "album": "university", "source": "public/images/sccs2026_employerBreakfast.PNG",
+      "status": "preview", "approved": null, "rights": "to-confirm",
+      "notes": "Previous site photo. Reviewed 28 November 2026: an employer's public introduction slide and lanyard badges (not legible at web size). An employer representative appears: confirm consent."
+    },
+    "ncae-precomp": {
+      "kind": "photo", "album": "hackathons", "source": "public/images/ncae2026_preComp.jpg",
+      "status": "preview", "approved": null, "rights": "to-confirm", "legacyOnly": true,
+      "notes": "Previous site photo, used only by the preserved legacy page. NOT used on the new pages: laptop screens (one showing a terminal) and printed sheets are visible. Review at full size before any use."
+    },
+    "ncae-postcomp-public": {
+      "kind": "photo", "album": "hackathons", "source": "public/images/ncae2026_postComp.jpg",
+      "status": "preview", "approved": null, "rights": "to-confirm", "legacyOnly": true,
+      "notes": "The REDACTED copy that replaced the original on this branch (legacy page only). The original is blocked by scripts/blocked-assets.json."
+    },
+    "ncae-postcomp-redacted": {
+      "kind": "photo", "album": "hackathons", "source": "masters/photos/redacted/ncae2026_postComp-redacted.jpg",
+      "status": "private", "approved": null, "rights": "to-confirm",
+      "notes": "Redacted review copy. Awaiting Ericka's review."
+    },
+    "ncae-postcomp-redacted-cropped": {
+      "kind": "photo", "album": "hackathons", "source": "masters/photos/redacted/ncae2026_postComp-redacted-cropped.jpg",
+      "status": "private", "approved": null, "rights": "to-confirm",
+      "notes": "Redacted review copy (tighter crop). Awaiting Ericka's review."
+    },
+    "favicon": { "kind": "design", "source": "public/favicon.ico", "status": "preview", "approved": null, "rights": "own-work", "notes": "EMT monogram (generated)." },
+    "apple-touch-icon": { "kind": "design", "source": "public/apple-touch-icon.png", "status": "preview", "approved": null, "rights": "own-work", "notes": "EMT monogram (generated)." },
+    "social-discord": { "kind": "design", "source": "public/images/social/discord.png", "status": "preview", "approved": null, "rights": "to-confirm", "legacyOnly": true, "notes": "Previous site icon." },
+    "social-github": { "kind": "design", "source": "public/images/social/github.png", "status": "preview", "approved": null, "rights": "to-confirm", "legacyOnly": true, "notes": "Previous site icon." },
+    "social-instagram": { "kind": "design", "source": "public/images/social/instagram.png", "status": "preview", "approved": null, "rights": "to-confirm", "legacyOnly": true, "notes": "Previous site icon." },
+    "social-linkedin": { "kind": "design", "source": "public/images/social/linkedin.png", "status": "preview", "approved": null, "rights": "to-confirm", "legacyOnly": true, "notes": "Previous site icon." }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "photos/university/wind-ensemble-600.webp": {
+    "asset": "wind-ensemble",
+    "kind": "photo",
+    "width": 600,
+    "height": 800,
+    "sha256": "06f8fd9e8f4dcb54aa488be208292e485b3e77612c636b7cbfd7f414a20067f5"
+  },
+  "photos/university/wind-ensemble-1200.webp": {
+    "asset": "wind-ensemble",
+    "kind": "photo",
+    "width": 1200,
+    "height": 1600,
+    "sha256": "deaab300d5c6bc9affeacdaa607346b178af430dfe6bc6a15eb9513f1d7bf405"
+  },
+  "photos/leadership/gwc-board-600.webp": {
+    "asset": "gwc-board",
+    "kind": "photo",
+    "width": 600,
+    "height": 400,
+    "sha256": "7b68190200e7049d147b7a811cfd7c1480f08cda94c5b54d5a4d1c7c4e645732"
+  },
+  "photos/leadership/gwc-board-1200.webp": {
+    "asset": "gwc-board",
+    "kind": "photo",
+    "width": 1200,
+    "height": 800,
+    "sha256": "a0c8bde353c864908c780a851513bde7882141bb4af673d2349832fc520008e2"
+  },
+  "photos/leadership/gwc-clubfest-600.webp": {
+    "asset": "gwc-clubfest",
+    "kind": "photo",
+    "width": 600,
+    "height": 856,
+    "sha256": "5c0671e8998cd6578894219fd69b07d8e82196e6d354976551f3cd0d7ee1a8f0"
+  },
+  "photos/leadership/gwc-clubfest-1170.webp": {
+    "asset": "gwc-clubfest",
+    "kind": "photo",
+    "width": 1170,
+    "height": 1669,
+    "sha256": "d0e3d9e6cb3aba62d8c478fd02fedde265d51c42e630caa48b66ac3a49867a13"
+  },
+  "photos/university/jagathon-600.webp": {
+    "asset": "jagathon",
+    "kind": "photo",
+    "width": 600,
+    "height": 800,
+    "sha256": "092ffba5cf52f589c1600908b20f77cbc1e519cd406d86795e880ede96ecf05d"
+  },
+  "photos/university/jagathon-1200.webp": {
+    "asset": "jagathon",
+    "kind": "photo",
+    "width": 1200,
+    "height": 1600,
+    "sha256": "4700753b124ce663f118041a77673ac2dcf80e113825ae0acc960059828b9616"
+  },
+  "photos/university/sccs-breakfast-600.webp": {
+    "asset": "sccs-breakfast",
+    "kind": "photo",
+    "width": 600,
+    "height": 557,
+    "sha256": "bab1182ef5bdecdfe4b3cd4fd4963b54d6dd5f6b0bdec5dfe8f8a83258398733"
+  },
+  "photos/university/sccs-breakfast-1200.webp": {
+    "asset": "sccs-breakfast",
+    "kind": "photo",
+    "width": 1200,
+    "height": 1113,
+    "sha256": "f9f9d6a587b51d7ad57ae11679519e68930d90de15b9089e5eceaa8228ff227e"
+  }
+}
