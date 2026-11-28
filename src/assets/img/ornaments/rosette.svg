@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+  <!-- Eight-petalled rosette with a beaded ring: the imprint of a wax seal (original; used as a CSS mask) -->
+  <defs><ellipse id="petal" cx="0" cy="-23" rx="7.5" ry="13.5"/></defs>
+  <g fill="#000">
+    <use href="#petal"/>
+    <use href="#petal" transform="rotate(45)"/>
+    <use href="#petal" transform="rotate(90)"/>
+    <use href="#petal" transform="rotate(135)"/>
+    <use href="#petal" transform="rotate(180)"/>
+    <use href="#petal" transform="rotate(225)"/>
+    <use href="#petal" transform="rotate(270)"/>
+    <use href="#petal" transform="rotate(315)"/>
+    <circle r="7"/>
+  </g>
+  <circle r="44" fill="none" stroke="#000" stroke-width="4" stroke-dasharray="3.2 3.7"/>
+</svg>

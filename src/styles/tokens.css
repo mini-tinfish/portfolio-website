@@ -19,7 +19,7 @@
   --ebony-deep:    #120F0C;   /* deepest shadows                            */
   --walnut-deep:   #221913;   /* recessed panels                            */
   --walnut-light:  #3A2B21;   /* moulding highlights                        */
-  --forest-deep:   #222C23;   /* wallpaper ground, ledger shading           */
+  --forest-deep:   #222C23;   /* ledger shading                             */
   --leather:       #3E2024;   /* deep oxblood leather (brass text 5.5:1)    */
   --leather-deep:  #2B1518;
   --oxblood-deep:  #4E242A;   /* button hover                               */
@@ -29,6 +29,16 @@
   --rule:          rgb(184 155 101 / 0.38);
   --rule-faint:    rgb(184 155 101 / 0.18);
   --shadow-ink:    rgb(10 7 5 / 0.6);
+
+  /* ---- Palette: drawn from the botanical wallpaper ------------------------
+     Olive leaf and its dark ground. Ornament and surfaces only, never text. */
+  --olive:         #7C8A4E;   /* leaf highlight: strokes, rules            */
+  --olive-dim:     #4F5A33;
+  --olive-deep:    #23261A;   /* wallpaper ground                          */
+
+  /* ---- Reading surfaces (solid, dark) ------------------------------------ */
+  --surface-page:  #1B1713;   /* the main leaf of the folio                 */
+  --surface-side:  #201B15;   /* sidebar leaves                              */
 
   /* Gilt: a burnished gold gradient for display lettering (large text only) */
   --gilt: linear-gradient(176deg, #F0DDB0 0%, var(--brass-bright) 30%, var(--brass) 55%,
@@ -47,7 +57,7 @@
   --color-focus:         var(--brass-bright);
 
   /* ---- Type families ------------------------------------------------------
-     blackletter  hero name, major chapter titles, ex libris (display only)
+     blackletter  the name, major chapter titles, ex libris (display only)
      display      IM Fell English: headings, titles, title-page lines
      smallcaps    IM Fell English SC: navigation, labels, buttons, numerals
      script       Pinyon Script: calligraphic accents (alias, marginal notes)
@@ -61,18 +71,16 @@
   /* ---- Fluid type scale (≈360px → 1440px viewports) ---------------------- */
   --step--2: clamp(0.82rem, 0.8rem + 0.1vw,   0.9rem);
   --step--1: clamp(0.94rem, 0.9rem + 0.15vw,  1.03rem);
-  --step-0:  clamp(1.13rem, 1.08rem + 0.2vw,  1.25rem);   /* body 18 → 20px */
-  --step-1:  clamp(1.3rem,  1.2rem + 0.45vw,  1.6rem);
-  --step-2:  clamp(1.55rem, 1.36rem + 0.8vw,  2.1rem);
-  --step-3:  clamp(1.9rem,  1.58rem + 1.4vw,  2.9rem);
-  --step-4:  clamp(2.3rem,  1.8rem + 2.2vw,   3.9rem);
-  --step-5:  clamp(2.9rem,  2.05rem + 3.8vw,  5.6rem);
-  --step-6:  clamp(3.3rem,  2rem + 6.4vw,     8.4rem);
-  --step-7:  clamp(3.6rem,  2rem + 7.6vw,     9.6rem);   /* hero name       */
+  --step-0:  clamp(1.08rem, 1.04rem + 0.2vw,  1.2rem);    /* body 17 → 19px */
+  --step-1:  clamp(1.25rem, 1.16rem + 0.45vw, 1.5rem);
+  --step-2:  clamp(1.5rem,  1.32rem + 0.8vw,  2rem);
+  --step-3:  clamp(1.8rem,  1.5rem + 1.3vw,   2.7rem);
+  --step-4:  clamp(2.2rem,  1.75rem + 2vw,    3.5rem);
+  --step-5:  clamp(2.6rem,  1.9rem + 3.2vw,   4.8rem);
 
   --leading-tight: 0.95;
   --leading-snug:  1.2;
-  --leading-body:  1.62;
+  --leading-body:  1.6;
   --tracking-sc:   0.08em;      /* IM Fell SC needs only light tracking     */
 
   /* ---- Space ------------------------------------------------------------- */
@@ -83,33 +91,37 @@
   --space-m:   1.5rem;
   --space-l:   2rem;
   --space-xl:  3rem;
-  --space-2xl: clamp(3.5rem, 2.8rem + 3vw, 5rem);
-  --space-3xl: clamp(4.5rem, 3rem + 6vw, 8rem);
-  --space-section: clamp(4rem, 2.5rem + 5vw, 7rem);
+  --space-2xl: clamp(3rem, 2.4rem + 2.5vw, 4.5rem);
 
-  /* ---- Layout ------------------------------------------------------------ */
-  --content-max: 78rem;
-  --measure:     62ch;
-  --gutter:      clamp(1rem, 4vw, 3rem);
-  --header-h:    4.75rem;
+  /* ---- Folio ------------------------------------------------------------- */
+  --folio-max:    78rem;                                  /* the bound volume  */
+  --folio-margin: clamp(0.5rem, -0.25rem + 3vw, 2.75rem); /* wallpaper around it */
+  --frame-w:      clamp(9px, 0.25rem + 0.7vw, 18px);      /* carved walnut frame */
+  --corner-size:  clamp(4.5rem, 2.6rem + 5.6vw, 9.5rem);  /* brass vine corners  */
+  --wallpaper-size: 541px;                                /* 75% of the repeat   */
+  --measure:      66ch;
 
   /* ---- Borders & radii --------------------------------------------------- */
   --border-thin:   1px solid var(--rule);
   --border-faint:  1px solid var(--rule-faint);
+  --border-double: 3px double var(--brass-dim);
   --radius:        2px;
-  --tooled-size:   clamp(56px, 4vw + 36px, 88px);  /* corner size of tooled frames */
+  --tooled-size:   clamp(44px, 2vw + 34px, 64px);  /* corner size of tooled frames */
 
   /* ---- Ornament assets (CSS masks, tinted with background-color) --------- */
-  --img-frieze:     url("../img/ornaments/ornament-rule-tile.webp");
-  --img-frieze-v:   url("../img/ornaments/ornament-rule-tile-vertical.webp");
-  --img-quatrefoil: url("../img/patterns/quatrefoil.svg");
-  --img-fleuron:    url("../img/ornaments/fleuron.svg");
-  --img-swash:      url("../img/ornaments/swash.svg");
-  --img-corner:     url("../img/ornaments/corner-flourish.svg");
-  --img-arch:       url("../img/ornaments/arch.svg");
-  --img-tooled:     url("../img/ornaments/frame-tooled.svg");
-  --img-bookshelf:  url("../img/ornaments/bookshelf.svg");
-  --img-walnut:     url("../img/textures/texture-walnut-1200.webp");
+  --img-frieze:     url("../assets/img/ornaments/ornament-rule-tile.webp");
+  --img-frieze-v:   url("../assets/img/ornaments/ornament-rule-tile-vertical.webp");
+  --img-corner-vine: url("../assets/img/ornaments/ornament-corner-mask.webp");
+  --img-quatrefoil: url("../assets/img/patterns/quatrefoil.svg");
+  --img-fleuron:    url("../assets/img/ornaments/fleuron.svg");
+  --img-rosette:    url("../assets/img/ornaments/rosette.svg");
+  --img-swash:      url("../assets/img/ornaments/swash.svg");
+  --img-lancet:     url("../assets/img/ornaments/lancet.svg");
+  --img-lancet-tracery: url("../assets/img/ornaments/lancet-tracery.svg");
+  --img-tooled:     url("../assets/img/ornaments/frame-tooled.svg");
+  --img-bookshelf:  url("../assets/img/ornaments/bookshelf.svg");
+  --img-walnut:     url("../assets/img/textures/texture-walnut-1200.webp");
+  --img-botanical:  url("../assets/img/textures/texture-botanical-tile-722.webp");
 
   /* ---- Motion ------------------------------------------------------------ */
   --ease-out:   cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -118,6 +130,5 @@
   --dur-slow:   900ms;
 
   /* ---- Layers ------------------------------------------------------------ */
-  --z-header: 50;
-  --z-skip:   100;
+  --z-skip: 100;
 }

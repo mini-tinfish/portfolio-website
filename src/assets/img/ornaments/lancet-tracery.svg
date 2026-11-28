@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Gothic window tracery drawn for this site (original; used as a CSS mask over lancet.svg).
+       Twin moulding along the arch, two cusped sub-lancets, a quatrefoil oculus and leading. -->
+  <path d="M2 200V88A98 98 0 0 1 50 3.72A98 98 0 0 1 98 88V200"/>
+  <path d="M7 200V88A93 93 0 0 1 50 9.59A93 93 0 0 1 93 88V200" stroke-width="1.4"/>
+  <path d="M13 196V124A34 34 0 0 1 30 94.56A34 34 0 0 1 47 124V196"/>
+  <path d="M53 196V124A34 34 0 0 1 70 94.56A34 34 0 0 1 87 124V196"/>
+  <path d="M7 196H93" stroke-width="3.2"/>
+  <circle cx="30" cy="110" r="6.5" stroke-width="1.8"/>
+  <circle cx="70" cy="110" r="6.5" stroke-width="1.8"/>
+  <circle cx="50" cy="52" r="17"/>
+  <circle cx="43.6" cy="52" r="6.4" stroke-width="1.8"/>
+  <circle cx="56.4" cy="52" r="6.4" stroke-width="1.8"/>
+  <circle cx="50" cy="45.6" r="6.4" stroke-width="1.8"/>
+  <circle cx="50" cy="58.4" r="6.4" stroke-width="1.8"/>
+  <circle cx="50" cy="52" r="2" fill="#000" stroke="none"/>
+  <path d="M33 66.5 30 94.56M67 66.5 70 94.56M50 69V196" stroke-width="1.8"/>
+  <path d="M13 146H47M53 146H87M13 171H47M53 171H87" stroke-width="1"/>
+</svg>

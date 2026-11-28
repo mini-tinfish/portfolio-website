@@ -5,37 +5,37 @@
 /* ---- Self-hosted fonts (SIL Open Font License; see assets/fonts/OFL-*.txt) */
 @font-face {
   font-family: "EB Garamond";
-  src: url("../fonts/eb-garamond-latin-var.woff2") format("woff2");
+  src: url("../assets/fonts/eb-garamond-latin-var.woff2") format("woff2");
   font-weight: 400 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "EB Garamond";
-  src: url("../fonts/eb-garamond-italic-latin.woff2") format("woff2");
+  src: url("../assets/fonts/eb-garamond-italic-latin.woff2") format("woff2");
   font-weight: 400; font-style: italic; font-display: swap;
 }
 @font-face {
   font-family: "IM Fell English";
-  src: url("../fonts/im-fell-english-latin.woff2") format("woff2");
+  src: url("../assets/fonts/im-fell-english-latin.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "IM Fell English";
-  src: url("../fonts/im-fell-english-italic-latin.woff2") format("woff2");
+  src: url("../assets/fonts/im-fell-english-italic-latin.woff2") format("woff2");
   font-weight: 400; font-style: italic; font-display: swap;
 }
 @font-face {
   font-family: "IM Fell English SC";
-  src: url("../fonts/im-fell-english-sc-latin.woff2") format("woff2");
+  src: url("../assets/fonts/im-fell-english-sc-latin.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "UnifrakturMaguntia";
-  src: url("../fonts/unifraktur-maguntia-latin.woff2") format("woff2");
+  src: url("../assets/fonts/unifraktur-maguntia-latin.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "Pinyon Script";
-  src: url("../fonts/pinyon-script-latin.woff2") format("woff2");
+  src: url("../assets/fonts/pinyon-script-latin.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
 }
 
@@ -50,23 +50,29 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--space-s));
   overflow-x: clip;
+  /* No background here: the body's wallpaper then covers the whole canvas,
+     including the margin above the folio. */
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 
-/* ---- Page ----------------------------------------------------------------- */
+/* ---- Page: the botanical wallpaper of the room around the folio -----------
+   Toned down just enough for the folio to stand forward; the scrolls, flower
+   heads and birds stay clearly visible. A soft vignette darkens the edges.  */
 body {
   min-height: 100vh;
   overflow-x: clip;
-  background-color: var(--color-bg);
+  background-color: var(--olive-deep);
   background-image:
-    radial-gradient(ellipse 60% 40% at 85% 8%,  rgb(184 155 101 / 0.06), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 8% 55%,  rgb(99 47 54 / 0.09),   transparent 70%),
-    radial-gradient(ellipse 60% 45% at 92% 92%, rgb(48 60 48 / 0.18),   transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9  0 0 0 0 0.85  0 0 0 0 0.75  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 85% 70% at 50% 35%, transparent 40%, rgb(12 10 7 / 0.5) 100%),
+    linear-gradient(rgb(18 15 10 / 0.24), rgb(18 15 10 / 0.24)),
+    var(--img-botanical);
+  background-size: 100% 100vh, auto, var(--wallpaper-size) auto;
+  background-repeat: no-repeat, repeat, repeat;
+  background-attachment: fixed, scroll, scroll;
+  background-position: center top, 0 0, center top;
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--step-0);

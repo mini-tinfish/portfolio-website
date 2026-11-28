@@ -1,16 +1,17 @@
 # Supplied master images. They contain Canva export metadata (user and
-# document IDs, team name), so they are kept locally but never committed or
-# published. The site uses the metadata-free *-<width>.webp derivatives made
-# by tools/optimize_images.py. Re-export without metadata to commit a master.
-assets/img/brand/emblem-tinfish.png
-assets/img/ornaments/frame-gilt.png
-assets/img/ornaments/ornament-corner.png
-assets/img/ornaments/ornament-rule.png
-assets/img/portraits/hero-portrait.jpg
-assets/img/textures/texture-botanical.jpg
-assets/img/textures/texture-walnut.jpg
-assets/img/vignettes/vignette-medieval.png
+# document IDs, team name, author), so they are kept locally but never
+# committed or published. tools/optimize_images.py reads them and writes
+# metadata-free derivatives into src/assets/img/. A backup copy is kept
+# outside the repository (C:\Users\Ericka\portfolio-masters-backup\).
+masters/
+
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+*.local
 
 # Local tooling
 __pycache__/
 *.pyc
+.venv/

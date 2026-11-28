@@ -1,21 +1,25 @@
 """
 Generate web-optimised copies of the supplied master images.
 
-Masters (the files you supply) are never modified. Derivatives are written
-next to them with a width suffix, e.g. hero-portrait.jpg -> hero-portrait-640.webp.
-All metadata (EXIF, XMP, Canva IDs) is stripped from the derivatives.
+Masters live in masters/<group>/ (git-ignored: they carry Canva metadata) and
+are never modified. Derivatives are written to src/assets/img/<group>/ with a
+width suffix, e.g. masters/portraits/hero-portrait.jpg ->
+src/assets/img/portraits/hero-portrait-640.webp. Favicons go to public/.
+All metadata (EXIF, XMP, ICC, Canva IDs) is stripped from the derivatives.
 
-Usage (from the repository root, with Pillow installed):
+Usage (from the repository root, with Pillow installed in a venv):
     python tools/optimize_images.py
 
-Re-run it whenever you replace a master image.
+Re-run it whenever you replace or add a master image.
 """
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-IMG = ROOT / "assets" / "img"
+MASTERS = ROOT / "masters"
+OUT = ROOT / "src" / "assets" / "img"
+PUBLIC = ROOT / "public"
 
 # master path -> (widths, quality, crop-to-visible-pixels)
 JOBS = {
@@ -25,6 +29,11 @@ JOBS = {
     "vignettes/vignette-medieval.png": ([400, 800], 86, True),
     "textures/texture-walnut.jpg":     ([1200], 78, False),
 }
+
+# The botanical wallpaper repeats every ~722.4 x 430.3 px (measured by
+# self-similarity). One repeat is cut out so CSS can tile it without seams.
+BOTANICAL_REPEAT = (722, 430)
+BOTANICAL_ORIGIN = (240, 300)
 
 
 def crop_to_content(im: Image.Image, pad: int = 8) -> Image.Image:
@@ -47,12 +56,30 @@ def clean_copy(im: Image.Image) -> Image.Image:
     return out
 
 
+def dest_for(rel: str, name: str) -> Path:
+    d = OUT / Path(rel).parent
+    d.mkdir(parents=True, exist_ok=True)
+    return d / name
+
+
+def alpha_mask(im: Image.Image) -> Image.Image:
+    """Keep only the alpha channel (black pixels), for use as a CSS mask."""
+    tile = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    tile.putalpha(im.getchannel("A"))
+    return tile
+
+
+def report(dest: Path, im: Image.Image) -> None:
+    print(f"  -> {dest.relative_to(ROOT)} ({im.width}x{im.height}, {dest.stat().st_size // 1024} KB)")
+
+
 def run() -> None:
     for rel, (widths, quality, crop) in JOBS.items():
-        src = IMG / rel
+        src = MASTERS / rel
         if not src.exists():
             print(f"skip (missing): {rel}")
             continue
+        print(rel)
         im = clean_copy(Image.open(src))
         if crop:
             im = crop_to_content(im)
@@ -60,27 +87,48 @@ def run() -> None:
             w = min(w, im.width)
             h = round(im.height * w / im.width)
             out = im.resize((w, h), Image.LANCZOS)
-            dest = src.with_name(f"{src.stem}-{w}.webp")
+            dest = dest_for(rel, f"{src.stem}-{w}.webp")
             out.save(dest, "WEBP", quality=quality, method=6)
-            print(f"{rel} -> {dest.relative_to(ROOT)} ({w}x{h}, {dest.stat().st_size // 1024} KB)")
+            report(dest, out)
 
     # Frieze tiles from the ornament rule: trimmed tight to the artwork so that
     # repeated copies join edge to edge, plus a vertical (rotated) version.
-    rule_src = IMG / "ornaments/ornament-rule.png"
-    if rule_src.exists():
-        rule = crop_to_content(clean_copy(Image.open(rule_src)), pad=0)
-        alpha = rule.getchannel("A")
-        tile = Image.new("RGBA", rule.size, (0, 0, 0, 0))
-        tile.putalpha(alpha)
-        tile = tile.resize((800, round(tile.height * 800 / tile.width)), Image.LANCZOS)
-        for name, im in (("ornament-rule-tile.webp", tile),
-                         ("ornament-rule-tile-vertical.webp", tile.rotate(90, expand=True))):
-            dest = rule_src.with_name(name)
+    rel = "ornaments/ornament-rule.png"
+    if (MASTERS / rel).exists():
+        print(rel)
+        rule = alpha_mask(crop_to_content(clean_copy(Image.open(MASTERS / rel)), pad=0))
+        rule = rule.resize((800, round(rule.height * 800 / rule.width)), Image.LANCZOS)
+        for name, im in (("ornament-rule-tile.webp", rule),
+                         ("ornament-rule-tile-vertical.webp", rule.rotate(90, expand=True))):
+            dest = dest_for(rel, name)
             im.save(dest, "WEBP", lossless=True, method=6)
-            print(f"frieze -> {dest.relative_to(ROOT)} ({im.width}x{im.height}, {dest.stat().st_size // 1024} KB)")
+            report(dest, im)
+
+    # Corner ornament: black line art -> alpha-only mask, trimmed flush to the
+    # artwork so it sits exactly in a corner. Drawn as a bottom-left corner;
+    # CSS mirrors it for the other three.
+    rel = "ornaments/ornament-corner.png"
+    if (MASTERS / rel).exists():
+        print(rel)
+        corner = alpha_mask(crop_to_content(clean_copy(Image.open(MASTERS / rel)), pad=0))
+        dest = dest_for(rel, "ornament-corner-mask.webp")
+        corner.save(dest, "WEBP", lossless=True, method=6)
+        report(dest, corner)
+
+    # Botanical wallpaper: one seamless repeat, full resolution.
+    rel = "textures/texture-botanical.jpg"
+    if (MASTERS / rel).exists():
+        print(rel)
+        wall = clean_copy(Image.open(MASTERS / rel))
+        x, y = BOTANICAL_ORIGIN
+        w, h = BOTANICAL_REPEAT
+        tile = wall.crop((x, y, x + w, y + h))
+        dest = dest_for(rel, f"texture-botanical-tile-{w}.webp")
+        tile.save(dest, "WEBP", quality=82, method=6)
+        report(dest, tile)
 
     # Favicons from the emblem (square canvas, fish centred)
-    fish = crop_to_content(clean_copy(Image.open(IMG / "brand/emblem-tinfish.png")), pad=0)
+    fish = crop_to_content(clean_copy(Image.open(MASTERS / "brand/emblem-tinfish.png")), pad=0)
 
     def square(size: int, bg=None, scale: float = 0.92) -> Image.Image:
         canvas = Image.new("RGBA", (size, size), bg or (0, 0, 0, 0))
@@ -90,9 +138,9 @@ def run() -> None:
                                ((size - fw) // 2, (size - fh) // 2))
         return canvas
 
-    square(256).save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
-    square(180, bg=(44, 33, 27, 255), scale=0.8).convert("RGB").save(ROOT / "apple-touch-icon.png")
-    print("favicon.ico, apple-touch-icon.png")
+    square(256).save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    square(180, bg=(44, 33, 27, 255), scale=0.8).convert("RGB").save(PUBLIC / "apple-touch-icon.png")
+    print("favicon.ico, apple-touch-icon.png -> public/")
 
 
 if __name__ == "__main__":

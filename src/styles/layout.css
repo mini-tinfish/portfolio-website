@@ -1,0 +1,388 @@
+/* ==========================================================================
+   LAYOUT — the folio (shared frame), masthead, tabs, colophon, and the
+   shared pieces every page uses: sidebar boxes and headings.
+   ========================================================================== */
+
+/* ---- The folio: a walnut-framed volume set on the wallpaper ---------------- */
+.folio {
+  --corner-inset: calc(var(--frame-w) * -0.55);
+  position: relative;
+  width: min(100% - 2 * var(--folio-margin), var(--folio-max));
+  margin: var(--folio-margin) auto;
+  padding: var(--frame-w);
+  background-color: var(--walnut);
+  background-image:
+    linear-gradient(135deg, rgb(255 230 190 / 0.07), transparent 35%, transparent 65%, rgb(0 0 0 / 0.3)),
+    var(--img-walnut);
+  background-size: auto, 700px;
+  box-shadow:
+    inset 0 0 0 1px rgb(212 188 138 / 0.35),
+    0 0 0 1px rgb(0 0 0 / 0.85),
+    0 0 0 2px var(--brass-dim),
+    0 0 0 3px rgb(0 0 0 / 0.75),
+    0 34px 80px -24px rgb(0 0 0 / 0.9),
+    0 0 140px rgb(0 0 0 / 0.5);
+}
+.folio::after {                       /* gilt bead where frame meets page */
+  content: "";
+  position: absolute;
+  inset: var(--frame-w);
+  z-index: 3;
+  border: 1px solid var(--brass-dim);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(0 0 0 / 0.5), inset 0 0 18px rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+.folio__body { display: block; background: var(--surface-page); }
+.folio__body:focus { outline: none; }
+.folio__body:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
+
+/* ---- Masthead: a title page between two Gothic windows --------------------- */
+.masthead {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-l);
+  padding:
+    clamp(1.5rem, 0.9rem + 1.8vw, 2.5rem)
+    clamp(2.5rem, -0.5rem + 7vw, 7.5rem)
+    clamp(1.25rem, 0.8rem + 1.4vw, 2rem);
+  background-color: var(--walnut-deep);
+  background-image:
+    radial-gradient(ellipse 40% 80% at 50% 50%, rgb(214 178 110 / 0.15), transparent 72%),
+    linear-gradient(180deg, rgb(10 8 6 / 0.4), rgb(10 8 6 / 0.62)),
+    var(--img-walnut);
+  background-size: auto, auto, 900px;
+}
+.masthead::before {                   /* faint quatrefoil diaper on the panel */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--brass);
+  -webkit-mask: var(--img-quatrefoil) center / 46px repeat;
+          mask: var(--img-quatrefoil) center / 46px repeat;
+  opacity: 0.045;
+}
+.masthead__window { --lancet-w: clamp(5.5rem, 2.6rem + 4.2vw, 8.25rem); }
+
+.masthead__title {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.masthead__kicker {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-0);
+  color: var(--color-text-muted);
+}
+.masthead__name {
+  margin-top: 0.12em;
+  font-family: var(--font-blackletter);
+  font-size: clamp(2.35rem, 0.9rem + 4.6vw, 5.4rem);
+  line-height: 1.05;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+.masthead__name-text { filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.55)); }
+.masthead__home { text-decoration: none; }
+.masthead__home:hover .masthead__name-text { filter: drop-shadow(0 0 10px rgb(212 188 138 / 0.35)); }
+.masthead__swash { width: min(100%, 19rem); margin-block: 0.25rem 0.1rem; }
+.masthead__alias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.55em;
+}
+.masthead__alias-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-0);
+  color: var(--color-text-muted);
+}
+.masthead__alias-name {
+  font-family: var(--font-script);
+  font-size: var(--step-3);
+  line-height: 1.15;
+  color: var(--brass-bright);
+}
+.masthead__field {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: 0.3rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--rule-faint);
+  font-family: var(--font-smallcaps);
+  font-size: var(--step-0);
+  letter-spacing: var(--tracking-sc);
+  color: var(--color-text);
+}
+.masthead__field .fleuron { color: var(--brass); }
+.masthead__field span { text-wrap: balance; }
+
+/* The fish swims out of the left window toward the title */
+.masthead__emblem {
+  position: absolute;
+  z-index: 5;
+  left: calc(clamp(2.5rem, -0.5rem + 7vw, 7.5rem) + clamp(2.2rem, 1rem + 2.2vw, 4.25rem));
+  bottom: clamp(0.6rem, 0.2rem + 1.2vw, 1.5rem);
+  width: clamp(6rem, 2.5rem + 6vw, 10.5rem);
+  height: auto;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.6)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.6));
+}
+
+@media (max-width: 47.99em) {
+  /* Without room for the windows, the masthead itself is papered with the
+     botanical wallpaper, darkened at the centre behind the lettering. */
+  .masthead {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-inline: clamp(1.75rem, 1rem + 4vw, 3rem);
+    background-image:
+      radial-gradient(ellipse 62% 58% at 50% 55%, rgb(22 17 13 / 0.9) 30%, rgb(22 17 13 / 0.62) 70%, rgb(22 17 13 / 0.38)),
+      var(--img-botanical);
+    background-size: auto, 400px auto;
+    background-position: center, center top;
+  }
+  .masthead::before { display: none; }
+  .masthead__window { display: none; }
+  .masthead__emblem {
+    position: static;
+    order: -1;
+    width: 6.75rem;
+    margin-bottom: 0.15rem;
+    transform: rotate(-4deg);
+  }
+  .masthead__field { flex-wrap: wrap; justify-content: center; text-align: center; }
+}
+@media (max-width: 29.99em) {
+  .masthead__kicker { font-size: var(--step--1); max-width: 16rem; }
+  .masthead__field { font-size: var(--step--1); }
+  .masthead__field .fleuron { display: none; }
+}
+
+/* ---- Tabs: gabled index tabs along a walnut rail ---------------------------
+   The gable shape lives on two pseudo-elements (brass edge + fill), so the
+   link itself is never clipped and its focus ring stays fully visible.     */
+.tabs {
+  position: relative;
+  padding: var(--space-xs) clamp(1rem, 3vw, 3rem) 0;
+  background-color: var(--walnut-deep);
+  background-image:
+    linear-gradient(180deg, rgb(10 8 6 / 0.65), rgb(10 8 6 / 0.35)),
+    var(--img-walnut);
+  background-size: auto, 700px;
+  border-bottom: 1px solid var(--brass-dim);
+  box-shadow: inset 0 -5px 8px -6px rgb(0 0 0 / 0.8);
+}
+.tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-3xs) clamp(0.25rem, 0.6vw, 0.55rem);
+}
+.tabs__tab {
+  --edge: var(--rule);
+  --fill-top: var(--walnut-light);
+  --fill-bottom: var(--walnut-deep);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem clamp(0.8rem, 0.5rem + 0.8vw, 1.35rem) 0.5rem;
+  font-family: var(--font-smallcaps);
+  font-size: var(--step-0);
+  letter-spacing: var(--tracking-sc);
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: color var(--dur-fast) ease;
+}
+.tabs__tab::before,
+.tabs__tab::after {
+  content: "";
+  position: absolute;
+  clip-path: polygon(0 11px, 50% 0, 100% 11px, 100% 100%, 0 100%);
+}
+.tabs__tab::after  { inset: 0; z-index: -2; background: var(--edge); }
+.tabs__tab::before {
+  inset: 1px 1px 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--fill-top), var(--fill-bottom));
+}
+.tabs__tab:hover { --edge: var(--brass-bright); color: var(--brass-bright); }
+.tabs__tab[aria-current="page"] {
+  --edge: var(--brass);
+  --fill-top: #3E4B3C;
+  --fill-bottom: var(--forest);
+}
+.tabs__tab[aria-current="page"]::before {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgb(228 216 191 / 0.12), transparent 70%),
+    linear-gradient(180deg, var(--fill-top), var(--fill-bottom));
+}
+.tabs__tab--resume {
+  --edge: var(--brass);
+  --fill-top: #7A3943;
+  --fill-bottom: var(--oxblood-deep);
+}
+.tabs__tab--resume:hover { color: var(--parchment); --fill-top: var(--oxblood); }
+.tabs__item--resume { margin-inline-start: clamp(0rem, 1vw, 0.75rem); }
+
+@media (max-width: 63.99em) {
+  .tabs__tab { font-size: var(--step--1); padding-inline: clamp(0.55rem, 0.2rem + 0.9vw, 0.9rem); }
+  .tabs__item--resume { margin-inline-start: 0; }
+}
+@media (max-width: 39.99em) {
+  .tabs { padding-inline: var(--space-s); }
+  .tabs__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .tabs__tab { height: 100%; padding-inline: 0.35rem; font-size: var(--step--1); }
+  .tabs__item--resume { grid-column: 1 / -1; margin: 0; }
+}
+
+/* ---- Sidebar box: a titled collection ------------------------------------- */
+.sidebox + .sidebox { margin-top: var(--space-m); }
+.sidebox__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  margin-bottom: var(--space-xs);
+  padding: 0.4rem 0.4rem 0.35rem;
+  font-family: var(--font-smallcaps);
+  font-size: var(--step-0);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  line-height: 1.2;
+  color: var(--color-text-muted);       /* linen on forest: small text rule */
+  background: linear-gradient(180deg, #384536, var(--forest) 50%, #283328);
+  border-block: 1px solid var(--brass-dim);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(228 216 191 / 0.08);
+}
+.sidebox__title .fleuron { width: 0.75em; height: 0.75em; color: var(--brass); }
+.sidebox__text { color: var(--color-text); }
+.sidebox__script {
+  font-family: var(--font-script);
+  font-size: var(--step-3);
+  line-height: 1.1;
+  color: var(--brass-bright);
+  text-align: center;
+}
+.sidebox__more { margin-top: var(--space-3xs); text-align: right; }
+
+/* ---- Section heading: rule, leaf, italic title, leaf, rule ----------------- */
+.section-head { margin-bottom: var(--space-m); text-align: center; }
+.section-head__kicker {
+  font-family: var(--font-smallcaps);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-sc);
+  color: var(--color-text-muted);
+}
+.section-head__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-3);
+  line-height: 1.15;
+}
+.section-head__title .fleuron { width: 0.6em; height: 0.6em; color: var(--brass); }
+.section-head__title::before,
+.section-head__title::after {
+  content: "";
+  flex: 1 1 1.5rem;
+  max-width: 6rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass-dim));
+}
+.section-head__title::after { background: linear-gradient(90deg, var(--brass-dim), transparent); }
+
+/* ---- Chapter opening (inner pages) ------------------------------------------ */
+.chapter-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+}
+.chapter-head__text { display: grid; justify-items: start; }
+.chapter-head__title {
+  font-family: var(--font-blackletter);
+  font-size: var(--step-5);
+  line-height: 1.05;
+  overflow-wrap: normal;
+}
+.chapter-head__swash { margin-inline: 0; width: min(100%, 18rem); }
+@media (max-width: 34.99em) {
+  .chapter-head { flex-direction: column; text-align: center; }
+  .chapter-head__text { justify-items: center; }
+  .chapter-head .kicker { justify-content: center; }
+  .chapter-head__swash { margin-inline: auto; }
+}
+
+/* ---- Colophon: ex libris and imprint ---------------------------------------- */
+.colophon {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-m) var(--space-xl);
+  padding: var(--space-l) clamp(2.5rem, -0.5rem + 8vw, 9rem) clamp(2rem, 1rem + 3vw, 3.5rem);
+  background-color: var(--ebony-deep);
+  background-image:
+    linear-gradient(rgb(18 15 12 / 0.88), rgb(18 15 12 / 0.94)),
+    var(--img-walnut);
+  background-size: auto, 700px;
+  color: var(--color-text-muted);
+}
+.colophon__bookplate {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-s) var(--space-l) var(--space-xs);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgb(228 216 191 / 0.06), transparent 65%),
+    var(--forest-deep);
+  border: 1px solid var(--brass-dim);
+  outline: 1px solid var(--rule-faint);
+  outline-offset: 4px;
+}
+.colophon__ex { font-family: var(--font-blackletter); font-size: var(--step-2); line-height: 1.1; white-space: nowrap; }
+.colophon__emblem { width: 6.5rem; height: auto; margin-block: 0.2rem; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.5)); }
+.colophon__name {
+  font-family: var(--font-smallcaps);
+  font-size: var(--step--1);
+  letter-spacing: var(--tracking-sc);
+  color: var(--color-text);
+}
+.colophon__alias { margin-top: -0.2em; font-family: var(--font-script); font-size: var(--step-1); color: var(--color-accent); }
+.colophon__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-l);
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-smallcaps);
+  letter-spacing: var(--tracking-sc);
+}
+.colophon__links a { display: inline-flex; align-items: center; min-height: 44px; }
+.colophon__imprint { margin-top: var(--space-2xs); font-style: italic; font-size: var(--step--1); }
+@media (max-width: 43.99em) {
+  .colophon { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .colophon__links { justify-content: center; gap: 0 var(--space-m); }
+}
