@@ -52,20 +52,19 @@
   --color-focus:         var(--brass-bright);
 
   /* ---- Type families (three primary + one accent) ---------------------------
-     Almendra          name, headings (700), navigation and labels (400)
-     Almendra Display  decorative page titles only, 40px and larger
+     Almendra          name, page titles and headings (700); navigation and
+                       labels (400)
      Alegreya          all reading text and professional detail
      Pinyon Script     the alias and handwritten notes, never facts
      UnifrakturMaguntia  "Ex Libris" only                                    */
   --font-display:     "Almendra", Georgia, serif;
-  --font-title:       "Almendra Display", "Almendra", Georgia, serif;
   --font-body:        "Alegreya", Georgia, "Times New Roman", serif;
   --font-script:      "Pinyon Script", "Snell Roundhand", cursive;
   --font-blackletter: "UnifrakturMaguntia", serif;
 
   /* ---- Type sizes (≈360px → 1440px viewports) ----------------------------- */
   --size-name:    clamp(2.4rem, 1.5rem + 3vw, 4.25rem);       /* 38 → 68px */
-  --size-title:   clamp(2.5rem, 1.95rem + 2vw, 3.25rem);      /* 40 → 52px */
+  --size-title:   clamp(2.25rem, 1.8rem + 1.8vw, 3rem);       /* 36 → 48px */
   --size-h2:      clamp(1.625rem, 1.4rem + 0.8vw, 2rem);      /* 26 → 32px */
   --size-h3:      clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem);      /* 21 → 24px */
   --size-body:    clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17 → 19px */
@@ -106,6 +105,7 @@
   --img-corner-vine: url("../assets/img/ornaments/ornament-corner-mask.webp");
   --img-photo-corner: url("../assets/img/ornaments/photo-corner-300.webp");
   --img-paper:       url("../assets/img/textures/paper-scrap-900.webp");
+  --img-leather:     url("../assets/img/textures/texture-leather-1200.webp");
   --img-walnut:      url("../assets/img/textures/texture-walnut-1200.webp");
   --img-botanical:   url("../assets/img/textures/texture-botanical-tile-722.webp");
 

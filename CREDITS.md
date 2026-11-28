@@ -8,20 +8,19 @@ licence. Entries marked **⚠ To confirm** must be resolved before the site is p
 | Typeface | Copyright | Licence |
 |---|---|---|
 | Almendra (Regular, Bold) | © 2011–2012 Ana Sanfelippo, Reserved Font Name "Almendra" | SIL Open Font License 1.1 (`OFL-almendra.txt`) |
-| Almendra Display | © 2011–2012 Ana Sanfelippo, Reserved Font Name "Almendra" | SIL Open Font License 1.1 (`OFL-almendradisplay.txt`) |
 | Alegreya (variable, roman and italic) | © 2011 The Alegreya Project Authors | SIL Open Font License 1.1 (`OFL-alegreya.txt`) |
 | Pinyon Script | © 2024 The Pinyon Project Authors | SIL Open Font License 1.1 (`OFL-pinyonscript.txt`) |
 | UnifrakturMaguntia | © 2010 j. 'mach' wust; © 2009 Peter Wiegel | SIL Open Font License 1.1 (`OFL-unifrakturmaguntia.txt`) |
 
 The font files are the Latin subsets served by Google Fonts, downloaded in November 2026; the
-licence texts come from the google/fonts repository. IM Fell English and EB Garamond (used in
-earlier versions) are retired; they remain in the `react-folio-v1` and `phase1-static-prototype`
-Git tags with their licences.
+licence texts come from the google/fonts repository. Retired typefaces remain in the Git tags
+with their licences: IM Fell English and EB Garamond (`react-folio-v1`, `phase1-static-prototype`)
+and Almendra Display (`scrapbook-v1`).
 
 ## Original artwork
 
 No original decorative illustration is used in the current design. The CSS draws only
-structural details (rules, a plain mount board, simple labels). The SVG ornaments drawn for
+structural details (rules, a plain mount board, simple labels, ledger rulings). The SVG ornaments drawn for
 earlier versions (lancet windows, tracery, rosette, bookshelf, tooled frame, swash, fleuron,
 quatrefoil, arch, corner flourish) are retired and preserved in the `react-folio-v1` tag.
 
@@ -46,7 +45,15 @@ because they contain Canva export metadata. Verified backups are kept outside th
 | `ornaments/botanical-flower1.png` | Pressed-flower illustration (peach blossoms) | Tucked behind the portrait | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
 | `ornaments/photo-corner.png` | Four brass photo corners | Project photo mounts | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
 | `ornaments/seal-wax.png` | Oxblood wax seal with a lavender imprint | Seal on the welcome letter | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
-| `textures/paper-scrap.png` | Deckle-edged parchment | Masthead label, facts, ledger, tags, active navigation label, bookplate | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `textures/paper-scrap.png` | Deckle-edged parchment | The torn "at a glance" note; its clean centre is used for the ledger leaf, specimen labels, current navigation label and bookplate | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `ornaments/frame-nameplate.png` | Gilded rococo cartouche with a cream panel | Masthead nameplate | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `textures/texture-leather.jpg` | Dark brown leather | Homepage interior surfaces, navigation labels | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `textures/paper-manuscript.png` | Handwritten 18th-century letter in French, with a red seal | Tucked behind the "at a glance" note | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to be a photographed historical document; source and licence unknown. |
+| `ornaments/ornament-paperclip.png` | Brass bulldog clip | Clipping the "at a glance" note | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `ornaments/ribbon-bookmark.png` | Burgundy velvet ribbon with a bead and antique key | Hanging from the accomplishments ledger | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to be a product photograph; source and licence unknown. |
+| `ornaments/ornament-lace.png` | Scalloped cream lace trim | Beneath the second project mount | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `ornaments/botanical-fern.png` | Pressed fern illustration | Across the corner of the third project mount | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `ornaments/botanical-flower2.png` | Burgundy roses illustration | Reserved for the Contact page (derivatives prepared, not yet used) | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
 | `vignettes/vignette-2.png` | Rabbit blowing a trumpet (manuscript drollery) | Heralding the awards | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
 | `vignettes/vignette-3.png` | Fox carrying a goose (manuscript drollery) | Lower margin, by the curiosities | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
 

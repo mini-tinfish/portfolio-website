@@ -3,14 +3,18 @@ import { profile } from '../../data/profile.js';
 import banner900 from '../../assets/img/banners/banner-illustration-900.webp';
 import banner1400 from '../../assets/img/banners/banner-illustration-1400.webp';
 import banner1800 from '../../assets/img/banners/banner-illustration-1800.webp';
+import plate800 from '../../assets/img/ornaments/frame-nameplate-800.webp';
+import plate1109 from '../../assets/img/ornaments/frame-nameplate-1109.webp';
 import emblem160 from '../../assets/img/brand/emblem-tinfish-160.webp';
 import emblem480 from '../../assets/img/brand/emblem-tinfish-480.webp';
 
 /**
- * A scrapbook cover: Ericka's landscape painting with her name on a
- * parchment label pasted over it, the alias signed beneath, and the fish
- * swimming in from the painting. On the homepage the name is the page's
- * <h1>; on other pages it links home.
+ * An illustrated scrapbook cover: Ericka's landscape painting with her name
+ * set in the cream interior of the gilded nameplate, the alias signed and the
+ * subtitle beneath it, and the fish swimming in from the painting. The
+ * nameplate keeps its own proportions; the text is sized relative to it
+ * (container query units), so it always sits inside the cream panel.
+ * On the homepage the name is the page's <h1>; elsewhere it links home.
  */
 export default function Masthead({ isHome }) {
   const Name = isHome ? 'h1' : 'p';
@@ -29,9 +33,9 @@ export default function Masthead({ isHome }) {
         />
       </div>
 
-      <div className="masthead__label paper">
+      <div className="identity">
         <img
-          className="masthead__emblem"
+          className="identity__emblem"
           src={emblem480}
           srcSet={`${emblem160} 160w, ${emblem480} 480w`}
           sizes="8rem"
@@ -39,19 +43,30 @@ export default function Masthead({ isHome }) {
           height="224"
           alt=""
         />
-        <Name className="masthead__name">
-          {isHome ? (
-            profile.name
-          ) : (
-            <Link className="masthead__home" to="/">
-              {profile.name}
-              <span className="visually-hidden"> (home)</span>
-            </Link>
-          )}
-        </Name>
-        <p className="masthead__byline">
-          <span className="masthead__alias">{profile.alias}</span>
-          <span className="masthead__field">{profile.field}</span>
+        <div className="nameplate">
+          <img
+            className="nameplate__frame"
+            src={plate1109}
+            srcSet={`${plate800} 800w, ${plate1109} 1109w`}
+            sizes="(max-width: 47.99em) 92vw, 44rem"
+            width="1109"
+            height="359"
+            alt=""
+          />
+          <Name className="nameplate__name">
+            {isHome ? (
+              profile.name
+            ) : (
+              <Link className="nameplate__home" to="/">
+                {profile.name}
+                <span className="visually-hidden"> (home)</span>
+              </Link>
+            )}
+          </Name>
+        </div>
+        <p className="identity__byline">
+          <span className="identity__alias">{profile.alias}</span>
+          <span className="identity__field">{profile.field}</span>
         </p>
       </div>
     </header>

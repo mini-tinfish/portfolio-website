@@ -11,7 +11,7 @@ export default function Colophon() {
   const professional = links.filter((link) => link.professional);
   return (
     <footer className="colophon">
-      <div className="bookplate paper">
+      <div className="bookplate paper-sheet">
         <div className="bookplate__inner">
           <p className="bookplate__ex" aria-hidden="true">Ex Libris</p>
           <img

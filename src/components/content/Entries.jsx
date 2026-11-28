@@ -20,13 +20,20 @@ export function ExperienceEntry({ position, headingLevel = 3 }) {
   );
 }
 
-/** A featured project: a mounted screenshot with its label beneath. */
-export function WorkEntry({ project, index, headingLevel = 3 }) {
+/**
+ * A featured project: a mounted screenshot with its label beneath.
+ * `decoration` is an optional layer of supplied artwork (lace, a fern…)
+ * arranged around the mount by the page's styles.
+ */
+export function WorkEntry({ project, index, decoration = null, headingLevel = 3 }) {
   const Heading = `h${headingLevel}`;
   const award = project.distinction && distinctions.find((d) => d.id === project.distinction);
   return (
     <li className="work">
-      <PhotoMount image={project.image} />
+      <div className="work__mount">
+        {decoration}
+        <PhotoMount image={project.image} />
+      </div>
       <p className="work__number">No. {ROMAN[index] ?? index + 1}</p>
       <Heading className="work__title">{project.title}</Heading>
       {(project.kind || project.materials?.length > 0) && (

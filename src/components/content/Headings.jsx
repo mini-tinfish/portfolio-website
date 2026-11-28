@@ -14,14 +14,22 @@ export function ChapterHead({ page }) {
   );
 }
 
-/** A section heading with an optional link to the chapter that holds the rest. */
-export function SectionHeader({ id, title, link, level = 2 }) {
+/**
+ * A section heading: an optional "Chapter III" kicker, the title, and a short
+ * piece of the supplied engraved divider beneath it; optionally a link to the
+ * chapter that holds the rest.
+ */
+export function SectionHeader({ id, title, kicker, link, level = 2 }) {
   const Heading = `h${level}`;
   return (
     <header className="section-header">
-      <Heading className="section-header__title" id={id}>
-        {title}
-      </Heading>
+      <div className="section-header__titles">
+        {kicker && <p className="section-header__kicker">{kicker}</p>}
+        <Heading className="section-header__title" id={id}>
+          {title}
+        </Heading>
+        <span className="section-header__ornament" aria-hidden="true" />
+      </div>
       {link && (
         <Link className="link-arrow" to={link.to}>
           {link.label} <span className="link-arrow__mark" aria-hidden="true">→</span>

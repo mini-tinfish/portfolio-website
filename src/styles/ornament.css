@@ -58,6 +58,16 @@
   color: var(--ink);
 }
 .paper--small { --paper-edge: 9px; }
+
+/* ---- Paper sheet: clean-cut paper (the centre of the same parchment, with
+   no torn edge), for ledger leaves, labels and the bookplate. Used so the
+   torn scrap is not repeated on every surface.                            */
+.paper-sheet {
+  color: var(--ink);
+  background: var(--paper) var(--img-paper) center / max(200%, 640px) auto no-repeat;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 14px 22px -12px rgb(0 0 0 / 0.8);
+}
+.paper-sheet :where(h1, h2, h3, h4) { color: var(--ink); }
 .paper :where(h1, h2, h3, h4) { color: var(--ink); }
 .paper a { color: var(--ink-red); text-decoration-color: rgb(107 42 49 / 0.45); }
 .paper a:hover { color: var(--ink); }
@@ -95,19 +105,21 @@
     #4A3D30;
 }
 
-/* ---- Ledger: accomplishments entered on a ruled paper page ----------------- */
+/* ---- Ledger: accomplishments entered on a ruled ledger leaf ---------------- */
 .ledger {
   position: relative;
-  padding: var(--space-xs) var(--space-m) var(--space-s) calc(var(--space-m) + 1.6rem);
+  z-index: 1;
+  padding: var(--space-s) var(--space-m) var(--space-s) calc(var(--space-m) + 1.75rem);
+  border-top: 3px double rgb(150 52 60 / 0.55);   /* the ruled head of the page */
 }
 .ledger::before {                   /* twin red margin rules */
   content: "";
   position: absolute;
-  top: -6px;
-  bottom: -6px;
-  left: 1.6rem;
+  top: 0;
+  bottom: 0;
+  left: 1.75rem;
   width: 5px;
-  border-inline: 1px solid rgb(150 52 60 / 0.7);
+  border-inline: 1px solid rgb(150 52 60 / 0.65);
 }
 .ledger__list { margin: 0; }
 .ledger__row {
@@ -130,8 +142,8 @@
 }
 .ledger__entry { font-size: var(--size-small); line-height: 1.45; color: var(--ink); }
 @media (max-width: 40em) {
-  .ledger { padding: var(--space-2xs) var(--space-2xs) var(--space-xs) 1.9rem; }
-  .ledger::before { left: 0.95rem; }
+  .ledger { padding: var(--space-xs) var(--space-xs) var(--space-xs) 2rem; }
+  .ledger::before { left: 1rem; }
   .ledger__row { grid-template-columns: 3.3rem minmax(0, 1fr); column-gap: var(--space-2xs); }
 }
 

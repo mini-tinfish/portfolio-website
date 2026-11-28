@@ -21,10 +21,20 @@ MASTERS = ROOT / "masters"
 OUT = ROOT / "src" / "assets" / "img"
 PUBLIC = ROOT / "public"
 
-# master path -> (widths, quality, crop-to-visible-pixels)
+# master path -> (widths, quality, crop-to-visible-pixels[, crop padding in px])
 # Widths larger than the (cropped) artwork are capped at its own width, and
-# the file is named after the width actually written.
+# the file is named after the width actually written. Padding defaults to 8;
+# 0 trims flush (needed where CSS positions text against the artwork).
 JOBS = {
+    # November 2026, second set
+    "ornaments/frame-nameplate.png":     ([800, 1109], 90, True, 0),  # name sits in its interior
+    "ornaments/ribbon-bookmark.png":     ([149], 88, True, 0),        # ribbon with bead and key
+    "ornaments/ornament-paperclip.png":  ([140, 283], 90, True, 0),   # brass bulldog clip
+    "ornaments/ornament-lace.png":       ([800, 1200], 86, True, 0),  # scalloped lace trim
+    "textures/texture-leather.jpg":      ([1200], 80, False),         # not seamless: used at cover size
+    "textures/paper-manuscript.png":     ([400, 735], 84, True, 0),   # handwritten letter
+    "ornaments/botanical-fern.png":      ([300, 600], 86, True),
+    "ornaments/botanical-flower2.png":   ([300, 600], 86, True),      # burgundy roses (for Contact)
     "portraits/hero-portrait.jpg":       ([640, 1000], 84, False),
     "ornaments/frame-gilt.png":          ([700, 1100], 86, False),
     "brand/emblem-tinfish.png":          ([160, 480], 88, True),
@@ -87,7 +97,7 @@ def report(dest: Path, im: Image.Image) -> None:
 
 
 def run() -> None:
-    for rel, (widths, quality, crop) in JOBS.items():
+    for rel, (widths, quality, crop, *rest) in JOBS.items():
         src = MASTERS / rel
         if not src.exists():
             print(f"skip (missing): {rel}")
@@ -95,7 +105,7 @@ def run() -> None:
         print(rel)
         im = clean_copy(Image.open(src))
         if crop:
-            im = crop_to_content(im)
+            im = crop_to_content(im, pad=rest[0] if rest else 8)
         for w in widths:
             w = min(w, im.width)
             h = round(im.height * w / im.width)

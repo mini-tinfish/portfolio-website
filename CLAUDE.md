@@ -70,23 +70,44 @@ and thoughtful composition, not from generated ornament.
   line, never floating like a sticker.
 - **The folio** (`FolioLayout`): walnut frame on the botanical wallpaper, the supplied vine
   corners, the masthead, the full-width frieze, the navigation, the page, the colophon.
-- **Masthead:** a scrapbook cover. The landscape painting with a parchment label pasted on the
-  right (name in Almendra Bold ink, alias signed in Pinyon, subtitle); the fish swims in from the
-  painting. Keep it compact (about 215px on desktop).
-- **Navigation:** plain Almendra labels on a walnut rail; the current page is a parchment label,
-  Résumé an oxblood book label. Sticky from 48em up; static (wrapping) on phones.
-- **Home ("The Study"):** an opening spread. Left: portrait in the oval frame with a pressed
-  flower, at-a-glance facts on a paper scrap, Résumé/GitHub/LinkedIn. Right: the welcome letter
-  (signed and sealed) and the accomplishments ledger on paper, guarded by the dragon. Below:
-  Selected Works as mounted photographs with brass photo corners; Awards (heralded by the rabbit)
-  beside a few Curiosities (paper tags, with the fox walking along the frieze). Interests, tools,
-  societies, the full name story and hobby anecdotes live on their own pages.
-- **Inner pages** each get their own composition later (About: journal spread; Experience:
-  ledger timeline, the most structured; Projects: mounted plates and case studies; Beyond the
-  Desk: the most scrapbook-like; Contact: a letter). They must not reuse one shared container.
-- Mostly dark; small parchment pieces, photographs and contrasting materials are welcome. Never
-  rotate essential paragraphs, navigation or professional facts (decorative mounts and hobby tags
-  may tilt slightly).
+- **Masthead:** an illustrated scrapbook cover. The landscape painting, with Ericka's name in
+  Almendra Bold ink set inside the cream panel of the supplied gilded nameplate (alias signed in
+  Pinyon and subtitle beneath, inside the panel on wider screens, below the plate on phones). The
+  plate keeps its proportions; text inside it is sized in container units (`cqw`) so it stays in
+  the measured clear area (middle 70% of the width, 25–67% of the height). The plate overlaps
+  the frieze slightly. The fish swims in from the painting. About 230px tall on desktop.
+- **Navigation:** small leather book labels with one gilt tooling line on a walnut rail; the
+  current page is a cream index label inked in oxblood; Résumé an oxblood leather label. Sticky
+  from 48em up; static (wrapping) on phones.
+- **Section headings:** an optional "Chapter III" kicker, the Almendra Bold title, and one piece
+  of the supplied engraved divider beneath (not a plain rule). Section links sit in the heading
+  row or at the end of a section.
+- **Materials** vary by section rather than repeating one surface: leather (album board, at
+  cover size; it is not a seamless tile), the darkened botanical wallpaper as a wall behind
+  photographs, walnut for the frame and rails, and several papers. The torn parchment
+  (`.paper`, border-image) is used **once** on the homepage (the at-a-glance note); elsewhere use
+  clean-cut paper (`.paper-sheet`: the parchment's centre) for ledger leaves, labels and plates.
+- **Home ("The Study"):** an opening spread on leather. Left: portrait in the oval frame with a
+  pressed flower behind; the at-a-glance note held by the brass clip over the tucked-in
+  manuscript; Résumé/GitHub/LinkedIn. Right: the welcome letter (signed and sealed) and the
+  accomplishments ledger leaf, with the dragon on top and the ribbon and key hanging below its
+  right side. Then Selected Works on the wallpapered wall: mounts with brass photo corners, one
+  resting on lace, one under the fern. Then, on leather, Awards (the rabbit) beside Curiosities
+  (specimen labels, the fox walking along the frieze). Interests, tools, societies, the full name
+  story and hobby anecdotes live on their own pages.
+- **Layering rules:** decorative layers (artwork, ribbon, clip, lace, botanicals) may overlap
+  mounts, papers and section edges, but must never cover essential text or links at any width.
+  Check with a browser probe (elementsFromPoint over text-line rectangles, full-page viewport)
+  at widths from 320 to 1440px after any change to their placement.
+- **Inner pages** each get their own composition later. Suggested materials: About (journal
+  spread; personal photographs, fern, manuscript scraps, botanicals); Experience (the most
+  structured: leather, ledger paper, ribbon and key); Projects (mounted screenshots, photo
+  corners, clips, catalogue labels, case studies); Beyond the Desk (the most scrapbook-like:
+  photographs, layered papers, lace, botanicals, marginalia); Contact (a letter: burgundy roses,
+  manuscript, parchment, wax seal). They must not reuse one shared container.
+- Mostly dark; parchment pieces, photographs and contrasting materials are welcome. Never
+  rotate essential paragraphs, navigation or professional facts (decorative mounts, plates and
+  hobby labels may tilt slightly).
 - **Writing:** let the design carry the history; the words should sound like Ericka. No
   theatrical or mock-medieval phrasing. Use "Chapter II", not "Chapter the Second"; plain section
   names (Professional Experience, Leadership, Awards). Keep the creative chapter titles: The
@@ -108,19 +129,20 @@ and thoughtful composition, not from generated ornament.
   shadows on text. On parchment, text is ink (`--ink`, `--ink-muted`, `--ink-red`), never gold;
   oxblood-family ink (`--ink-red`) is allowed on paper only.
 - **Type** (three primary families + one accent; all self-hosted, SIL OFL):
-  - **Almendra Bold** (700): the name (64–72px desktop), section headings (26–32px), ledger figures.
+  - **Almendra Bold** (700): the name (about 53px in the desktop nameplate), page titles and the
+    welcome heading (36–48px), section headings (26–32px), ledger figures.
   - **Almendra** (400): navigation (18px), small labels, buttons.
-  - **Almendra Display**: decorative page titles only, 40px and larger (it is a hairline face).
   - **Alegreya**: all reading text (17–19px, line height 1.7) and professional detail (16–17px).
   - **Pinyon Script**: the alias and handwritten notes. Never professional facts.
   - **UnifrakturMaguntia**: "Ex Libris" only.
   - Avoid small caps, wide letter-spacing, long italic passages and centred paragraphs.
-  - Retired: IM Fell English, EB Garamond (in tag `react-folio-v1`); MedievalSharp, Cormorant
-    and Cinzel were rejected earlier. Specimen: `tools/specimen/typography.html`
-    (via `npm run dev`).
+  - Retired: Almendra Display (too thin; tag `scrapbook-v1`); IM Fell English and EB Garamond
+    (tag `react-folio-v1`); MedievalSharp, Cormorant and Cinzel were rejected earlier.
+    Specimen: `tools/specimen/typography.html` (via `npm run dev`).
 - **Paper:** `.paper` uses the supplied parchment as a CSS `border-image` (slice 40, `fill`,
-  `round`) so torn edges keep their size on any shape. **Photo corners:** `.mount::after`
-  border-image (slice 128).
+  `round`) so torn edges keep their size on any shape; `.paper-sheet` shows only its clean centre.
+  **Photo corners:** `.mount::after` border-image (slice 128). **Leather:** `--img-leather` at
+  cover size with a dark overlay (ivory stays above 11:1).
 - Never put entrance animations on essential text such as the name.
 
 ## Architecture (React + Vite, statically pre-rendered)
@@ -136,8 +158,9 @@ src/data/                  ALL content: pages, profile, links, education (+ cour
                            experience (+ leadership, memberships), distinctions, projects,
                            curiosities (hobbies, name origin, presently, notices, gallery)
 src/components/layout/     FolioLayout, Masthead, OrnamentalNav, Colophon
-src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia (dragon, rabbit,
-                           fox, pressed flower, wax seal)
+src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia (every supplied
+                           piece of artwork: dragon, rabbit, fox, flowers, roses, fern, seal,
+                           ribbon, clip, lace, manuscript)
 src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader), Ledger,
                            Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text
 src/pages/                 Home (complete), ChapterStub + About/Experience/Projects/Beyond/Contact
@@ -152,8 +175,9 @@ tools/optimize_images.py   regenerates derivatives and favicons from masters/
 tools/specimen/            local typography specimen (not published)
 ```
 
-Git checkpoints (local tags): `phase1-static-prototype` (plain HTML prototype) and
-`react-folio-v1` (first React homepage, with the retired fonts and generated ornaments).
+Git checkpoints (local tags): `phase1-static-prototype` (plain HTML prototype),
+`react-folio-v1` (first React homepage, with the retired fonts and generated ornaments) and
+`scrapbook-v1` (first scrapbook homepage, with Almendra Display and the torn-paper masthead label).
 
 ## Technical requirements
 
