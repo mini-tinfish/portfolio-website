@@ -22,13 +22,26 @@ OUT = ROOT / "src" / "assets" / "img"
 PUBLIC = ROOT / "public"
 
 # master path -> (widths, quality, crop-to-visible-pixels)
+# Widths larger than the (cropped) artwork are capped at its own width, and
+# the file is named after the width actually written.
 JOBS = {
-    "portraits/hero-portrait.jpg":     ([640, 1000], 84, False),
-    "ornaments/frame-gilt.png":        ([700, 1100], 86, False),
-    "brand/emblem-tinfish.png":        ([160, 480], 88, True),
-    "vignettes/vignette-medieval.png": ([400, 800], 86, True),
-    "textures/texture-walnut.jpg":     ([1200], 78, False),
+    "portraits/hero-portrait.jpg":       ([640, 1000], 84, False),
+    "ornaments/frame-gilt.png":          ([700, 1100], 86, False),
+    "brand/emblem-tinfish.png":          ([160, 480], 88, True),
+    "vignettes/vignette-medieval.png":   ([400, 800], 86, True),
+    "vignettes/vignette-2.png":          ([300, 600], 86, True),   # rabbit with trumpet
+    "vignettes/vignette-3.png":          ([300, 600], 86, True),   # fox carrying a goose
+    "textures/texture-walnut.jpg":       ([1200], 78, False),
+    "banners/banner-illustration.png":   ([900, 1400, 1800], 82, False),
+    "ornaments/botanical-flower1.png":   ([300, 600], 86, True),
+    "ornaments/seal-wax.png":            ([160, 320], 88, True),
+    # Kept uncropped: the four corners sit where CSS border-image expects them.
+    "ornaments/photo-corner.png":        ([300], 90, False),
 }
+
+# Deckle-edged parchment, trimmed flush to its torn edge so CSS border-image
+# can slice the edges off and stretch only the paper in between.
+PAPER = "textures/paper-scrap.png"
 
 # The botanical wallpaper repeats every ~722.4 x 430.3 px (measured by
 # self-similarity). One repeat is cut out so CSS can tile it without seams.
@@ -91,18 +104,26 @@ def run() -> None:
             out.save(dest, "WEBP", quality=quality, method=6)
             report(dest, out)
 
-    # Frieze tiles from the ornament rule: trimmed tight to the artwork so that
-    # repeated copies join edge to edge, plus a vertical (rotated) version.
+    # Parchment scrap for paper labels (see PAPER above).
+    if (MASTERS / PAPER).exists():
+        print(PAPER)
+        paper = crop_to_content(clean_copy(Image.open(MASTERS / PAPER)), pad=0)
+        w = 900
+        out = paper.resize((w, round(paper.height * w / paper.width)), Image.LANCZOS)
+        dest = dest_for(PAPER, f"paper-scrap-{w}.webp")
+        out.save(dest, "WEBP", quality=82, method=6)
+        report(dest, out)
+
+    # Frieze tile from the ornament rule: trimmed tight to the artwork so that
+    # repeated copies join edge to edge.
     rel = "ornaments/ornament-rule.png"
     if (MASTERS / rel).exists():
         print(rel)
         rule = alpha_mask(crop_to_content(clean_copy(Image.open(MASTERS / rel)), pad=0))
         rule = rule.resize((800, round(rule.height * 800 / rule.width)), Image.LANCZOS)
-        for name, im in (("ornament-rule-tile.webp", rule),
-                         ("ornament-rule-tile-vertical.webp", rule.rotate(90, expand=True))):
-            dest = dest_for(rel, name)
-            im.save(dest, "WEBP", lossless=True, method=6)
-            report(dest, im)
+        dest = dest_for(rel, "ornament-rule-tile.webp")
+        rule.save(dest, "WEBP", lossless=True, method=6)
+        report(dest, rule)
 
     # Corner ornament: black line art -> alpha-only mask, trimmed flush to the
     # artwork so it sits exactly in a corner. Drawn as a bottom-left corner;

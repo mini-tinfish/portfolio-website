@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography specimen — The Study</title>
+<!--
+  Local review page only (not part of the published site).
+  Open with the dev server:  npm run dev  →  http://localhost:5173/portfolio-website/tools/specimen/typography.html
+-->
+<style>
+  @font-face { font-family: "Almendra"; src: url("../../src/assets/fonts/almendra-latin.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Almendra"; src: url("../../src/assets/fonts/almendra-bold-latin.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Almendra Display"; src: url("../../src/assets/fonts/almendra-display-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Alegreya"; src: url("../../src/assets/fonts/alegreya-latin-var.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: "Alegreya"; src: url("../../src/assets/fonts/alegreya-italic-latin-var.woff2") format("woff2"); font-weight: 400 900; font-style: italic; }
+  @font-face { font-family: "Pinyon Script"; src: url("../../src/assets/fonts/pinyon-script-latin.woff2") format("woff2"); }
+  @font-face { font-family: "UnifrakturMaguntia"; src: url("../../src/assets/fonts/unifraktur-maguntia-latin.woff2") format("woff2"); }
+
+  :root { --page: #1B1713; --ivory: #F1E8D5; --muted: #C9BBA3; --gold: #D4BC8A; --rule: rgb(184 155 101 / 0.35); --paper: #EBDDBF; --ink: #2A1E15; --oxblood: #632F36; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--page); color: var(--ivory); font: 18px/1.6 Alegreya, Georgia, serif; padding: 40px clamp(16px, 4vw, 56px) 80px; }
+  h1.spec { font: 700 30px Almendra; color: var(--gold); margin-bottom: 6px; }
+  .intro { color: var(--muted); max-width: 70ch; margin-bottom: 36px; }
+  section { border-top: 1px solid var(--rule); padding: 26px 0 30px; }
+  h2.spec { font: 700 15px/1.2 Alegreya; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 8px 28px; align-items: baseline; padding: 10px 0; border-bottom: 1px dotted rgb(184 155 101 / 0.18); }
+  .label { font: 15px/1.35 Alegreya; color: var(--muted); }
+  .label b { display: block; color: var(--ivory); font-weight: 600; }
+  .verdict { font-weight: 700; color: var(--gold); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+  .card { padding: 18px 20px; border: 1px solid var(--rule); }
+  .card .label { margin-bottom: 10px; }
+  .gold { color: var(--gold); }
+  .nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 18px; }
+  .paper { background: var(--paper); color: var(--ink); padding: 22px 28px; }
+  .preview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; } .preview { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <h1 class="spec">Typography specimen</h1>
+  <p class="intro">Candidates for the scrapbook revision, set at the sizes requested (name 64–80px, page titles 40–48px,
+    section headings 26–32px, body 18–19px at 1.7 line height, sidebar 16–17px, navigation 18px), in warm ivory and
+    antique gold on the dark page. UnifrakturMaguntia, the current blackletter, is shown for comparison; the retired IM Fell English and EB Garamond are preserved in the react-folio-v1 checkpoint.</p>
+
+  <section>
+    <h2 class="spec">1 · The name (72px)</h2>
+    <div class="row"><p class="label"><b>Almendra Bold</b><span class="verdict">proposed</span></p><p style="font: 700 72px/1.1 Almendra; color: var(--gold)">Ericka Mae Tyndall</p></div>
+    <div class="row"><p class="label"><b>Almendra Display</b>decorative</p><p style="font: 72px/1.1 'Almendra Display'; color: var(--gold)">Ericka Mae Tyndall</p></div>
+    <div class="row"><p class="label"><b>Almendra Regular</b></p><p style="font: 400 72px/1.1 Almendra; color: var(--gold)">Ericka Mae Tyndall</p></div>
+    <div class="row"><p class="label"><b>UnifrakturMaguntia</b>current</p><p style="font: 72px/1.1 UnifrakturMaguntia; color: var(--gold)">Ericka Mae Tyndall</p></div>
+    <div class="row"><p class="label"><b>On paper, in ink</b>Almendra Bold + Pinyon Script</p>
+      <div class="paper"><p style="font: 700 64px/1.05 Almendra">Ericka Mae Tyndall</p><p style="font: 38px/1.2 'Pinyon Script'; color: var(--oxblood)">mini tinfish</p></div></div>
+  </section>
+
+  <section>
+    <h2 class="spec">2 · Page titles (44px)</h2>
+    <div class="row"><p class="label"><b>Almendra Display</b><span class="verdict">proposed</span></p><p style="font: 44px/1.2 'Almendra Display'; color: var(--gold)">Behind the Folio · The Professional Chronicle · Selected Works · Cabinet of Curiosities · Correspondence</p></div>
+    <div class="row"><p class="label"><b>Almendra Bold</b></p><p style="font: 700 44px/1.2 Almendra; color: var(--gold)">Behind the Folio · The Professional Chronicle · Selected Works · Cabinet of Curiosities · Correspondence</p></div>
+    <div class="row"><p class="label"><b>UnifrakturMaguntia</b>current</p><p style="font: 44px/1.2 UnifrakturMaguntia; color: var(--gold)">Behind the Folio · The Professional Chronicle · Selected Works</p></div>
+  </section>
+
+  <section>
+    <h2 class="spec">3 · Section headings (30px)</h2>
+    <div class="row"><p class="label"><b>Almendra Bold</b><span class="verdict">proposed</span></p><p style="font: 700 30px/1.25 Almendra; color: var(--gold)">Professional Experience · Leadership · Accomplishments · Awards</p></div>
+    <div class="row"><p class="label"><b>Alegreya Bold</b></p><p style="font: 700 30px/1.25 Alegreya; color: var(--gold)">Professional Experience · Leadership · Accomplishments · Awards</p></div>
+  </section>
+
+  <section>
+    <h2 class="spec">4 · Navigation (18px)</h2>
+    <div class="row"><p class="label"><b>Almendra Regular</b><span class="verdict">proposed</span></p><p class="nav" style="font-family: Almendra">
+      <span>Home</span><span>About</span><span>Experience</span><span>Projects</span><span>Beyond the Desk</span><span>Contact</span><span class="gold">Résumé</span></p></div>
+    <div class="row"><p class="label"><b>Alegreya Medium</b></p><p class="nav" style="font-family: Alegreya; font-weight: 500">
+      <span>Home</span><span>About</span><span>Experience</span><span>Projects</span><span>Beyond the Desk</span><span>Contact</span><span class="gold">Résumé</span></p></div>
+  </section>
+
+  <section>
+    <h2 class="spec">5 · Body text (19px / 1.7)</h2>
+    <div class="cols">
+      <div class="card"><p class="label"><b>Alegreya</b><span class="verdict">proposed</span></p>
+        <p style="font: 19px/1.7 Alegreya; max-width: 64ch">As GRC Cyber Defense Student Assistant and Student Lead at Augusta University, I support cybersecurity awareness, security policy, risk management, and compliance activities, and develop GRC reporting automation using Excel, VBA, and PowerPoint. <em>I enjoy working at the intersection of design, functionality, and security.</em></p></div>
+      <div class="card"><p class="label"><b>Almendra Regular</b>not for body text</p>
+        <p style="font: 19px/1.7 Almendra; max-width: 64ch">As GRC Cyber Defense Student Assistant and Student Lead at Augusta University, I support cybersecurity awareness, security policy, risk management, and compliance activities, and develop GRC reporting automation using Excel, VBA, and PowerPoint.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="spec">6 · Sidebar detail (16.5px) and figures</h2>
+    <div class="cols">
+      <div class="card"><p class="label"><b>Alegreya</b><span class="verdict">proposed</span></p>
+        <p style="font: 16.5px/1.6 Alegreya"><span class="gold" style="font-family: Almendra">Currently</span><br>GRC Cyber Defense Student Assistant, Student Lead · Augusta University<br><span class="gold" style="font-family: Almendra">Studying</span><br>B.S. Information Technology, minor in Business Administration · expected May 2027</p>
+        <p style="font: 700 40px/1.2 Almendra; color: var(--gold); margin-top: 10px">80+ &nbsp;20+ &nbsp;15+</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="spec">7 · Accents</h2>
+    <div class="row"><p class="label"><b>Pinyon Script</b>alias and annotations</p><p style="font: 44px/1.2 'Pinyon Script'; color: var(--gold)">mini tinfish</p></div>
+    <div class="row"><p class="label"><b>UnifrakturMaguntia</b>Ex Libris only</p><p style="font: 44px/1.2 UnifrakturMaguntia; color: var(--gold)">Ex Libris</p></div>
+  </section>
+
+  <section>
+    <h2 class="spec">8 · The proposed system together</h2>
+    <div class="preview">
+      <div class="paper">
+        <p style="font: 700 56px/1.05 Almendra">Ericka Mae Tyndall</p>
+        <p style="font: 34px/1.2 'Pinyon Script'; color: var(--oxblood)">mini tinfish</p>
+        <p style="font: 500 18px/1.4 Alegreya; margin-top: 6px">Information Technology &amp; Cybersecurity</p>
+      </div>
+      <div>
+        <p style="font: 44px/1.15 'Almendra Display'; color: var(--gold)">Welcome to the Study</p>
+        <p style="font: 19px/1.7 Alegreya; margin-top: 12px; max-width: 62ch">An Information Technology student and cybersecurity enthusiast at Augusta University, building systems that are secure, functional, and make sense for real people.</p>
+        <p style="font: 700 28px/1.25 Almendra; color: var(--gold); margin-top: 22px">Selected Works</p>
+        <p style="font: 16.5px/1.6 Alegreya; color: var(--muted)">GRC Reporting Automation Dashboard · Excel · VBA · PowerPoint</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

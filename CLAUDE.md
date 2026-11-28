@@ -55,55 +55,73 @@ https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-
   archive: Outfit Darling, Car Rental Database System, Python File Sorting Automation, the
   portfolio itself, and existing personal programming projects.
 
-## Creative direction (revised November 2026: the folio layout)
+## Creative direction (revised November 2026: the antique scrapbook)
 
-A handcrafted personal corner of the internet, not a modern portfolio dressed up as a study:
-old-web personal sites, medieval and Gothic ornament, antique book covers and illustrated folios,
-Art Nouveau botanicals, manuscript typography, dark English libraries. Ornament is part of the
-structure, never pasted on top of a conventional layout.
+An antique personal scrapbook and commonplace book, collected over time: Victorian photographs
+and memorabilia, medieval manuscript drolleries, botanical wallpaper, dark wood, Art Nouveau
+touches, old-web personality. The atmosphere comes from **Ericka's curated historical artwork**
+and thoughtful composition, not from generated ornament.
 
-- **The folio.** Every page sits inside one contained volume (`FolioLayout`): a carved walnut
-  frame on the botanical wallpaper, brass vine corners (the supplied corner ornament, mirrored),
-  an illustrated masthead, the full-width frieze, gabled index tabs, the page, and a colophon
-  with an ex libris bookplate.
-- **Masthead.** Title page between two Gothic lancet windows glazed with the wallpaper; the fish
-  emblem swims out of the left window. On phones the windows give way to a wallpapered banner.
-- **Home ("The Study").** Compact three columns: author (portrait, particulars, links) above
-  notes (interests, tools, the name) on the left; welcome, chronicle excerpt with the ledger and
-  dragon, and the catalogue of works in the centre; distinctions, offices, societies, current
-  pursuits, curiosities and notices on the right. Stained-glass panels fill the foot of each
-  sidebar. Sidebars are small collections, never dashboard widgets.
-- **Inner pages** (About, Experience, Projects, Beyond the Desk, Contact) share the folio but each
-  will get its own interior in later phases (e.g. leather desk, tracery gallery, cabinet).
-- The botanical wallpaper is a primary identity element: outer background (541px tile), window
-  glazing, phone masthead. Keep it visible; darken only enough for the folio to stand forward.
-- Reading surfaces stay solid and dark. **Exclusively dark mode**; darkness comes from warm
-  colours, not pure black.
-- **Avoid:** oversized heroes, excess empty space, SaaS or dashboard layouts, KPI cards, rounded
-  cards, generic project-card grids, neon, terminal styling, glassmorphism, excessive animation,
-  literal fantasy role-play, scattered stickers, ornament that competes with content.
-- Navigation labels stay plain: Home, About, Experience, Projects, Beyond the Desk, Contact, plus
-  Résumé. Chapter titles may be literary: The Study, Behind the Folio, The Professional
-  Chronicle, Selected Works, Cabinet of Curiosities, Correspondence.
+- **Ornament rules.** Do not create complex decorative SVG or CSS illustrations (no generated
+  windows, furniture, bookshelves, seals, medallions or frames). Simple SVG/CSS is allowed only
+  for icons, thin rules, masks and structural details. When a section needs artwork, ask Ericka
+  for a specific asset (filename, pixel size, transparency, placement, style). Do not fill every
+  gap: breathing room is better than filler. Use each drollery once, anchored to an edge or a
+  line, never floating like a sticker.
+- **The folio** (`FolioLayout`): walnut frame on the botanical wallpaper, the supplied vine
+  corners, the masthead, the full-width frieze, the navigation, the page, the colophon.
+- **Masthead:** a scrapbook cover. The landscape painting with a parchment label pasted on the
+  right (name in Almendra Bold ink, alias signed in Pinyon, subtitle); the fish swims in from the
+  painting. Keep it compact (about 215px on desktop).
+- **Navigation:** plain Almendra labels on a walnut rail; the current page is a parchment label,
+  Résumé an oxblood book label. Sticky from 48em up; static (wrapping) on phones.
+- **Home ("The Study"):** an opening spread. Left: portrait in the oval frame with a pressed
+  flower, at-a-glance facts on a paper scrap, Résumé/GitHub/LinkedIn. Right: the welcome letter
+  (signed and sealed) and the accomplishments ledger on paper, guarded by the dragon. Below:
+  Selected Works as mounted photographs with brass photo corners; Awards (heralded by the rabbit)
+  beside a few Curiosities (paper tags, with the fox walking along the frieze). Interests, tools,
+  societies, the full name story and hobby anecdotes live on their own pages.
+- **Inner pages** each get their own composition later (About: journal spread; Experience:
+  ledger timeline, the most structured; Projects: mounted plates and case studies; Beyond the
+  Desk: the most scrapbook-like; Contact: a letter). They must not reuse one shared container.
+- Mostly dark; small parchment pieces, photographs and contrasting materials are welcome. Never
+  rotate essential paragraphs, navigation or professional facts (decorative mounts and hobby tags
+  may tilt slightly).
+- **Writing:** let the design carry the history; the words should sound like Ericka. No
+  theatrical or mock-medieval phrasing. Use "Chapter II", not "Chapter the Second"; plain section
+  names (Professional Experience, Leadership, Awards). Keep the creative chapter titles: The
+  Study, Behind the Folio, The Professional Chronicle, Selected Works, Cabinet of Curiosities,
+  Correspondence.
+- Navigation labels stay plain: Home, About, Experience, Projects, Beyond the Desk, Contact,
+  Résumé.
+- **Avoid:** oversized heroes, SaaS or dashboard layouts, KPI cards, rounded cards, generic card
+  grids, repeated thin gold boxes, narrow boxes of centred italic text, neon, terminal styling,
+  glassmorphism, excessive animation, literal fantasy role-play, scattered stickers.
 
 ## Design system
 
 - Tokens live in `src/styles/tokens.css`. Approved palette: Ebony `#191612`, Dark Walnut
   `#2C211B`, English Forest `#303C30`, Oxblood `#632F36`, Antique Brass `#B89B65`, Aged Parchment
-  `#E4D8BF`, Weathered Linen `#B7AA96`, plus derived shades and olive tones taken from the
-  wallpaper (ornament and surfaces only, never text).
-- Contrast rules: oxblood is never used for text. Brass on forest or oxblood is for large text
-  (24px+) only. Small labels on forest use linen.
-- Type (all self-hosted in `src/assets/fonts/`, SIL OFL):
-  - **UnifrakturMaguntia**: blackletter for the name, major chapter titles and "Ex Libris".
-    Whole words only, at display sizes. Never for single initials or numerals.
-  - **IM Fell English** (roman + italic): headings, titles, title-page lines, illuminated initials.
-  - **IM Fell English SC**: navigation, labels, buttons, chapter numerals. Light tracking only.
-  - **Pinyon Script**: calligraphic accents (the alias, marginal notes). Never professional facts.
-  - **EB Garamond**: all body text and professional detail.
-  - Rejected: MedievalSharp; Cormorant and Cinzel are retired.
-- Gilt text (`.gilt`) goes on the element that directly contains the text. Never put entrance
-  animations on essential text such as the name.
+  `#E4D8BF`, Weathered Linen `#B7AA96`, plus derived shades.
+- **Reading colours:** warm ivory `#F2E9D6` for text (14.8:1), muted ivory `#CFC2AA` for
+  secondary text, antique gold `#D4BC8A` for headings and accents. No gradients or decorative
+  shadows on text. On parchment, text is ink (`--ink`, `--ink-muted`, `--ink-red`), never gold;
+  oxblood-family ink (`--ink-red`) is allowed on paper only.
+- **Type** (three primary families + one accent; all self-hosted, SIL OFL):
+  - **Almendra Bold** (700): the name (64–72px desktop), section headings (26–32px), ledger figures.
+  - **Almendra** (400): navigation (18px), small labels, buttons.
+  - **Almendra Display**: decorative page titles only, 40px and larger (it is a hairline face).
+  - **Alegreya**: all reading text (17–19px, line height 1.7) and professional detail (16–17px).
+  - **Pinyon Script**: the alias and handwritten notes. Never professional facts.
+  - **UnifrakturMaguntia**: "Ex Libris" only.
+  - Avoid small caps, wide letter-spacing, long italic passages and centred paragraphs.
+  - Retired: IM Fell English, EB Garamond (in tag `react-folio-v1`); MedievalSharp, Cormorant
+    and Cinzel were rejected earlier. Specimen: `tools/specimen/typography.html`
+    (via `npm run dev`).
+- **Paper:** `.paper` uses the supplied parchment as a CSS `border-image` (slice 40, `fill`,
+  `round`) so torn edges keep their size on any shape. **Photo corners:** `.mount::after`
+  border-image (slice 128).
+- Never put entrance animations on essential text such as the name.
 
 ## Architecture (React + Vite, statically pre-rendered)
 
@@ -118,19 +136,24 @@ src/data/                  ALL content: pages, profile, links, education (+ cour
                            experience (+ leadership, memberships), distinctions, projects,
                            curiosities (hobbies, name origin, presently, notices, gallery)
 src/components/layout/     FolioLayout, Masthead, OrnamentalNav, Colophon
-src/components/ornament/   Frieze, Cornice, Corners, LancetWindow, GlassPanel, Fleuron, Swash,
-                           Roundel, Bookshelf, SealMark, Marginalia (dragon)
-src/components/content/    SideBox, PortraitFrame, Headings (ChapterHead, SectionHead), Ledger,
-                           Entries (ExperienceEntry, CatalogueEntry, Distinction), Text helpers
+src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia (dragon, rabbit,
+                           fox, pressed flower, wax seal)
+src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader), Ledger,
+                           Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text
 src/pages/                 Home (complete), ChapterStub + About/Experience/Projects/Beyond/Contact
                            (in preparation), NotFound
 src/styles/                tokens · base · ornament · layout · home · pages (index.css imports all)
 src/assets/fonts/          woff2 + OFL licences
-src/assets/img/<group>/    metadata-free derivatives + original SVG ornaments
+src/assets/img/<group>/    metadata-free derivatives (banners, brand, ornaments, portraits,
+                           textures, vignettes)
 public/                    published verbatim: résumé PDF, favicons, the legacy site
 masters/                   supplied originals (git-ignored, never published)
 tools/optimize_images.py   regenerates derivatives and favicons from masters/
+tools/specimen/            local typography specimen (not published)
 ```
+
+Git checkpoints (local tags): `phase1-static-prototype` (plain HTML prototype) and
+`react-folio-v1` (first React homepage, with the retired fonts and generated ornaments).
 
 ## Technical requirements
 

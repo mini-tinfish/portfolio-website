@@ -1,30 +1,15 @@
 /* ==========================================================================
-   PAGES — inner chapters (currently in preparation) and the missing page.
-   Each chapter gains its own visual character in later phases.
+   PAGES — inner chapters (in preparation) and the missing page.
+   Each chapter will get its own composition in a later phase; for now they
+   share this plain, readable treatment.
    ========================================================================== */
 
-.chapter {
-  padding: var(--space-xl) clamp(1rem, 4vw, 4rem) var(--space-2xl);
-  background:
-    radial-gradient(ellipse 80% 30% at 50% 0%, rgb(184 155 101 / 0.06), transparent 70%),
-    var(--surface-page);
-}
-.chapter__panel { max-width: 54rem; margin-inline: auto; }
-.chapter__preview { margin-top: var(--space-s); }
-.chapter__preview p + p { margin-top: var(--space-s); }
-.chapter__subhead {
-  margin: var(--space-m) 0 var(--space-2xs);
-  font-style: italic;
-  font-size: var(--step-2);
-  color: var(--color-text);
-}
-.chapter__list li {
-  padding-block: 0.4rem;
-  border-bottom: 1px dotted var(--rule-faint);
-}
-.chapter__list strong { font-weight: 500; color: var(--color-text); }
+.chapter { padding: var(--space-xl) var(--page-pad) var(--space-2xl); }
+.chapter__body { max-width: 48rem; }
+.chapter__body > p + p { margin-top: var(--space-s); }
+.chapter__subhead { margin: var(--space-l) 0 var(--space-2xs); font-size: var(--size-h2); }
+.chapter__list li { padding-block: var(--space-2xs); border-bottom: 1px solid var(--rule-faint); }
+.chapter__list strong { font-weight: 700; }
 .chapter__list a { display: inline-flex; align-items: center; min-height: 44px; }
-.chapter__centred { text-align: center; }
 
-.chapter--missing { padding-top: var(--space-2xl); }
-.chapter--missing .chapter__panel { max-width: 40rem; }
+.chapter--missing .chapter__body { max-width: 36rem; }

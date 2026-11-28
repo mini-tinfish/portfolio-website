@@ -1,44 +1,32 @@
-import { Fleuron, Roundel, Swash } from '../ornament/Ornaments.jsx';
+import { Link } from 'react-router';
 
-/**
- * Opening of an inner page: numeral medallion, "Chapter the Second ·
- * Experience" kicker and the blackletter chapter title (the page's <h1>).
- */
+/** Opening of an inner page: "Chapter II · Experience" and the page title (<h1>). */
 export function ChapterHead({ page }) {
   return (
     <header className="chapter-head">
-      {page.numeral && <Roundel>{page.numeral}</Roundel>}
-      <div className="chapter-head__text">
-        {page.ordinal && (
-          <p className="kicker">
-            <span>Chapter the {page.ordinal}</span>
-            <Fleuron turned="right" />
-            <span className="kicker__plain">{page.nav}</span>
-          </p>
-        )}
-        <h1 className="chapter-head__title">
-          <span className="gilt">{page.chapter}</span>
-        </h1>
-        <Swash className="chapter-head__swash" />
-      </div>
+      {page.numeral && (
+        <p className="chapter-head__kicker">
+          Chapter {page.numeral} · {page.nav}
+        </p>
+      )}
+      <h1 className="chapter-head__title">{page.chapter}</h1>
     </header>
   );
 }
 
-/**
- * Heading for a section within a page: an engraved rule with a leaf at each
- * end, a small-caps kicker and an italic title.
- */
-export function SectionHead({ id, kicker, title, level = 2 }) {
+/** A section heading with an optional link to the chapter that holds the rest. */
+export function SectionHeader({ id, title, link, level = 2 }) {
   const Heading = `h${level}`;
   return (
-    <header className="section-head">
-      {kicker && <p className="section-head__kicker">{kicker}</p>}
-      <Heading className="section-head__title" id={id}>
-        <Fleuron turned="left" />
-        <span>{title}</span>
-        <Fleuron turned="right" />
+    <header className="section-header">
+      <Heading className="section-header__title" id={id}>
+        {title}
       </Heading>
+      {link && (
+        <Link className="link-arrow" to={link.to}>
+          {link.label} <span className="link-arrow__mark" aria-hidden="true">→</span>
+        </Link>
+      )}
     </header>
   );
 }

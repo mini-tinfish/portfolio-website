@@ -1,97 +1,39 @@
 /* ==========================================================================
-   HOME — "The Study": a three-column opening spread.
+   HOME — "The Study": the opening spread of the scrapbook.
    ========================================================================== */
 
-.study {
-  --side-text: clamp(1rem, 0.96rem + 0.12vw, 1.06rem);
+.study { padding: var(--space-xl) var(--page-pad) var(--space-2xl); }
+
+/* ---- The spread: author on the left, welcome letter on the right ---------- */
+.spread {
   display: grid;
-  grid-template-columns: minmax(14.5rem, 16.5rem) minmax(0, 1fr) minmax(13.5rem, 15.5rem);
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "author main right"
-    "notes  main right";
-  background: var(--surface-page);
+  grid-template-columns: minmax(15rem, 19.5rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-xl) clamp(2rem, 0.5rem + 4.5vw, 4.5rem);
 }
-.study__side--author { grid-area: author; }
-.study__side--notes  { grid-area: notes; }
-.study__main         { grid-area: main; }
-.study__side--right  { grid-area: right; }
 
-/* ---- Sidebar leaves --------------------------------------------------------- */
-.study__side {
-  padding: var(--space-m) var(--space-s) var(--space-xl);
-  font-size: var(--side-text);
-  line-height: 1.5;
-  background-color: var(--surface-side);
-  background-image:
-    linear-gradient(rgb(32 27 21 / 0.93), rgb(32 27 21 / 0.93)),
-    var(--img-walnut);
-  background-size: auto, 640px;
-}
-.study__side--author,
-.study__side--notes { border-right: var(--border-double); }
-.study__side--right { border-left: var(--border-double); }
-.study__side { display: flex; flex-direction: column; }
-.study__side--author { padding-bottom: 0; }          /* continues into… */
-.study__side--notes  { padding-top: var(--space-m); } /* …the lower half */
-.study__window { margin: var(--space-l) var(--space-xs) 0; }
+/* ---- Author ---------------------------------------------------------------- */
+.author { display: grid; justify-items: center; gap: var(--space-l); }
 
-/* ---- Portrait --------------------------------------------------------------- */
-.study__portrait { display: grid; justify-items: center; padding-top: 2.4rem; margin-bottom: var(--space-m); }
-
-.portrait {
-  --cord-h: 2.1rem;
-  position: relative;
-  width: min(100%, 13.5rem);
-  margin: 0;
-}
-.portrait::before {                  /* picture-light glow */
-  content: "";
-  position: absolute;
-  inset: -12% -22% 0;
+.author__portrait { position: relative; width: min(100%, 17rem); margin-top: var(--space-2xs); }
+.author__flower {                    /* a pressed flower tucked behind the frame */
   z-index: 0;
-  background: radial-gradient(ellipse 50% 42% at 50% 38%, rgb(214 178 110 / 0.16), transparent 72%);
-  pointer-events: none;
+  width: 45%;
+  right: -17%;
+  top: -9%;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.5));
 }
-.portrait__frame { position: relative; aspect-ratio: 1600 / 2000; }
-.portrait__cords {
-  position: absolute;
-  left: 0;
-  top: calc(-1 * var(--cord-h));
-  width: 100%;
-  height: calc(var(--cord-h) + 22%);
-  overflow: visible;
-}
-.portrait__cords line { stroke: var(--brass); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
-.portrait__hook {
-  position: absolute;
-  top: calc(-1 * var(--cord-h) - 8px);
-  left: 50%;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--brass-bright), var(--brass) 45%, var(--gilt-shadow));
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.6);
-}
-.portrait__hook::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: var(--walnut-deep);
-  box-shadow: inset 0 0 0 1px var(--brass-bright);
-}
+
+.portrait { position: relative; z-index: 1; aspect-ratio: 1600 / 2000; }
 /* The photograph sits in an ellipse a little larger than the frame's measured
-   opening (centre 49.8% / 50.2%, 68% × 71.3% of the artwork), so the carved
-   bead overlaps its edge with no gaps. Cropping and scaling only.          */
+   opening, so the carved bead overlaps its edge. Cropping and scaling only. */
 .portrait__photo {
   position: absolute;
   left: 14.6%;
   top: 13.4%;
   width: 70.6%;
   height: 73.6%;
-  z-index: 1;
   overflow: hidden;
   border-radius: 50%;
   background: #CDC3B3;
@@ -104,339 +46,161 @@
   transform: scale(1.1);
   transform-origin: 54% 34%;
 }
-.portrait__photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: inset 0 0 1.4rem 0.2rem rgb(20 14 10 / 0.5);
-  pointer-events: none;
-}
 .portrait__gilt {
   position: absolute;
   inset: 0;
   z-index: 2;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 16px 18px rgb(0 0 0 / 0.65)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.6));
 }
-.portrait__caption { position: relative; z-index: 2; display: grid; justify-items: center; }
-.portrait__plaque {
-  margin-top: var(--space-2xs);
-  padding: 0.3em 1.3em 0.25em;
-  font-family: var(--font-smallcaps);
-  font-size: var(--step--1);
-  letter-spacing: 0.14em;
-  color: var(--ebony-deep);            /* 6.8:1 on brass */
-  background: linear-gradient(180deg, var(--brass-bright), var(--brass) 55%, #9C8152);
-  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%);
-}
-.portrait__note { margin-top: 0.1rem; transform: rotate(-4deg); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .portrait__frame { animation: settle 1.8s var(--ease-out) 250ms both; transform-origin: 50% -20%; }
-}
-@keyframes settle { from { transform: rotate(-1.6deg); } 55% { transform: rotate(0.6deg); } to { transform: none; } }
-
-/* ---- Particulars (label above value, as on a title page) ------------------- */
-.particulars { margin: 0; }
-.particulars__row {
-  padding-block: 0.45rem 0.5rem;
-  text-align: center;
-  border-bottom: 1px dotted var(--rule);
-}
-.particulars__row:last-child { border-bottom: 0; }
-.particulars dt {
+/* At-a-glance facts on a paper scrap */
+.facts { width: 100%; margin: 0; padding: 0.35rem 0.85rem 0.45rem; }
+.facts__row { padding-block: 0.5rem; }
+.facts__row + .facts__row { border-top: 1px solid rgb(92 70 50 / 0.3); }
+.facts dt {
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--step-1);
-  line-height: 1.2;
-  color: var(--brass);
+  font-size: var(--size-small);
+  line-height: 1.3;
+  color: var(--ink-red);
 }
-.particulars dd { margin: 0; line-height: 1.35; color: var(--color-text); }
-.particulars__sub { display: block; font-style: italic; color: var(--color-text-muted); }
+.facts dd { margin: 0; font-size: var(--size-small); line-height: 1.5; color: var(--ink); }
+.facts__sub { display: block; color: var(--ink-muted); }
 
-/* ---- Index list: a run-in list, as in the index of an old book --------------- */
-.index-list {
+/* Résumé first and full width; GitHub and LinkedIn side by side beneath */
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; width: 100%; }
+.actions li { display: flex; }
+.actions li:first-child { grid-column: 1 / -1; }
+.actions .button { flex: 1 1 auto; }
+
+/* ---- Welcome letter ---------------------------------------------------------- */
+.letter { max-width: 46rem; }
+.letter__title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: var(--size-title);
+  line-height: 1.1;
+  margin-bottom: var(--space-s);
+}
+.letter__lede { font-size: calc(var(--size-body) * 1.08); max-width: var(--measure); }
+.letter__lede::first-letter {        /* a plain two-line initial in Almendra */
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.5em;
+  line-height: 0.82;
+  color: var(--gold);
+}
+.letter__text { margin-top: var(--space-s); max-width: var(--measure); }
+.letter__signoff {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-s);
+  max-width: var(--measure);
+  margin-top: var(--space-2xs);
+}
+.letter__signature { font-size: clamp(2rem, 1.7rem + 1vw, 2.6rem); }
+.letter__seal {
+  position: static;
+  width: 3.5rem;
+  transform: rotate(-9deg);
+}
+
+/* Accomplishments ledger */
+.accomplishments { margin-top: var(--space-l); }
+.accomplishments__title { font-size: var(--size-h2); }
+.accomplishments__context { font-size: var(--size-small); color: var(--color-text-muted); }
+.accomplishments__book { position: relative; margin-top: clamp(3.2rem, 2.4rem + 2.6vw, 4.6rem); max-width: 40rem; }
+.accomplishments__dragon {
+  right: 1.25rem;
+  bottom: calc(100% - 1.6rem);
+  width: clamp(6.5rem, 5rem + 4vw, 9rem);
+}
+.accomplishments__more { margin-top: var(--space-3xs); }
+
+/* ---- Section headers ---------------------------------------------------------- */
+.section-header {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  text-align: center;
-  line-height: 1.55;
-  font-family: var(--font-smallcaps);
-  font-size: var(--step--1);
-  letter-spacing: 0.04em;
-  color: var(--color-text);
-}
-.index-list li:not(:last-child)::after {
-  content: "·";
-  margin-inline: 0.45em;
-  color: var(--brass);
-}
-.index-list--italic {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--side-text);
-  letter-spacing: 0;
-}
-
-/* ---- Link list ----------------------------------------------------------------- */
-.link-list li { display: flex; align-items: center; gap: 0.6rem; }
-.link-list .fleuron { width: 0.75em; height: 0.75em; color: var(--brass-dim); }
-.link-list a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  min-height: 44px;
-  font-family: var(--font-smallcaps);
-  font-size: var(--step-0);
-  letter-spacing: var(--tracking-sc);
-}
-.link-list__aside { font-family: var(--font-body); font-style: italic; font-size: var(--step--1); color: var(--color-text-muted); }
-
-/* ---- Main leaf ------------------------------------------------------------------ */
-.study__main {
-  --main-pad: clamp(1.1rem, 0.4rem + 2vw, 2.5rem);
-  min-width: 0;
-  padding: var(--space-l) var(--main-pad) var(--space-xl);
-  background:
-    radial-gradient(ellipse 90% 30% at 50% 0%, rgb(184 155 101 / 0.05), transparent 70%),
-    var(--surface-page);
-}
-
-/* Opening: the welcome, framed by the vine corners */
-.opening {
-  --corner-size: clamp(3.4rem, 2.4rem + 2.6vw, 5.5rem);
-  --corner-inset: 5px;
-  position: relative;
-  padding:
-    clamp(1.9rem, 1.2rem + 2.2vw, 3rem)
-    clamp(1.6rem, 0.6rem + 3vw, 3.75rem)
-    clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 25%, rgb(184 155 101 / 0.07), transparent 70%),
-    linear-gradient(180deg, #1E1A15, var(--surface-page));
-  border: 1px solid var(--rule);
-  outline: 1px solid var(--rule-faint);
-  outline-offset: -8px;
-  box-shadow: 0 18px 36px -24px var(--shadow-ink);
-}
-.opening__title {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  line-height: 1;
-}
-.opening__welcome {
-  font-family: var(--font-script);
-  font-size: var(--step-2);
-  line-height: 1.1;
-  color: var(--brass);
-}
-.opening__chapter {
-  font-family: var(--font-blackletter);
-  font-size: var(--step-5);
-  line-height: 1.05;
-  overflow-wrap: normal;
-}
-.opening__swash { width: min(100%, 17rem); margin-block: 0.35rem var(--space-m); }
-.opening__lede { font-size: var(--step-1); line-height: 1.5; color: var(--color-text); }
-.opening__text { margin-top: var(--space-s); }
-.opening__more { margin-top: var(--space-2xs); text-align: center; }
-
-.study__shelf {
-  margin: var(--space-l) calc(-1 * var(--main-pad)) var(--space-l);
-  border-bottom: 0;
-}
-
-/* Excerpts from the other chapters */
-.excerpt + .excerpt { margin-top: var(--space-xl); }
-.excerpt__more { margin-top: var(--space-2xs); text-align: right; }
-
-.post__dates {
-  font-family: var(--font-smallcaps);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-sc);
-  color: var(--brass);
-}
-.post__title { font-size: var(--step-2); line-height: 1.15; margin-top: 0.15rem; }
-.post__rank { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: var(--brass-bright); }
-.post__org {
-  font-family: var(--font-smallcaps);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-sc);
-  color: var(--color-text-muted);
-}
-.post__summary { margin-top: var(--space-xs); max-width: var(--measure); }
-
-.excerpt__ledger { position: relative; margin-top: clamp(3.4rem, 2.6rem + 2.5vw, 4.6rem); }
-.excerpt__dragon {
-  position: absolute;
-  z-index: 2;
-  right: clamp(0.5rem, 2vw, 1.75rem);
-  bottom: calc(100% - 1.3rem);
-  width: clamp(7rem, 5.5rem + 4vw, 10rem);
-  height: auto;
-}
-
-/* Catalogue of plates (Selected Works) */
-.catalogue { counter-reset: none; }
-.catalogue__item {
-  display: grid;
-  grid-template-columns: clamp(6.5rem, 4.5rem + 6vw, 10rem) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-m);
-  padding-block: var(--space-m);
-  border-top: 1px dotted var(--rule);
-}
-.catalogue__item:last-child { border-bottom: 1px dotted var(--rule); }
-@media (min-width: 36em) {
-  .catalogue__item:nth-child(even) { grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 4.5rem + 6vw, 10rem); }
-  .catalogue__item:nth-child(even) .mini-plate { order: 2; }
-  .catalogue__item:nth-child(even) .catalogue__text { text-align: right; }
-  .catalogue__item:nth-child(even) .catalogue__kind,
-  .catalogue__item:nth-child(even) .catalogue__award { justify-content: flex-end; }
-}
-.catalogue__kind {
-  font-family: var(--font-smallcaps);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-sc);
-  color: var(--brass);
-}
-.catalogue__kind--missing { color: var(--color-text-muted); font-family: var(--font-body); font-style: italic; letter-spacing: 0; }
-.catalogue__numeral { margin-right: 0.45em; font-family: var(--font-display); font-style: italic; color: var(--color-text-muted); letter-spacing: 0; }
-.catalogue__title { font-size: var(--step-2); line-height: 1.15; margin-block: 0.1rem 0.3rem; }
-.catalogue__materials { font-size: var(--step--1); color: var(--color-text); }
-.catalogue__materials-label {
-  margin-right: 0.35em;
-  font-family: var(--font-smallcaps);
-  letter-spacing: var(--tracking-sc);
-  color: var(--color-text-muted);
-}
-.catalogue__summary { margin-top: var(--space-3xs); }
-.catalogue__award {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: var(--space-2xs);
-  font-family: var(--font-display);
-  font-style: italic;
-  color: var(--brass-bright);
-}
-
-/* ---- Right-hand collections -------------------------------------------------- */
-.distinction {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding-block: 0.5rem;
-  border-bottom: 1px dotted var(--rule);
-}
-.distinction:last-child { border-bottom: 0; }
-.distinction__seal { margin-top: 0.1rem; }
-.distinction__title { font-family: var(--font-display); font-size: var(--step-0); line-height: 1.2; color: var(--color-text); }
-.distinction__event { font-style: italic; line-height: 1.35; color: var(--color-text-muted); }
-
-.offices li { display: grid; padding-block: 0.4rem; border-bottom: 1px dotted var(--rule); }
-.offices li:last-child { border-bottom: 0; }
-.offices__title { font-family: var(--font-display); line-height: 1.25; color: var(--color-text); }
-.offices__org {
-  font-family: var(--font-smallcaps);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-sc);
-  color: var(--brass);
-}
-
-.presently { margin: 0; }
-.presently__row {
-  display: grid;
-  grid-template-columns: 5.25rem minmax(0, 1fr);
   align-items: baseline;
-  gap: 0.5rem;
-  padding-block: 0.3rem;
-  border-bottom: 1px dotted var(--rule);
+  justify-content: space-between;
+  gap: 0 var(--space-m);
+  margin-bottom: var(--space-l);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 1px solid var(--rule-faint);
 }
-.presently__row:last-child { border-bottom: 0; }
-.presently dt {
-  font-family: var(--font-smallcaps);
-  letter-spacing: var(--tracking-sc);
+.section-header__title { font-size: var(--size-h2); }
+
+/* ---- Selected Works: mounted photographs, gently askew ------------------------ */
+.works { margin-top: var(--space-2xl); }
+.works__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: var(--space-xl) clamp(1.5rem, 3vw, 3rem);
+}
+.work .mount { transform: rotate(-1.1deg); }
+.work:nth-child(2) .mount { transform: rotate(0.9deg); }
+.work:nth-child(3) .mount { transform: rotate(-0.5deg); }
+@media (min-width: 60em) {
+  .work:nth-child(2) { margin-top: var(--space-l); }
+  .work:nth-child(3) { margin-top: var(--space-2xs); }
+}
+.work__number {
+  margin-top: var(--space-m);
+  font-family: var(--font-display);
+  font-size: var(--size-small);
   color: var(--brass);
 }
-.presently dd { margin: 0; }
+.work__title { font-size: var(--size-h3); line-height: 1.25; }
+.work__meta { margin-top: var(--space-3xs); font-size: var(--size-small); line-height: 1.5; color: var(--color-text-muted); }
+.work__award { font-family: var(--font-display); font-size: var(--size-small); color: var(--gold); }
+.work__summary { margin-top: var(--space-2xs); font-size: var(--size-small); }
 
-.curios li { padding-block: 0.45rem; border-bottom: 1px dotted var(--rule); }
-.curios li:last-child { border-bottom: 0; }
-.curios__label { display: block; font-family: var(--font-display); font-style: italic; color: var(--color-text); line-height: 1.25; }
-.curios__note { display: block; color: var(--color-text-muted); line-height: 1.4; }
-
-.notices li { display: grid; gap: 0.1rem; }
-.notices__date {
-  font-family: var(--font-smallcaps);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-sc);
-  color: var(--brass);
+/* ---- Awards and curiosities ------------------------------------------------------ */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-xl) clamp(2rem, 1rem + 4vw, 5rem);
+  margin-top: var(--space-2xl);
 }
 
-/* ---- Narrower screens ------------------------------------------------------------ */
-/* Tablet: author sidebar + main; the right-hand collections become a band below */
-@media (max-width: 71.99em) {
-  .study {
-    grid-template-columns: minmax(13.5rem, 15.5rem) minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas:
-      "author main"
-      "notes  main"
-      "right  right";
-  }
-  .study__side--right {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    align-items: start;
-    gap: var(--space-m) var(--space-l);
-    padding: var(--space-l) clamp(1rem, 3vw, 2.5rem) var(--space-xl);
-    border-left: 0;
-    border-top: var(--border-double);
-  }
-  .study__side--right .sidebox + .sidebox { margin-top: 0; }
-  .study__side--right .study__window { display: none; }
+.awards { position: relative; }
+.awards__herald {                     /* the rabbit trumpets the awards */
+  right: 0;
+  bottom: calc(100% - 2.6rem);
+  width: clamp(5.5rem, 4.5rem + 2.5vw, 7.5rem);
+}
+.award { padding-block: var(--space-xs); }
+.award + .award { border-top: 1px solid var(--rule-faint); }
+.award__title { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: var(--ivory); }
+.award__event { font-size: var(--size-small); color: var(--color-text-muted); }
+
+.curios { position: relative; padding-bottom: clamp(3.5rem, 2.5rem + 3vw, 5rem); }
+.curios__tags { display: flex; flex-wrap: wrap; gap: 0.75rem 0.7rem; }
+.curio-tag {
+  padding: 0.1rem 0.6rem 0.2rem;
+  font-size: var(--size-small);
+  line-height: 1.35;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.45));
+}
+.curio-tag:nth-child(5n + 1) { transform: rotate(-1.4deg); }
+.curio-tag:nth-child(5n + 2) { transform: rotate(1deg); }
+.curio-tag:nth-child(5n + 3) { transform: rotate(-0.4deg); }
+.curio-tag:nth-child(5n + 4) { transform: rotate(1.5deg); }
+.curio-tag:nth-child(5n + 5) { transform: rotate(-0.9deg); }
+.curios__fox {                        /* bas-de-page: the fox walks along the frieze */
+  right: 0.5rem;
+  bottom: calc(-1 * var(--space-2xl) - 0.35rem);
+  width: clamp(8rem, 6rem + 4vw, 11rem);
 }
 
-/* Phone: one column in source order — portrait and particulars, then the
-   welcome, then the notes and the right-hand collections.                  */
+/* ---- Narrow screens -------------------------------------------------------------- */
 @media (max-width: 47.99em) {
-  .study {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-template-areas: "author" "main" "notes" "right";
-  }
-  .study__side { border: 0; }
-  .study__side--author {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-s) var(--space-l);
-    padding: var(--space-s) var(--space-s) var(--space-m);
-    border-bottom: var(--border-double);
-  }
-  .study__side--author .sidebox + .sidebox { margin-top: 0; }
-  .study__portrait { margin-bottom: 0; padding-top: 2.2rem; }
-  .study__portrait .portrait { width: 11rem; }
-  .study__elsewhere { grid-column: 1 / -1; }
-  .study__elsewhere .link-list { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--space-m); }
-  .study__side--notes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    align-items: start;
-    gap: var(--space-m) var(--space-l);
-    padding: var(--space-l) var(--space-s);
-    border-top: var(--border-double);
-  }
-  .study__side--notes .sidebox + .sidebox { margin-top: 0; }
-  .study__side--right { padding-inline: var(--space-s); border-top: var(--border-double); }
-  .study__window { display: none; }
-}
-/* Large phones and small tablets: portrait beside the particulars */
-@media (min-width: 30em) and (max-width: 47.99em) {
-  .study__side--author { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
-  .study__portrait .portrait { width: 100%; }
+  .spread { grid-template-columns: minmax(0, 1fr); }
+  .author { max-width: 26rem; margin-inline: auto; }
+  .author__portrait { width: min(78%, 14rem); }
+  .letter__title { margin-top: var(--space-s); }
 }

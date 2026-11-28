@@ -12,9 +12,6 @@ export const profile = {
   field: 'Information Technology & Cybersecurity',
   institution: 'Augusta University',
 
-  // Decorative title-page wording (new; awaiting approval)
-  titlePageKicker: 'Being the professional chronicle & curiosities of',
-
   // Approved (Phase 1)
   intro:
     'An Information Technology student and cybersecurity enthusiast at Augusta University, building systems that are secure, functional, and make sense for real people.',
@@ -33,6 +30,5 @@ export const profile = {
 
   portrait: {
     alt: 'Portrait of Ericka Mae Tyndall, smiling, with long dark hair, wearing a black blazer over a striped shirt.',
-    note: 'a likeness of the author', // decorative marginal note (awaiting approval)
   },
 };

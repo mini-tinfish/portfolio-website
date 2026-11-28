@@ -1,57 +1,59 @@
 import { Link } from 'react-router';
-import { Fleuron, LancetWindow, Swash } from '../ornament/Ornaments.jsx';
 import { profile } from '../../data/profile.js';
+import banner900 from '../../assets/img/banners/banner-illustration-900.webp';
+import banner1400 from '../../assets/img/banners/banner-illustration-1400.webp';
+import banner1800 from '../../assets/img/banners/banner-illustration-1800.webp';
 import emblem160 from '../../assets/img/brand/emblem-tinfish-160.webp';
 import emblem480 from '../../assets/img/brand/emblem-tinfish-480.webp';
 
 /**
- * Illustrated masthead: a title page set between two Gothic lancet windows
- * glazed with the botanical wallpaper; the fish swims out of the left one.
- * On the homepage the name is the page's <h1>; elsewhere it links home.
+ * A scrapbook cover: Ericka's landscape painting with her name on a
+ * parchment label pasted over it, the alias signed beneath, and the fish
+ * swimming in from the painting. On the homepage the name is the page's
+ * <h1>; on other pages it links home.
  */
 export default function Masthead({ isHome }) {
   const Name = isHome ? 'h1' : 'p';
-  const nameText = <span className="masthead__name-text gilt">{profile.name}</span>;
 
   return (
     <header className="masthead">
-      <LancetWindow className="masthead__window masthead__window--left" />
+      <div className="masthead__scene" aria-hidden="true">
+        <img
+          src={banner1400}
+          srcSet={`${banner900} 900w, ${banner1400} 1400w, ${banner1800} 1800w`}
+          sizes="(max-width: 78rem) 100vw, 78rem"
+          width="1400"
+          height="389"
+          alt=""
+          fetchPriority="high"
+        />
+      </div>
 
-      <div className="masthead__title">
-        <p className="masthead__kicker">{profile.titlePageKicker}</p>
+      <div className="masthead__label paper">
+        <img
+          className="masthead__emblem"
+          src={emblem480}
+          srcSet={`${emblem160} 160w, ${emblem480} 480w`}
+          sizes="8rem"
+          width="480"
+          height="224"
+          alt=""
+        />
         <Name className="masthead__name">
           {isHome ? (
-            nameText
+            profile.name
           ) : (
             <Link className="masthead__home" to="/">
-              {nameText}
+              {profile.name}
               <span className="visually-hidden"> (home)</span>
             </Link>
           )}
         </Name>
-        <Swash className="masthead__swash" />
-        <p className="masthead__alias">
-          <span className="masthead__alias-label">otherwise known as</span>{' '}
-          <span className="masthead__alias-name">{profile.alias}</span>
-        </p>
-        <p className="masthead__field">
-          <Fleuron turned="left" />
-          <span>{profile.field}</span>
-          <Fleuron turned="right" />
+        <p className="masthead__byline">
+          <span className="masthead__alias">{profile.alias}</span>
+          <span className="masthead__field">{profile.field}</span>
         </p>
       </div>
-
-      <LancetWindow className="masthead__window masthead__window--right" />
-
-      <img
-        className="masthead__emblem"
-        src={emblem480}
-        srcSet={`${emblem160} 160w, ${emblem480} 480w`}
-        sizes="(max-width: 47.99em) 7rem, 10rem"
-        width="480"
-        height="224"
-        alt=""
-      />
     </header>
   );
 }

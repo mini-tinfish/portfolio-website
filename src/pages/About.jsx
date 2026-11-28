@@ -1,5 +1,6 @@
 import ChapterStub from './ChapterStub.jsx';
-import { education } from '../data/education.js';
+import { education, skills } from '../data/education.js';
+import { memberships } from '../data/experience.js';
 import { nameOrigin } from '../data/curiosities.js';
 
 export default function About() {
@@ -20,6 +21,12 @@ export default function About() {
       {nameOrigin.paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
+      <h2 className="chapter__subhead">Interests</h2>
+      <p>{skills.interests.join(' · ')}</p>
+      <h2 className="chapter__subhead">Tools</h2>
+      <p>{skills.stack.join(' · ')}</p>
+      <h2 className="chapter__subhead">Societies</h2>
+      <p>{memberships.map((society) => society.name).join(' · ')}</p>
     </ChapterStub>
   );
 }

@@ -6,7 +6,7 @@ import { DateRange } from '../components/content/Text.jsx';
 export default function Experience() {
   return (
     <ChapterStub pageId="experience">
-      <h2 className="chapter__subhead">Posts</h2>
+      <h2 className="chapter__subhead">Professional Experience</h2>
       <ul className="chapter__list" role="list">
         {positions.map((position) => (
           <li key={position.id}>
@@ -16,7 +16,7 @@ export default function Experience() {
           </li>
         ))}
       </ul>
-      <h2 className="chapter__subhead">Offices held</h2>
+      <h2 className="chapter__subhead">Leadership</h2>
       <ul className="chapter__list" role="list">
         {leadership.map((office) => (
           <li key={office.id}>
@@ -24,7 +24,7 @@ export default function Experience() {
           </li>
         ))}
       </ul>
-      <h2 className="chapter__subhead">Distinctions</h2>
+      <h2 className="chapter__subhead">Awards</h2>
       <ul className="chapter__list" role="list">
         {distinctions.map((distinction) => (
           <li key={distinction.id}>

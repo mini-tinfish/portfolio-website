@@ -7,9 +7,9 @@ import { Cornice, Corners } from '../ornament/Ornaments.jsx';
 import { pageForPath } from '../../data/pages.js';
 
 /**
- * The bound volume every page lives in: a walnut-framed folio on the
- * botanical wallpaper, with brass vine corners, the illustrated masthead,
- * ornamental tabs, the page itself and the colophon.
+ * The volume every page lives in: a walnut-framed folio on the botanical
+ * wallpaper with the brass vine corners, the scrapbook-cover masthead, the
+ * full-width frieze, the navigation labels, the page and the colophon.
  */
 export default function FolioLayout() {
   const { pathname } = useLocation();
@@ -36,12 +36,12 @@ export default function FolioLayout() {
       <div className="folio">
         <Corners className="folio__corners" />
         <Masthead isHome={page.id === 'home'} />
-        <Cornice className="folio__cornice" />
+        <Cornice />
         <OrnamentalNav />
         <main id="main" className="folio__body" ref={mainRef} tabIndex={-1}>
           <Outlet />
         </main>
-        <Cornice slim className="folio__cornice" />
+        <Cornice slim />
         <Colophon />
       </div>
     </>

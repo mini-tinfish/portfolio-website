@@ -1,16 +1,13 @@
 /* ==========================================================================
-   ORNAMENT — reusable decorative and typographic devices.
-   Each block is self-contained; the React components in
-   src/components/ornament/ render the markup these styles expect.
+   ORNAMENT — reusable materials and devices, built from Ericka's supplied
+   artwork (paper, photo corners, frieze, vine corner, drolleries). Original
+   CSS is limited to structure: rules, mounts and simple labels.
    ========================================================================== */
 
 /* ---- Frieze: the supplied engraving repeated edge to edge -------------------
-   The tile is the divider trimmed tight to its artwork, so copies join end to
-   end. It is a mask (tinted brass), sized by height so proportions never
-   change, and repeated from the centre outward so both edges match.          */
+   A brass-tinted mask, sized by height so its proportions never change. */
 .frieze {
-  --frieze-h: clamp(1.9rem, 1.4rem + 1.6vw, 3rem);
-  position: relative;
+  --frieze-h: clamp(1.75rem, 1.3rem + 1.4vw, 2.6rem);
   width: 100%;
   height: var(--frieze-h);
   background-color: var(--color-accent);
@@ -18,39 +15,30 @@
           mask: var(--img-frieze) center / auto 100% repeat-x;
 }
 
-/* A carved cornice band: frieze inset between walnut mouldings and gilt rules */
+/* A walnut band holding the frieze */
 .cornice {
-  position: relative;
-  padding-block: var(--space-xs);
+  padding-block: var(--space-2xs);
   background-color: var(--walnut-deep);
   background-image:
-    linear-gradient(180deg, rgb(0 0 0 / 0.55), rgb(58 43 33 / 0.35) 18%, rgb(0 0 0 / 0.1) 50%,
-                            rgb(58 43 33 / 0.3) 82%, rgb(0 0 0 / 0.6)),
+    linear-gradient(180deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.15) 50%, rgb(0 0 0 / 0.55)),
     var(--img-walnut);
   background-size: auto, 800px;
   border-block: 1px solid var(--brass-dim);
-  box-shadow:
-    inset 0 4px 0 -3px var(--rule),
-    inset 0 -4px 0 -3px var(--rule);
 }
-.cornice--slim { padding-block: var(--space-2xs); }
-.cornice--slim .frieze { --frieze-h: clamp(1.3rem, 1rem + 1vw, 1.9rem); opacity: 0.85; }
+.cornice--slim .frieze { --frieze-h: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); opacity: 0.85; }
 
-/* ---- Vine corners (supplied ornament) ----------------------------------------
-   The artwork is a bottom-left corner; it is mirrored for the other three.
-   The outer span carries the transform and a shadow; the inner span is the
-   brass-tinted mask, so the shadow is not masked away.                      */
+/* ---- Vine corners (supplied ornament), mirrored into all four corners ------ */
 .corners { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .corner {
   position: absolute;
   width: var(--corner-size);
   aspect-ratio: 364 / 388;
-  filter: drop-shadow(0 0 1.5px rgb(8 6 4 / 0.95)) drop-shadow(0 0 6px rgb(8 6 4 / 0.55));
+  filter: drop-shadow(0 0 1.5px rgb(8 6 4 / 0.95)) drop-shadow(0 0 6px rgb(8 6 4 / 0.5));
 }
 .corner__art {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, var(--brass-bright), var(--brass) 45%, #9C7F4D);
+  background-color: var(--brass);
   -webkit-mask: var(--img-corner-vine) center / contain no-repeat;
           mask: var(--img-corner-vine) center / contain no-repeat;
 }
@@ -59,396 +47,158 @@
 .corner--tl { left: var(--corner-inset, 0); top: var(--corner-inset, 0); transform: scaleY(-1); }
 .corner--tr { right: var(--corner-inset, 0); top: var(--corner-inset, 0); transform: scale(-1, -1); }
 
-/* ---- Lancet window: Gothic pointed arch glazed with the wallpaper ---------- */
-.lancet {
-  --lancet-w: 7rem;
-  position: relative;
-  width: var(--lancet-w);
-  aspect-ratio: 1 / 2;
-  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.55));
+/* ---- Paper: the supplied deckle-edged parchment ------------------------------
+   border-image keeps the torn edges at their natural size and tiles the
+   paper in between, so a label of any shape keeps an honest texture.
+   Text on paper is dark ink (9.8:1), never gold.                           */
+.paper {
+  --paper-edge: 18px;
+  border: var(--paper-edge) solid transparent;
+  border-image: var(--img-paper) 40 fill / var(--paper-edge) / 0 round;
+  color: var(--ink);
 }
-.lancet > span {
-  position: absolute;
-  inset: 0;
-  -webkit-mask-position: center;          mask-position: center;
-  -webkit-mask-size: 100% 100%;           mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;         mask-repeat: no-repeat;
-}
-.lancet__reveal {                   /* carved walnut surround with a gilt edge */
-  inset: -9px -9px -2px !important;
-  background:
-    linear-gradient(90deg, rgb(212 188 138 / 0.55), transparent 9% 91%, rgb(212 188 138 / 0.55)),
-    linear-gradient(180deg, var(--walnut-light), var(--walnut-deep));
-  -webkit-mask-image: var(--img-lancet);  mask-image: var(--img-lancet);
-}
-.lancet__glass {
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 30%, rgb(240 221 176 / 0.16), transparent 75%),
-    linear-gradient(180deg, rgb(10 8 6 / 0) 55%, rgb(10 8 6 / 0.45)),
-    var(--img-botanical) center top / var(--glass-scale, 270px) auto;
-  -webkit-mask-image: var(--img-lancet);  mask-image: var(--img-lancet);
-}
-.lancet__tracery {
-  background: linear-gradient(180deg, var(--brass-bright), var(--brass) 50%, var(--gilt-shadow));
-  -webkit-mask-image: var(--img-lancet-tracery);  mask-image: var(--img-lancet-tracery);
-}
+.paper--small { --paper-edge: 9px; }
+.paper :where(h1, h2, h3, h4) { color: var(--ink); }
+.paper a { color: var(--ink-red); text-decoration-color: rgb(107 42 49 / 0.45); }
+.paper a:hover { color: var(--ink); }
 
-/* ---- Glass panel: a stretchable stained-glass window -------------------------
-   Two mask layers make the shape: the lancet's pointed head (sized by width)
-   plus a plain rectangle starting below the springing line, so the window can
-   be any height without distorting its arch.                                */
-.glass-panel {
+/* ---- Photo mount: a dark board with the supplied brass photo corners ------- */
+.mount {
   position: relative;
-  container: glass / size;
-  flex: 1 1 0;
-  min-height: 0;
+  margin: 0;
+  padding: 0.55rem;
+  background: #2A221B;
+  box-shadow: 0 1px 0 rgb(255 240 210 / 0.06) inset, 0 16px 28px -18px rgb(0 0 0 / 0.9);
 }
-.glass-panel__pane {
-  position: absolute;
-  inset: 0;
-  filter: drop-shadow(0 12px 16px rgb(0 0 0 / 0.55));
-}
-.glass-panel__pane::before,
-.glass-panel__pane::after {
+.mount__photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #3A3026; }
+.mount__photo img { width: 100%; height: 100%; object-fit: cover; }
+.mount::after {                     /* the four corners grip the photograph */
   content: "";
   position: absolute;
-  -webkit-mask:
-    var(--img-lancet) center top / 100% auto no-repeat,
-    linear-gradient(#000 0 0) 0 var(--glass-body-top) / 100% 100% no-repeat;
-          mask:
-    var(--img-lancet) center top / 100% auto no-repeat,
-    linear-gradient(#000 0 0) 0 var(--glass-body-top) / 100% 100% no-repeat;
-}
-.glass-panel__pane::before {          /* brass outer moulding */
-  --glass-body-top: 100cqw;
-  inset: 0;
-  background: linear-gradient(180deg, var(--brass-bright), var(--brass) 40%, var(--gilt-shadow));
-}
-.glass-panel__pane::after {           /* the glazing */
-  --glass-body-top: calc(100cqw - 10px);
-  inset: 5px;
-  background:
-    /* central mullion */
-    linear-gradient(90deg, transparent calc(50% - 1.5px), var(--brass) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
-    /* horizontal leading */
-    repeating-linear-gradient(180deg, transparent 0 6.5rem, rgb(184 155 101 / 0.6) 6.5rem calc(6.5rem + 1.5px)),
-    /* light falling through the glass */
-    radial-gradient(ellipse 80% 35% at 50% 12%, rgb(240 221 176 / 0.16), transparent 75%),
-    linear-gradient(180deg, rgb(10 8 6 / 0) 40%, rgb(10 8 6 / 0.5)),
-    var(--img-botanical) center top / 300px auto;
-}
-@container glass (max-height: 9rem) {
-  .glass-panel__pane { display: none; }
-}
-
-/* ---- Swash: calligraphic flourish beneath headings ------------------------- */
-.swash {
-  width: min(100%, 22rem);
-  aspect-ratio: 10 / 1;
-  margin-inline: auto;
-  background-color: var(--color-accent);
-  -webkit-mask: var(--img-swash) center / contain no-repeat;
-          mask: var(--img-swash) center / contain no-repeat;
-}
-
-/* ---- Fleuron (aldine leaf) ------------------------------------------------- */
-.fleuron {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 0.9em;
-  height: 0.9em;
-  vertical-align: -0.08em;
-  background-color: currentColor;
-  -webkit-mask: var(--img-fleuron) center / contain no-repeat;
-          mask: var(--img-fleuron) center / contain no-repeat;
-}
-.fleuron--turned { transform: rotate(90deg); }
-.fleuron--turned-back { transform: rotate(-90deg); }
-
-/* ---- Tooled frame: book-cover border with four corner flourishes ----------- */
-.tooled {
-  border: var(--tooled-size) solid transparent;
-  border-image: var(--img-tooled) 100 / var(--tooled-size) / 0 stretch;
-}
-
-/* ---- Tracery ground: quatrefoil wallpaper, tinted brass at low strength ----- */
-.tracery { position: relative; isolation: isolate; }
-.tracery::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: var(--brass);
-  -webkit-mask: var(--img-quatrefoil) 0 0 / var(--tracery-size, 56px) repeat;
-          mask: var(--img-quatrefoil) 0 0 / var(--tracery-size, 56px) repeat;
-  opacity: var(--tracery-strength, 0.08);
+  inset: -0.15rem;
+  border: 46px solid transparent;
+  border-image: var(--img-photo-corner) 128 / 46px / 0 stretch;
   pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.6));
+}
+.mount__placeholder {               /* temporary, until a screenshot is supplied */
+  display: grid;
+  place-content: center;
+  height: 100%;
+  padding: var(--space-s);
+  text-align: center;
+  font-size: var(--size-caption);
+  font-style: italic;
+  color: var(--ivory-muted);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(234 214 174 / 0.12), transparent 70%),
+    #4A3D30;
 }
 
-/* ---- Bookshelf band: a row of leather spines on a walnut shelf ------------- */
-.bookshelf {
+/* ---- Ledger: accomplishments entered on a ruled paper page ----------------- */
+.ledger {
   position: relative;
-  height: clamp(4rem, 3.4rem + 2vw, 5.5rem);
-  background-color: var(--walnut-deep);
-  background-image:
-    linear-gradient(180deg, rgb(10 7 5 / 0.75) 0%, rgb(10 7 5 / 0.15) 35%, rgb(10 7 5 / 0) 60%),
-    radial-gradient(ellipse 50% 120% at 50% 100%, rgb(212 188 138 / 0.12), transparent 70%),
-    var(--img-bookshelf);
-  background-size: auto, auto, auto 100%;
-  background-repeat: no-repeat, no-repeat, repeat-x;
-  background-position: 0 0, 0 0, center bottom;
-  border-top: 1px solid var(--brass-dim);
+  padding: var(--space-xs) var(--space-m) var(--space-s) calc(var(--space-m) + 1.6rem);
 }
-.bookshelf::after {                  /* the shelf ledge itself */
+.ledger::before {                   /* twin red margin rules */
   content: "";
   position: absolute;
-  inset: auto 0 -12px;
-  height: 12px;
-  background:
-    linear-gradient(180deg, rgb(212 188 138 / 0.35) 0 1px, var(--walnut-light) 1px 4px,
-                            var(--walnut) 4px 10px, rgb(0 0 0 / 0.8) 10px 11px, transparent 11px),
-    var(--img-walnut);
-  background-size: auto, 600px;
-  box-shadow: 0 10px 16px -6px var(--shadow-ink);
-}
-
-/* ---- Numeral roundel: a brass medallion holding a chapter numeral ---------- */
-.roundel {
-  --roundel-size: clamp(3.75rem, 3rem + 2.5vw, 5.5rem);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: var(--roundel-size);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 38% 30%, rgb(255 240 210 / 0.12), transparent 45%),
-    radial-gradient(circle, var(--leather) 0 58%, var(--leather-deep) 100%);
-  box-shadow:
-    inset 0 0 0 2px var(--brass),
-    inset 0 0 0 6px var(--leather-deep),
-    inset 0 0 0 7px var(--rule),
-    0 0 0 1px rgb(0 0 0 / 0.6),
-    0 10px 24px -8px var(--shadow-ink);
-  font-family: var(--font-smallcaps);
-  font-size: calc(var(--roundel-size) * 0.4);
-  line-height: 1;
-  color: var(--brass-bright);
-}
-
-/* ---- Kicker: "Chapter the Second · Experience" ------------------------------- */
-.kicker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25em 0.6em;
-  font-family: var(--font-smallcaps);
-  font-size: var(--step-0);
-  letter-spacing: var(--tracking-sc);
-  color: var(--color-accent);
-}
-.kicker__plain { color: var(--color-text-muted); }
-
-/* ---- Illuminated initial: a decorated versal on a tracery ground ----------
-   The real first letter stays in the text, so it reads correctly to everyone. */
-.illuminated::first-letter {
-  float: left;
-  margin: 0.06em 0.16em 0 0;
-  padding: 0.16em 0.22em 0.1em;
-  font-family: var(--font-display);
-  font-size: 3.4em;
-  line-height: 0.8;
-  color: var(--brass-bright);
-  background-color: var(--leather);
-  background-image:
-    radial-gradient(circle at 50% 50%, rgb(212 188 138 / 0.12), transparent 70%),
-    var(--img-quatrefoil);
-  background-size: auto, 22px;
-  border: 1px solid var(--brass);
-  box-shadow: inset 0 0 0 3px var(--leather), inset 0 0 0 4px var(--rule);
-  text-shadow: 0 2px 0 rgb(0 0 0 / 0.5);
-}
-
-/* ---- Marginal note in calligraphic hand ------------------------------------ */
-.marginal-note {
-  font-family: var(--font-script);
-  font-size: var(--step-1);
-  line-height: 1.1;
-  color: var(--color-accent);
-}
-
-/* ---- Arrow link ------------------------------------------------------------ */
-.link-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  min-height: 44px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--step-0);
-  text-decoration: none;
-}
-.link-arrow:hover { text-decoration: underline; text-decoration-color: var(--rule); }
-.link-arrow__mark { display: inline-block; font-style: normal; transition: transform var(--dur-medium) var(--ease-out); }
-.link-arrow:hover .link-arrow__mark { transform: translateX(4px); }
-
-/* ---- Ledger: a green cloth account book with tooled gilt border ------------- */
-.ledger {
-  --tooled-size: clamp(36px, 1vw + 30px, 46px);
-  --rx: calc(var(--tooled-size) + 0.5rem);     /* x-position of the red margin rules */
-  position: relative;
-  isolation: isolate;
-  padding: var(--space-s) var(--space-s) var(--space-s) calc(var(--space-s) + 0.9rem);
-  background-color: var(--forest);
-  background-image:
-    linear-gradient(90deg, transparent var(--rx), rgb(150 66 76 / 0.8) var(--rx), rgb(150 66 76 / 0.8) calc(var(--rx) + 1px),
-                    transparent calc(var(--rx) + 1px), transparent calc(var(--rx) + 4px),
-                    rgb(150 66 76 / 0.8) calc(var(--rx) + 4px), rgb(150 66 76 / 0.8) calc(var(--rx) + 5px), transparent calc(var(--rx) + 5px)),
-    radial-gradient(ellipse at 25% 0%, rgb(228 216 191 / 0.07), transparent 60%),
-    linear-gradient(180deg, var(--forest), var(--forest-deep));
-  border: var(--tooled-size) solid transparent;
-  border-image: var(--img-tooled) 100 / var(--tooled-size) / 0 stretch;
-  background-origin: border-box;
-  box-shadow: 0 30px 50px -26px var(--shadow-ink), 0 0 0 1px rgb(0 0 0 / 0.5);
-}
-.ledger__caption {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-s);
-  padding-bottom: var(--space-2xs);
-  margin-bottom: var(--space-3xs);
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--font-smallcaps);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-sc);
-  color: var(--color-text-muted);      /* linen: 5.1:1 on forest */
+  top: -6px;
+  bottom: -6px;
+  left: 1.6rem;
+  width: 5px;
+  border-inline: 1px solid rgb(150 52 60 / 0.7);
 }
 .ledger__list { margin: 0; }
 .ledger__row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
   align-items: baseline;
   column-gap: var(--space-s);
-  padding-block: var(--space-xs);
-  border-bottom: var(--border-faint);
+  padding-block: 0.55rem;
+  border-bottom: 1px solid rgb(92 70 50 / 0.28);
 }
 .ledger__row:last-child { border-bottom: 0; }
-.ledger__entry {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-xs);
-  font-size: var(--step-0);
-  line-height: 1.3;
-  color: var(--color-text);
-}
-.ledger__entry::after {
-  content: "";
-  flex: 1 1 2rem;
-  min-width: 1.5rem;
-  border-bottom: 2px dotted var(--rule);
-  transform: translateY(-0.3em);
-}
 .ledger__tally {
+  order: -1;
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--step-3);           /* large text: gilt on forest meets 3:1 */
-  line-height: 0.9;
-  font-variant-numeric: oldstyle-nums;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.2rem);
+  line-height: 1;
+  color: var(--ink);
 }
-.ledger__plus { font-size: 0.5em; vertical-align: 0.7em; margin-left: 0.04em; }
-.ledger__note {
-  margin-top: var(--space-xs);
-  padding-top: var(--space-xs);
-  border-top: 1px solid var(--rule);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--step--1);
-  color: var(--color-text-muted);
-}
-@media (max-width: 35em) {
-  .ledger { --tooled-size: 28px; padding: var(--space-xs) var(--space-2xs) var(--space-xs) calc(var(--space-2xs) + 0.8rem); }
-  .ledger__row { grid-template-columns: 1fr; row-gap: var(--space-3xs); }
-  .ledger__entry::after { display: none; }
-  .ledger__tally { order: -1; }
+.ledger__entry { font-size: var(--size-small); line-height: 1.45; color: var(--ink); }
+@media (max-width: 40em) {
+  .ledger { padding: var(--space-2xs) var(--space-2xs) var(--space-xs) 1.9rem; }
+  .ledger::before { left: 0.95rem; }
+  .ledger__row { grid-template-columns: 3.3rem minmax(0, 1fr); column-gap: var(--space-2xs); }
 }
 
-/* ---- Mini plate: a small mounted engraving (project screenshot) ------------ */
-.mini-plate {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  padding: 5px;
-  background: var(--walnut-deep);
-  border: 1px solid var(--brass-dim);
-  outline: 1px solid var(--rule-faint);
-  outline-offset: 3px;
-  box-shadow: 0 14px 24px -14px var(--shadow-ink);
-}
-.mini-plate img { width: 100%; height: 100%; object-fit: cover; }
-.mini-plate__empty {
-  position: relative;
-  display: grid;
-  place-content: center;
-  height: 100%;
-  text-align: center;
-  border: 1px solid var(--rule-faint);
-  background: radial-gradient(ellipse at 50% 40%, rgb(184 155 101 / 0.1), transparent 70%);
-}
-.mini-plate__empty::before {         /* faint tracery inside the empty mount */
-  content: "";
+/* ---- Drolleries and other supplied artwork placed in the margins ----------- */
+.drollery {
   position: absolute;
-  inset: 0;
-  background-color: var(--brass);
-  -webkit-mask: var(--img-quatrefoil) center / 30px repeat;
-          mask: var(--img-quatrefoil) center / 30px repeat;
-  opacity: 0.08;
-}
-.mini-plate__label {
-  position: relative;
-  font-family: var(--font-smallcaps);
-  font-size: var(--step-0);
-  letter-spacing: var(--tracking-sc);
-  color: var(--color-accent);
-}
-.mini-plate__note { position: relative; font-style: italic; font-size: var(--step--2); color: var(--color-text-muted); }
-
-/* ---- Seal mark: a small wax seal pressed with a leaf ------------------------ */
-.seal-mark {
-  position: relative;
-  display: inline-block;
-  flex-shrink: 0;
-  width: 2.4rem;
-  aspect-ratio: 1;
-  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;   /* hand-pressed */
-  background:
-    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.16), transparent 42%),
-    radial-gradient(circle, #7A3943 0%, var(--oxblood) 55%, var(--oxblood-deep) 100%);
-  box-shadow:
-    inset 0 0 0 3px rgb(0 0 0 / 0.14),
-    inset 0 0 0 4px rgb(212 188 138 / 0.5),
-    inset 0 -3px 6px rgb(0 0 0 / 0.35),
-    0 4px 8px -3px var(--shadow-ink);
-  transform: rotate(-8deg);
-}
-.seal-mark::after {                 /* the pressed rosette */
-  content: "";
-  position: absolute;
-  inset: 17%;
-  background-color: rgb(212 188 138 / 0.62);
-  -webkit-mask: var(--img-rosette) center / contain no-repeat;
-          mask: var(--img-rosette) center / contain no-repeat;
-}
-
-/* ---- Marginalia (whimsical medieval drollery) ------------------------------ */
-.marginalia {
+  z-index: 2;
+  height: auto;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.5)) sepia(0.12);
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.45));
+}
+
+/* ---- Buttons: flat book labels ------------------------------------------------ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 46px;
+  padding: 0.35rem 1.2rem;
+  font-family: var(--font-display);
+  font-size: var(--size-nav);
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--ivory);
+  border: 1px solid var(--rule);
+  outline: 1px solid transparent;
+  outline-offset: -5px;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+.button:hover { color: var(--gold); border-color: var(--gold); }
+.button--primary {
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+  outline-color: rgb(212 188 138 / 0.5);   /* a single gold tooling line */
+}
+.button--primary:hover { background: var(--oxblood-deep); color: var(--ivory); border-color: var(--oxblood-deep); }
+.button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* ---- Text link with an arrow ------------------------------------------------- */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  text-decoration: none;
+}
+.link-arrow:hover { text-decoration: underline; text-decoration-color: var(--rule); }
+.link-arrow__mark { display: inline-block; transition: transform var(--dur-medium) var(--ease-out); }
+.link-arrow:hover .link-arrow__mark { transform: translateX(3px); }
+
+/* ---- Handwritten note (Pinyon Script): never for facts -------------------- */
+.handwritten {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--gold);
 }
 
 /* ---- Draft marker: visible note for content still awaiting input ----------- */
 .draft-note {
   font-style: italic;
-  font-size: var(--step--1);
+  font-size: var(--size-caption);
   color: var(--color-text-muted);
 }
 .draft-note::before { content: "\2014\00a0"; color: var(--brass-dim); }
+.paper .draft-note { color: var(--ink-muted); }

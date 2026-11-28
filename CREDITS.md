@@ -7,36 +7,48 @@ licence. Entries marked **⚠ To confirm** must be resolved before the site is p
 
 | Typeface | Copyright | Licence |
 |---|---|---|
-| IM Fell English & IM Fell English SC | © 2010 Igino Marini | SIL Open Font License 1.1 (`OFL-imfellenglish.txt`, `OFL-imfellenglishsc.txt`) |
-| EB Garamond | © 2017 The EB Garamond Project Authors | SIL Open Font License 1.1 (`OFL-ebgaramond.txt`) |
-| UnifrakturMaguntia | © 2010 j. 'mach' wust; © 2009 Peter Wiegel | SIL Open Font License 1.1 (`OFL-unifrakturmaguntia.txt`) |
+| Almendra (Regular, Bold) | © 2011–2012 Ana Sanfelippo, Reserved Font Name "Almendra" | SIL Open Font License 1.1 (`OFL-almendra.txt`) |
+| Almendra Display | © 2011–2012 Ana Sanfelippo, Reserved Font Name "Almendra" | SIL Open Font License 1.1 (`OFL-almendradisplay.txt`) |
+| Alegreya (variable, roman and italic) | © 2011 The Alegreya Project Authors | SIL Open Font License 1.1 (`OFL-alegreya.txt`) |
 | Pinyon Script | © 2024 The Pinyon Project Authors | SIL Open Font License 1.1 (`OFL-pinyonscript.txt`) |
+| UnifrakturMaguntia | © 2010 j. 'mach' wust; © 2009 Peter Wiegel | SIL Open Font License 1.1 (`OFL-unifrakturmaguntia.txt`) |
 
-The font files are the Latin subsets served by Google Fonts, downloaded in November 2026.
+The font files are the Latin subsets served by Google Fonts, downloaded in November 2026; the
+licence texts come from the google/fonts repository. IM Fell English and EB Garamond (used in
+earlier versions) are retired; they remain in the `react-folio-v1` and `phase1-static-prototype`
+Git tags with their licences.
 
-## Original ornaments (made for this site)
+## Original artwork
 
-These were drawn or generated specifically for this site and carry no third-party rights
-(`src/assets/img/`): `ornaments/corner-flourish.svg`, `frame-tooled.svg`, `fleuron.svg`,
-`swash.svg`, `arch.svg`, `bookshelf.svg`, `lancet.svg`, `lancet-tracery.svg`, `rosette.svg`,
-and `patterns/quatrefoil.svg`.
+No original decorative illustration is used in the current design. The CSS draws only
+structural details (rules, a plain mount board, simple labels). The SVG ornaments drawn for
+earlier versions (lancet windows, tracery, rosette, bookshelf, tooled frame, swash, fleuron,
+quatrefoil, arch, corner flourish) are retired and preserved in the `react-folio-v1` tag.
 
 ## Supplied images
 
 The master files are kept locally in `masters/` and are **not committed** (see `.gitignore`),
-because they contain Canva export metadata. The site uses metadata-free derivatives in
+because they contain Canva export metadata. Verified backups are kept outside the repository in
+`C:\Users\Ericka\portfolio-masters-backup\`. The site uses metadata-free derivatives in
 `src/assets/img/`, produced by `tools/optimize_images.py`; they share the licence of their master.
 
-| Master (`masters/…`) | Description | Source | Licence / rights |
-|---|---|---|---|
-| `portraits/hero-portrait.jpg` | Portrait of Ericka Mae Tyndall | Supplied by Ericka; exported from Canva | Ericka's own portrait. **⚠ To confirm:** photographer credit, if any. |
-| `brand/emblem-tinfish.png` | Green medieval-style fish (personal emblem; also the favicons) | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript illustration; original source and licence unknown. Canva's licence restricts stock elements in logos/trademarks, so confirm this is public domain or your own work before using it as a brand mark. |
-| `ornaments/frame-gilt.png` | Carved oval frame with bows, transparent centre | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Original source and licence unknown (looks like a photographed product cut-out). |
-| `ornaments/ornament-rule.png` | Engraved foliate scroll divider (the frieze tiles) | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Original source and licence unknown (style suggests a historical engraving). |
-| `ornaments/ornament-corner.png` | Vine corner with bellflowers, black line art (`ornament-corner-mask.webp`) | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Original source and licence unknown. |
-| `textures/texture-walnut.jpg` | Dark walnut wood-grain texture | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
-| `textures/texture-botanical.jpg` | Dark botanical wallpaper: olive acanthus scrolls, flower heads and small birds (`texture-botanical-tile-722.webp`, one seamless repeat) | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
-| `vignettes/vignette-medieval.png` | Winged dragon (medieval drollery) | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript illustration; original source and licence unknown. |
+| Master (`masters/…`) | Description | Used for | Source | Licence / rights |
+|---|---|---|---|---|
+| `portraits/hero-portrait.jpg` | Portrait of Ericka Mae Tyndall | Homepage portrait | Supplied by Ericka; exported from Canva | Ericka's own portrait. **⚠ To confirm:** photographer credit, if any. |
+| `brand/emblem-tinfish.png` | Green medieval-style fish (personal emblem) | Masthead, bookplate, favicons | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript illustration; original source and licence unknown. Canva's licence restricts stock elements in logos/trademarks, so confirm this is public domain or your own work before using it as a brand mark. |
+| `ornaments/frame-gilt.png` | Carved oval frame with bows, transparent centre | Portrait frame | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Original source and licence unknown. |
+| `ornaments/ornament-rule.png` | Engraved foliate scroll divider | The frieze (`ornament-rule-tile.webp`) | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Original source and licence unknown. |
+| `ornaments/ornament-corner.png` | Vine corner with bellflowers, black line art | Folio corners (`ornament-corner-mask.webp`) | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Original source and licence unknown. |
+| `textures/texture-walnut.jpg` | Dark walnut wood-grain texture | Frame, cornices, navigation, footer | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `textures/texture-botanical.jpg` | Dark botanical wallpaper with olive scrolls and small birds | Page background (`texture-botanical-tile-722.webp`, one seamless repeat) | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `vignettes/vignette-medieval.png` | Winged dragon (medieval drollery) | Perched on the accomplishments ledger | Supplied by Ericka; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript illustration; source and licence unknown. |
+| `banners/banner-illustration.png` | Landscape painting: castle on a hill above a village | Masthead | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to be an 18th-century landscape painting; artist, source and licence unknown. |
+| `ornaments/botanical-flower1.png` | Pressed-flower illustration (peach blossoms) | Tucked behind the portrait | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `ornaments/photo-corner.png` | Four brass photo corners | Project photo mounts | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `ornaments/seal-wax.png` | Oxblood wax seal with a lavender imprint | Seal on the welcome letter | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `textures/paper-scrap.png` | Deckle-edged parchment | Masthead label, facts, ledger, tags, active navigation label, bookplate | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `vignettes/vignette-2.png` | Rabbit blowing a trumpet (manuscript drollery) | Heralding the awards | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
+| `vignettes/vignette-3.png` | Fox carrying a goose (manuscript drollery) | Lower margin, by the curiosities | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
 
 The photographs in `public/images/` come from the previous site and will be reviewed and
 optimised in the Beyond the Desk phase.
