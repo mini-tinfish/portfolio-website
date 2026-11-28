@@ -310,5 +310,57 @@ def personal_photos() -> None:
             report(dest, clean)
 
 
+SCREENSHOT_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
+SCREENSHOT_WIDTHS = [800, 1600]
+
+
+def project_screenshots(src_root: Path | None = None, out_dir: Path | None = None) -> None:
+    """
+    Project screenshots live in masters/projects/ (git-ignored), e.g.
+    grc-dashboard.png, grc-dashboard-2.png. Each becomes
+    src/assets/img/projects/<name>-800.webp and -1600.webp (never upscaled,
+    aspect ratio kept), sRGB, stripped of all metadata, and is listed with its
+    size in screenshots.json. A screenshot appears on the site only once its
+    project in src/data/projects.js names it and gives it alt text.
+
+    Every previous derivative is deleted first: the site bundles whatever is
+    in the folder, so a screenshot removed from masters/ must not linger.
+    Check each screenshot for confidential content (workplace data, names,
+    internal systems) before adding it; use fictional data only.
+    """
+    import json
+    root = src_root or MASTERS / "projects"
+    out = out_dir or OUT / "projects"
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.webp"):
+        old.unlink()
+    manifest = {}
+    for src in sorted(root.glob("*")) if root.exists() else []:
+        if not src.is_file() or src.suffix.lower() not in SCREENSHOT_EXTENSIONS:
+            continue
+        slug = "".join(c if c.isalnum() else "-" for c in src.stem.lower()).strip("-")
+        print(f"projects/{src.name}")
+        im = ImageOps.exif_transpose(Image.open(src))
+        if im.mode in ("RGBA", "LA", "P"):
+            im = im.convert("RGBA")
+            flat = Image.new("RGBA", im.size, (255, 255, 255, 255))
+            flat.alpha_composite(im)
+            im = flat
+        im = to_srgb(im)
+        widths = sorted({min(w, im.width) for w in SCREENSHOT_WIDTHS})
+        for w in widths:
+            resized = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+            clean = Image.new("RGB", resized.size)
+            clean.paste(resized)                  # pixel data only
+            dest = out / f"{slug}-{w}.webp"
+            clean.save(dest, "WEBP", quality=88, method=6)
+            report(dest, clean)
+        largest = widths[-1]
+        manifest[slug] = {"width": largest, "height": round(im.height * largest / im.width), "widths": widths}
+    (out / "screenshots.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"screenshots.json: {len(manifest)} screenshot(s)")
+
+
 if __name__ == "__main__":
     run()
+    project_screenshots()

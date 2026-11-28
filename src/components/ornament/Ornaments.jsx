@@ -61,21 +61,3 @@ export function MountedPhoto({ photo, sizes = '20rem', className }) {
     </figure>
   );
 }
-
-/**
- * A photograph mounted on dark board with the supplied brass photo corners.
- * Until a real image exists, a plain placeholder says what belongs there.
- */
-export function PhotoMount({ image, placeholder = 'Screenshot forthcoming', className }) {
-  return (
-    <figure className={cx('mount', className)}>
-      <div className="mount__photo">
-        {image ? (
-          <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
-        ) : (
-          <p className="mount__placeholder">{placeholder}</p>
-        )}
-      </div>
-    </figure>
-  );
-}

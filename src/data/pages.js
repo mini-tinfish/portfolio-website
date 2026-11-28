@@ -5,7 +5,12 @@
  *
  * nav      plain navigation label (kept plain on purpose)
  * chapter  literary chapter title shown on the page itself
+ *
+ * Project case studies (/projects/<id>/) are derived from the featured
+ * projects in projects.js; they are pre-rendered too but not in the navigation.
  */
+import { caseStudyPath, featuredProjects } from './projects.js';
+
 export const pages = [
   {
     id: 'home',
@@ -71,8 +76,21 @@ export const notFoundPage = {
   description: 'This page could not be found.',
 };
 
+export const caseStudyPages = featuredProjects.map((project) => ({
+  id: `project-${project.id}`,
+  path: caseStudyPath(project),
+  nav: 'Projects',
+  projectId: project.id,
+  chapter: project.title,
+  title: `${project.title} — Selected Works — Ericka Mae Tyndall`,
+  description: project.brief,
+}));
+
+/** Every pre-rendered page: the chapters and the case studies. */
+export const allPages = [...pages, ...caseStudyPages];
+
 /** Find the page record for a router pathname (without the base path). */
 export function pageForPath(pathname) {
   const normalised = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  return pages.find((page) => page.path === normalised) ?? notFoundPage;
+  return allPages.find((page) => page.path === normalised) ?? notFoundPage;
 }

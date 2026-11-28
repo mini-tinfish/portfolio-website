@@ -106,6 +106,24 @@
     #4A3D30;
 }
 
+/* Screenshots keep their own aspect ratio: never cropped or distorted */
+.mount--screenshot { padding: 0.95rem; }    /* the corners grip the board more than the interface */
+.mount--screenshot::after { border-width: 36px; border-image-width: 36px; }
+.mount--screenshot .mount__photo { aspect-ratio: auto; background: #1F1A15; }
+.mount--screenshot .mount__photo img { height: auto; object-fit: contain; }
+.shot { position: relative; margin: 0; }
+.shot__mount { position: relative; }
+.shot__caption {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--space-s);
+  font-size: var(--size-caption);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.shot__text, .shot__note { display: block; }
+.shot__note { font-style: italic; }
+
 /* ---- Ledger: accomplishments entered on a ruled ledger leaf ---------------- */
 .ledger {
   position: relative;

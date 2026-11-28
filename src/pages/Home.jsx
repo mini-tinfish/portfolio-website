@@ -3,7 +3,7 @@ import { links, resume } from '../data/links.js';
 import { education } from '../data/education.js';
 import { positions } from '../data/experience.js';
 import { distinctions } from '../data/distinctions.js';
-import { featuredProjects } from '../data/projects.js';
+import { homeProjects } from '../data/projects.js';
 import { curiosities } from '../data/curiosities.js';
 import { publicUrl } from '../lib/site.js';
 import PortraitFrame from '../components/content/PortraitFrame.jsx';
@@ -122,12 +122,12 @@ export default function Home() {
       <section className="works surface-cloth" aria-labelledby="works-title">
         <SectionHeader id="works-title" title="Selected Works" />
         <ol className="works__list" role="list">
-          {featuredProjects.map((project, index) => (
-            <WorkEntry key={project.id} project={project} index={index} decoration={WORK_DECORATIONS[index]} />
+          {homeProjects.map((project, index) => (
+            <WorkEntry key={project.id} project={project} decoration={WORK_DECORATIONS[index]} />
           ))}
         </ol>
         <p className="works__more">
-          <ChapterLink to="/projects/">All projects</ChapterLink>
+          <ChapterLink to="/projects/">All works and case studies</ChapterLink>
         </p>
       </section>
 

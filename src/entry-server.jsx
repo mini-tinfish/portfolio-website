@@ -11,7 +11,8 @@ import almendraBold from './assets/fonts/almendra-bold-latin.woff2?url';
 import almendra from './assets/fonts/almendra-latin.woff2?url';
 import alegreya from './assets/fonts/alegreya-latin-var.woff2?url';
 
-export { pages, notFoundPage } from './data/pages.js';
+/* Every page to pre-render, including the project case studies. */
+export { allPages as pages, notFoundPage } from './data/pages.js';
 
 export const basePath = BASE_URL;
 

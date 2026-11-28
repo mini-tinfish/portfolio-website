@@ -14,7 +14,7 @@ export default function OrnamentalNav() {
       <ul className="tabs__list" role="list">
         {pages.map((page) => (
           <li key={page.id} className="tabs__item">
-            <NavLink className="tabs__tab" to={page.path} end>
+            <NavLink className="tabs__tab" to={page.path} end={page.path === '/'}>
               {page.nav}
             </NavLink>
           </li>

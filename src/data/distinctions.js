@@ -8,6 +8,7 @@ export const distinctions = [
     title: 'Best Design',
     event: 'VandyHacks XII',
     detail: 'Health Tech Track, for Uvie',
+    track: 'Health Tech Track',
     date: { label: 'March 2026', iso: '2026-03' },
     project: 'uvie',
     points: [

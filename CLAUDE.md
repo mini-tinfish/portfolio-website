@@ -30,7 +30,8 @@ https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-
 
 - **Never invent** experience, credentials, dates, project descriptions, outcomes, technical
   contributions, links, screenshots, certifications or asset sources/licences. Missing values are
-  `null` in `src/data/` and render as a visible `.draft-note`; list them for Ericka to supply.
+  left out of `src/data/` (or `null`) and simply not shown — no unfinished annotations in public
+  copy; list them for Ericka in `drafts/private-content.js`.
 - Wording kept from the previous site is marked `review` (or kept under `legacy`) in the data
   files. Approved facts below take precedence where they differ.
 - Never expose confidential workplace information: no internal GRC data, findings, employee
@@ -60,9 +61,13 @@ https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-
 - Vice President, Girls Who Code; Executive of Marketing, AU JagHacks.
 - Best Design at VandyHacks XII for Uvie. Team MVP and third place, NCAE Cyber Games Southeast
   Region 1. Top ~7.5% in picoCTF 2026.
-- Featured projects: GRC Reporting Automation Dashboard, StudySync AI, Uvie. Others for the
-  archive: Outfit Darling, Car Rental Database System, Python File Sorting Automation, the
-  portfolio itself, and existing personal programming projects.
+- Featured projects (Selected Works plates I–IV): GRC Reporting Automation Dashboard (Excel, VBA,
+  PowerPoint; never imply an enterprise product; no workplace data), StudySync AI (Girls Who Code
+  mini hackathon, November 2026; React, Vite, Tailwind CSS, Node.js, Express), Uvie (VandyHacks XII
+  origin, Best Design in the Health Tech Track, developed further since; dates unconfirmed),
+  Outfit Darling (SwampHacks XII, October 2026; React, Vite, Express, IndexedDB, PWA; no award).
+  The homepage shows the first three. The catalogue also holds Car Rental Database System, this
+  portfolio, File Sorting Automation Script and the previous site's personal programs.
 
 ## Creative direction (revised November 2026: the antique scrapbook)
 
@@ -124,6 +129,20 @@ and thoughtful composition, not from generated ornament.
   dark leather (rabbit herald). Dates run in a restrained timeline column. Never imply
   independent ownership of enterprise security or compliance programmes; competition work was in
   simulated environments.
+- **Projects ("Selected Works"):** an illustrated catalogue. Opening on leather (introduction; an
+  index card of the plates over a manuscript scrap). Featured Works on cloth: four numbered plates,
+  each composed differently — I (GRC) the largest mount beside a clipped paper catalogue label, its
+  contributions ruled beneath; II (StudySync) a mount with a fern tucked behind; III (Uvie) resting
+  on lace, its award under the title, set lower as a facing pair with II; IV (Outfit Darling) the
+  label to the left of a smaller mount with a pressed flower. The Complete Catalogue on dark
+  leather: numbered index entries filed by subject (`categories` in `projects.js`, several per
+  project), with a subject filter and search that appear only with JavaScript (every entry is in
+  the pre-rendered HTML).
+- **Case studies** (`/projects/<id>/`, `src/pages/CaseStudy.jsx`, pre-rendered for each plate via
+  `caseStudyPages` in `pages.js`): breadcrumb, plate number and title (h1), overview, an index of
+  the parts present, the principal screenshot; then on cloth only the parts with content (context,
+  motivation, contributions, features, how it works, screenshots, challenges & lessons, outcomes)
+  beside a paper "catalogue record"; then links to the neighbouring plates. All from `projects.js`.
 - **Photographs:** use only clean copies in `src/assets/img/photos/`. Personal photographs go in
   `masters/photos/<album>/` (e.g. `study-abroad/`; git-ignored, back them up like other masters);
   `tools/optimize_images.py` writes `src/assets/img/photos/<album>/<name>-600|1200.webp`, upright,
@@ -131,12 +150,18 @@ and thoughtful composition, not from generated ornament.
   HEIC must be exported as JPEG first. Check every photograph for sensitive content (screens,
   whiteboards, papers, badges) before use. Captions and alt text come from the data, never
   guessed; do not identify people in group photographs.
+- **Project screenshots:** masters in `masters/projects/` (git-ignored; e.g. `uvie.png`,
+  `uvie-2.png`). `project_screenshots()` in `tools/optimize_images.py` clears
+  `src/assets/img/projects/`, then writes metadata-free WebP at 800/1600px (never upscaled, aspect
+  kept) and `screenshots.json`. Every derivative there is bundled, so only put reviewed,
+  publishable screenshots in `masters/projects/` (GRC: fictional data only). A screenshot is shown
+  once its project's `screenshots` entry in `projects.js` has alt text; until then a plain
+  placeholder board stands in. Screenshots are never cropped or rotated more than slightly.
 - **Redaction:** `tools/redact_photos.py` paints solid patches (never blur) over listed regions and
   writes redacted copies to `masters/photos/redacted/`. `ncae2026_postComp.jpg` must never be used
   unredacted (its whiteboard shows credentials); redacted copies exist.
-- **Unconfirmed content** is shown with a visible draft note until Ericka confirms it: the honours
-  (`honoursConfirmed: false`) and the "in progress" course statuses (`statusConfirmed: false`) in
-  `src/data/education.js`.
+- **Unconfirmed content** is kept out of the site and listed in `drafts/private-content.js`
+  (course statuses, open dates, project details still to supply: `projectChecklist`).
 - **Layering rules:** decorative layers (artwork, ribbon, clip, lace, botanicals) may overlap
   mounts, papers and section edges, but must never cover essential text or links at any width.
   Check with a browser probe (elementsFromPoint over text-line rectangles, full-page viewport)
@@ -197,21 +222,24 @@ src/main.jsx               browser entry: hydrates pre-rendered HTML (or renders
 src/entry-server.jsx       build-time entry used by the pre-renderer
 src/App.jsx                routes (mirror src/data/pages.js)
 src/data/                  ALL content: pages, profile, links, education (+ coursework, skills),
-                           experience (+ leadership, memberships), distinctions, projects,
-                           curiosities (hobbies, name origin, presently, notices, gallery)
+                           experience (+ leadership, memberships), distinctions, projects
+                           (+ categories; feeds Home, Projects and case studies), screenshots
+                           (resolves projects/ derivatives), curiosities (pastimes, gallery)
 src/components/layout/     FolioLayout, Masthead, OrnamentalNav, Colophon
 src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia (every supplied
                            piece of artwork: dragon, rabbit, fox, flowers, roses, fern, seal,
                            ribbon, clip, lace, manuscript)
 src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader), Ledger,
-                           Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text
-src/pages/                 Home and About (complete), ChapterStub + Experience/Projects/Beyond/
-                           Contact (in preparation), NotFound
+                           Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text,
+                           Works (ScreenshotMount, Materials, ProjectLinks), Catalogue
+src/pages/                 Home, About, Experience, Projects, CaseStudy (complete); ChapterStub +
+                           Beyond/Contact (in preparation); NotFound
 src/data/photos.js         photographs in use (clean derivatives + captions from the gallery data)
-src/styles/                tokens · base · ornament · layout · home · about · pages (index.css imports all)
+src/styles/                tokens · base · ornament · layout · home · about · experience · works ·
+                           pages (index.css imports all)
 src/assets/fonts/          woff2 + OFL licences
-src/assets/img/<group>/    metadata-free derivatives (banners, brand, ornaments, portraits,
-                           textures, vignettes)
+src/assets/img/<group>/    metadata-free derivatives (banners, ornaments, portraits, photos,
+                           projects, textures, vignettes)
 public/                    published verbatim: résumé PDF, favicons, the legacy site
 masters/                   supplied originals (git-ignored, never published)
 tools/optimize_images.py   regenerates derivatives and favicons from masters/

@@ -102,12 +102,17 @@ a {
 }
 a:hover { color: var(--ivory); text-decoration-color: currentColor; }
 
+/* The hidden attribute always wins over a component's display rule */
+[hidden] { display: none !important; }
+
 /* ---- Focus: visible, warm and consistent ----------------------------------- */
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: var(--radius);
 }
+/* On paper, a gold ring would barely show: use oxblood ink instead */
+.paper :focus-visible, .paper-sheet :focus-visible { outline-color: var(--ink-red); }
 ::selection { background: var(--oxblood); color: var(--ivory); }
 
 /* ---- Utilities ------------------------------------------------------------- */

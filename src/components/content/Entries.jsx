@@ -1,9 +1,7 @@
 import { Link } from 'react-router';
-import { distinctions } from '../../data/distinctions.js';
+import { caseStudyPath, plateNumeral } from '../../data/projects.js';
 import { DateRange, DraftNote } from './Text.jsx';
-import { PhotoMount } from '../ornament/Ornaments.jsx';
-
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+import { awardFor, ProjectMount } from './Works.jsx';
 
 /** A position in the Professional Chronicle. */
 export function ExperienceEntry({ position, headingLevel = 3 }) {
@@ -21,30 +19,28 @@ export function ExperienceEntry({ position, headingLevel = 3 }) {
 }
 
 /**
- * A featured project: a mounted screenshot with its label beneath.
- * `decoration` is an optional layer of supplied artwork (lace, a fern…)
- * arranged around the mount by the page's styles.
+ * A featured project on the homepage: a mounted screenshot with a short label
+ * beneath (the balanced `brief`, the kind and three key technologies); the
+ * detail lives in the case study. `decoration` is an optional layer of
+ * supplied artwork (lace, a fern…) arranged around the mount by page styles.
  */
-export function WorkEntry({ project, index, decoration = null, headingLevel = 3 }) {
+export function WorkEntry({ project, decoration = null, headingLevel = 3 }) {
   const Heading = `h${headingLevel}`;
-  const award = project.distinction && distinctions.find((d) => d.id === project.distinction);
+  const award = awardFor(project);
   return (
     <li className="work">
-      <div className="work__mount">
-        {decoration}
-        <PhotoMount image={project.image} />
-      </div>
-      <p className="work__number">No. {ROMAN[index] ?? index + 1}</p>
-      <Heading className="work__title">{project.title}</Heading>
-      {(project.kind || project.materials?.length > 0) && (
-        <p className="work__meta">{[project.kind, project.materials?.join(' · ')].filter(Boolean).join(' — ')}</p>
-      )}
+      <ProjectMount project={project} decoration={decoration} sizes="(max-width: 47.99em) 90vw, 22rem" className="work__mount" />
+      <p className="work__number">No. {plateNumeral(project)}</p>
+      <Heading className="work__title">
+        <Link to={caseStudyPath(project)}>{project.title}</Link>
+      </Heading>
+      <p className="work__meta">{[project.kind, project.materials?.slice(0, 3).join(' · ')].filter(Boolean).join(' — ')}</p>
       {award && (
         <p className="work__award">
           {award.title}, {award.event}
         </p>
       )}
-      {project.summary ? <p className="work__summary">{project.summary}</p> : <DraftNote>Description and links to be supplied.</DraftNote>}
+      <p className="work__summary">{project.brief}</p>
     </li>
   );
 }

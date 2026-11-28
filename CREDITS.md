@@ -57,6 +57,10 @@ because they contain Canva export metadata. Verified backups are kept outside th
 | `vignettes/vignette-2.png` | Rabbit blowing a trumpet (manuscript drollery) | Heralding the awards | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
 | `vignettes/vignette-3.png` | Fox carrying a goose (manuscript drollery) | Lower margin, by the curiosities | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
 
+The inner pages reuse several of these pieces (About, Experience, Selected Works: manuscript,
+clip, fern, lace, pressed flower, ribbon, rabbit), each at most once per page; their rights are as
+above. Project screenshots (from `masters/projects/`, not yet supplied) will be Ericka’s own work.
+
 Two further derivatives are cut from supplied masters: `ornament-rule-centre.webp` (the
 centrepiece of the engraved divider, used beneath headings) and `paper-sheet-tile.webp` (the clean
 centre of the parchment, mirrored into a seamless tile for clean-cut paper). They share their

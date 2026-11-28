@@ -1,0 +1,357 @@
+/* ==========================================================================
+   SELECTED WORKS — an illustrated catalogue of the work: numbered plates
+   (mounted screenshots with catalogue labels), the complete catalogue as an
+   index of entries, and the project case studies.
+   ========================================================================== */
+
+/* ---- Shared pieces -------------------------------------------------------- */
+.materials { display: flex; flex-wrap: wrap; margin-top: var(--space-xs); font-size: var(--size-caption); line-height: 1.6; color: var(--color-text-muted); }
+.materials li:not(:last-child)::after { content: "·"; margin-inline: 0.45em; color: var(--brass); }   /* the dot ends a line, never starts one */
+.project-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-m); margin-top: var(--space-2xs); }
+.project-links__external {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+}
+.paper-sheet .materials { color: var(--ink-muted); }
+.paper-sheet .materials li:not(:last-child)::after { color: var(--ink-red); }
+.paper-sheet .link-arrow,
+.paper-sheet .project-links__external { color: var(--ink-red); text-decoration-color: rgb(107 42 49 / 0.4); }
+.paper-sheet .link-arrow:hover,
+.paper-sheet .project-links__external:hover { color: var(--ink); }
+
+/* ---- Opening: introduction, and an index card over a manuscript scrap ----- */
+.works-opening {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.65fr);
+  align-items: end;
+  gap: var(--space-xl) clamp(2rem, 1rem + 5vw, 6rem);
+  padding: var(--space-xl) var(--page-pad) var(--space-2xl);
+}
+.works-opening__intro { max-width: 62ch; font-size: calc(var(--size-body) * 1.05); }
+.works-opening__index { position: relative; justify-self: end; }
+.works-opening__index .journal-index { position: relative; z-index: 1; margin-top: 0; }
+.works-opening__manuscript {          /* an old letter tucked behind the card */
+  z-index: 0;
+  width: 60%;
+  right: -12%;
+  top: -30%;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.6));
+}
+.works-index a,
+.works-index__catalogue a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding-block: 0.6rem 0.3rem;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  line-height: 1.3;
+  color: var(--ink-red);
+  text-decoration-color: rgb(107 42 49 / 0.4);
+}
+.works-index a:hover, .works-index__catalogue a:hover { color: var(--ink); }
+.works-index__numeral { min-width: 1.9rem; color: var(--ink-muted); text-decoration: none; }
+.works-index__catalogue { margin-top: 0.3rem; border-top: 1px solid rgb(43 31 22 / 0.3); }
+
+/* ---- Featured plates -------------------------------------------------------- */
+.works-featured { position: relative; z-index: 1; padding: var(--space-2xl) var(--page-pad) calc(var(--space-2xl) * 1.2); }
+.plate { position: relative; }
+.plate-pair, .plate--flower { margin-top: calc(var(--space-2xl) * 1.35); }
+.plate__figure .mount { z-index: 1; }
+.plate__head { margin-top: var(--space-m); }
+.plate__number { font-family: var(--font-display); font-size: var(--size-small); color: var(--brass); }
+.plate__title { font-size: var(--size-h3); line-height: 1.25; }
+.plate__meta { margin-top: 0.1rem; font-family: var(--font-display); font-size: var(--size-small); color: var(--color-text-muted); }
+.plate__award { margin-top: 0.35rem; font-family: var(--font-display); font-weight: 700; color: var(--gold); }
+.plate__award-detail { font-weight: 400; }
+.plate__summary { margin-top: var(--space-xs); max-width: 62ch; }
+.plate__context { margin-top: var(--space-2xs); max-width: 62ch; font-size: var(--size-small); color: var(--color-text-muted); }
+.plate__subhead { font-size: 1.15rem; line-height: 1.3; }
+.plate__items { margin-top: var(--space-2xs); padding-left: 1.1rem; }
+.plate__items li { padding-block: 0.2rem; }
+.plate__items li::marker { color: var(--brass); }
+
+/* Plate I: the largest mount beside a clipped catalogue label, its
+   contributions ruled beneath across the full width */
+.plate--grand {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 1fr);
+  gap: var(--space-l) var(--space-xl);
+  align-items: start;
+}
+.plate--grand .plate__figure .mount { transform: rotate(-0.5deg); }
+.plate__label {
+  position: relative;
+  margin-top: var(--space-m);
+  padding: var(--space-l) var(--space-l) var(--space-s);
+  color: var(--ink);
+  border: 1px solid rgb(43 31 22 / 0.5);
+  outline: 1px solid rgb(43 31 22 / 0.25);
+  outline-offset: -5px;
+}
+.plate__label .plate__head { margin-top: 0; }
+.plate__label .plate__number,
+.plate__label .plate__award { color: var(--ink-red); }
+.plate__label .plate__title { color: var(--ink); }
+.plate__label .plate__meta { color: var(--ink-muted); }
+.plate__clip { z-index: 2; top: -1.5rem; right: 2.2rem; width: 4.25rem; transform: rotate(5deg); filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.55)); }
+.plate__ledger { grid-column: 1 / -1; padding-top: var(--space-m); border-top: 1px solid var(--rule); }
+.plate__ledger .plate__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-xl); }
+
+/* Plates II and III: a facing pair, the second set lower */
+.plate-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: start;
+}
+.plate--fern .plate__figure .mount { transform: rotate(0.6deg); }
+.plate--lace { margin-top: var(--space-2xl); }
+.plate--lace .plate__figure .mount { transform: rotate(-0.5deg); }
+.plate__fern {                        /* a fern tucked behind the top corner of the mount */
+  z-index: 0;
+  right: -9%;
+  top: -16%;
+  width: 24%;
+  transform: rotate(28deg);
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.55));
+}
+.plate__lace {                        /* lace edging peeking out from under the mount */
+  z-index: 0;
+  left: -6%;
+  width: 112%;
+  top: calc(100% - 0.7rem);
+  transform: scaleY(-1) rotate(-0.6deg);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.6));
+}
+/* The lace is 0.095 times its width tall (112% of the mount): clear it.
+   A percentage margin is relative to the plate's width, as the lace is. */
+.plate--lace .plate__head { margin-top: calc(10.7% + 0.25rem); }
+
+/* Plate IV: the label to the left of a smaller mount with a pressed flower */
+.plate--flower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: var(--space-xl) clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+}
+.plate--flower .plate__head { margin-top: 0; }
+.plate--flower .plate__figure { justify-self: end; width: min(100%, 30rem); }
+.plate--flower .plate__figure .mount { transform: rotate(0.8deg); }
+.plate__flower {                      /* a pressed flower behind the mount's top corner */
+  z-index: 0;
+  right: -7%;
+  top: -22%;
+  width: 24%;
+  transform: rotate(16deg);
+}
+
+/* ---- The complete catalogue ---------------------------------------------------- */
+.catalogue { position: relative; padding: var(--space-2xl) var(--page-pad); }
+.catalogue__intro { max-width: 60ch; margin-top: calc(-1 * var(--space-s)); color: var(--color-text-muted); }
+
+/* The finder: a paper label with the subjects and a search field (JS only) */
+.finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+  gap: var(--space-m) var(--space-xl);
+  align-items: start;
+  margin-top: var(--space-l);
+  padding: var(--space-m) var(--space-l);
+  color: var(--ink);
+  border: 1px solid rgb(43 31 22 / 0.5);
+  outline: 1px solid rgb(43 31 22 / 0.25);
+  outline-offset: -5px;
+}
+.finder__subjects { display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.finder__legend { display: block; margin-bottom: 0.4rem; padding: 0; font-family: var(--font-display); font-size: var(--size-small); color: var(--ink-muted); }
+.finder__subject { position: relative; display: inline-flex; }
+.finder__subject input {               /* the native radio, invisible over its label */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.finder__subject > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  padding: 0.15rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--size-caption);
+  line-height: 1.25;
+  color: var(--ink);
+  border: 1px solid rgb(43 31 22 / 0.4);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.finder__count { color: var(--ink-muted); }
+.finder__subject:hover > span { border-color: var(--ink); }
+.finder__subject input:checked + span { color: var(--ivory); background: var(--oxblood); border-color: var(--oxblood); }
+.finder__subject input:checked + span .finder__count { color: rgb(242 233 214 / 0.85); }
+.finder__subject input:focus-visible + span { outline: 2px solid var(--ink-red); outline-offset: 2px; }
+.finder__search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  font: inherit;
+  font-size: var(--size-small);
+  color: var(--ink);
+  background: rgb(255 250 238 / 0.55);
+  border: 1px solid rgb(43 31 22 / 0.5);
+  border-radius: 0;
+}
+.finder__search input::placeholder { color: var(--ink-muted); opacity: 1; }
+
+.catalogue__status { margin-top: var(--space-m); font-size: var(--size-small); color: var(--color-text-muted); }
+.catalogue__reset {
+  min-height: 44px;
+  padding: 0 0.3rem;
+  font: inherit;
+  font-family: var(--font-display);
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.22em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.catalogue__reset:hover { color: var(--ivory); }
+.catalogue__empty { margin-top: var(--space-m); color: var(--color-text-muted); }
+
+/* Entries: numbered like an index of works, ruled, two columns on wide screens */
+.catalogue__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 1rem + 4vw, 5rem);
+  margin-top: var(--space-m);
+}
+.entry {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: var(--space-s);
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--rule-faint);
+}
+.entry__number { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; line-height: 1.1; color: var(--brass); }
+.entry__title { font-size: 1.2rem; line-height: 1.3; }
+.entry__plate { font-weight: 400; font-size: var(--size-small); color: var(--color-text-muted); }
+.entry__meta { margin-top: 0.1rem; font-family: var(--font-display); font-size: var(--size-small); color: var(--color-text-muted); }
+.entry__award { font-family: var(--font-display); font-size: var(--size-small); color: var(--gold); }
+.entry__summary { margin-top: 0.35rem; max-width: 60ch; font-size: var(--size-small); }
+.entry__materials { margin-top: 0.35rem; font-size: var(--size-caption); color: var(--color-text-muted); }
+.entry__filed { margin-top: 0.15rem; font-size: var(--size-caption); color: var(--color-text-muted); }
+.entry__filed-label { font-family: var(--font-display); color: var(--brass); }
+.entry__links { margin-top: 0; }
+
+/* ---- Case studies --------------------------------------------------------------- */
+.breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; font-family: var(--font-display); font-size: var(--size-small); color: var(--color-text-muted); }
+.breadcrumb li + li::before { content: "›"; margin-inline: 0.55rem; color: var(--brass); }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.case-opening {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-xl) clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: start;
+  padding: var(--space-s) var(--page-pad) var(--space-2xl);
+}
+.case-opening .chapter-head { margin-top: var(--space-s); }
+.case-opening__overview { max-width: 58ch; font-size: calc(var(--size-body) * 1.08); }
+.case-opening .journal-index { margin-top: var(--space-l); }
+.case-opening__figure { margin-top: calc(var(--space-xl) + 2rem); }
+
+.case-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  gap: var(--space-xl) clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: start;
+  padding: var(--space-2xl) var(--page-pad);
+}
+.case-part + .case-part { margin-top: var(--space-xl); }
+.case-part .section-header { margin-bottom: var(--space-s); }
+.case-part > p { max-width: 64ch; }
+.case-items { max-width: 64ch; padding-left: 1.1rem; }
+.case-items li { padding-block: 0.2rem; }
+.case-items li::marker { color: var(--brass); }
+.case-award { font-size: var(--size-body); }
+.case-award__title { font-family: var(--font-display); font-weight: 700; color: var(--gold); }
+.case-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-l); }
+
+/* How it works: stages entered on a ruled ledger sheet (see .record__sheet) */
+.case-part .stages {                 /* keeps the ledger sheet's margin padding (lists are reset elsewhere) */
+  display: grid;
+  gap: var(--space-s);
+  max-width: 46rem;
+  padding: var(--space-m) var(--space-l) var(--space-m) calc(var(--space-l) + 1.5rem);
+}
+.stages__stage { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-s); }
+.stages__stage + .stages__stage { padding-top: var(--space-s); border-top: 1px solid rgb(92 70 50 / 0.25); }
+.stages__number { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--ink-red); }
+.stages__title { font-size: 1.15rem; line-height: 1.3; color: var(--ink); }
+.stages__tools { font-family: var(--font-display); font-size: var(--size-caption); color: var(--ink-muted); }
+.stages__detail { margin-top: 0.2rem; font-size: var(--size-small); color: var(--ink); }
+
+/* The catalogue record: a paper label of the essentials */
+.case-record {
+  padding: var(--space-m) var(--space-l) var(--space-s);
+  color: var(--ink);
+  border: 1px solid rgb(43 31 22 / 0.5);
+  outline: 1px solid rgb(43 31 22 / 0.25);
+  outline-offset: -5px;
+}
+.case-record__title { font-size: 1.2rem; color: var(--ink); }
+.case-record__fields { margin-top: var(--space-2xs); }
+.case-record__fields div { padding-block: 0.5rem; border-top: 1px solid rgb(92 70 50 / 0.25); }
+.case-record__fields dt { font-family: var(--font-display); font-size: var(--size-caption); color: var(--ink-muted); }
+.case-record__fields dd { margin: 0; font-size: var(--size-small); color: var(--ink); }
+.case-record .materials { margin-top: 0; font-size: var(--size-small); color: var(--ink); }
+
+.case-turn {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-2xs) var(--space-m);
+  align-items: center;
+  padding: var(--space-l) var(--page-pad);
+}
+.case-turn p:nth-child(2) { text-align: center; }
+.case-turn p:last-child { text-align: right; }
+
+/* ---- Narrow screens ------------------------------------------------------------ */
+@media (max-width: 63.99em) {
+  .works-opening { grid-template-columns: minmax(0, 1fr); }
+  .works-opening__index { justify-self: start; }
+  .plate--grand, .plate-pair, .plate--flower, .case-opening, .case-body { grid-template-columns: minmax(0, 1fr); }
+  .plate__label { margin-top: 0; }
+  .plate--lace { margin-top: 0; }
+  .plate--flower .plate__figure { order: -1; justify-self: start; }
+  .case-opening__figure { margin-top: 0; }
+  .case-record { max-width: 34rem; }
+  .works-opening__manuscript { right: auto; left: calc(100% - 2rem); top: 8%; width: 11rem; transform: rotate(7deg); }
+}
+@media (max-width: 47.99em) {
+  .works-opening__manuscript { display: none; }   /* no room beside the card */
+  .case-part .stages { padding: var(--space-s) var(--space-s) var(--space-s) calc(var(--space-s) + 1.3rem); }
+  .plate__label { padding: var(--space-l) var(--space-s) var(--space-s); }
+  .plate__clip { width: 3.4rem; right: 1.2rem; top: -1.3rem; }
+  .plate__ledger .plate__items { grid-template-columns: minmax(0, 1fr); }
+  .finder { grid-template-columns: minmax(0, 1fr); padding: var(--space-s); }
+  .catalogue__list { grid-template-columns: minmax(0, 1fr); }
+  .entry { grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--space-xs); }
+  .case-turn { grid-template-columns: minmax(0, 1fr); }
+  .case-turn p:nth-child(2), .case-turn p:last-child { text-align: left; }
+}
