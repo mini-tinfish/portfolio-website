@@ -178,6 +178,9 @@ def run() -> None:
         centre.save(dest, "WEBP", lossless=True, method=6)
         report(dest, centre)
 
+    # Personal photographs: every image in masters/photos/<album>/ (see personal_photos)
+    personal_photos()
+
     # Photographs from the previous site
     for name, (slug, widths, quality) in PHOTOS.items():
         src = LEGACY / name
@@ -231,6 +234,62 @@ def run() -> None:
     square(256).save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
     square(180, bg=(44, 33, 27, 255), scale=0.8).convert("RGB").save(PUBLIC / "apple-touch-icon.png")
     print("favicon.ico, apple-touch-icon.png -> public/")
+
+
+PHOTO_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
+PHOTO_WIDTHS = [600, 1200]
+
+
+def to_srgb(im: Image.Image) -> Image.Image:
+    """Convert from an embedded colour profile (e.g. iPhone Display P3) to sRGB,
+    so stripping the profile does not change how the colours look."""
+    icc = im.info.get("icc_profile")
+    if not icc:
+        return im.convert("RGB")
+    try:
+        from io import BytesIO
+        from PIL import ImageCms
+        source = ImageCms.ImageCmsProfile(BytesIO(icc))
+        return ImageCms.profileToProfile(im.convert("RGB"), source, ImageCms.createProfile("sRGB"), outputMode="RGB")
+    except Exception as error:   # unreadable profile: keep the pixels as they are
+        print(f"  (colour profile not converted: {error})")
+        return im.convert("RGB")
+
+
+def personal_photos() -> None:
+    """
+    Personal photographs live in masters/photos/<album>/ (git-ignored), e.g.
+    masters/photos/study-abroad/rome-colosseum.jpg. Each becomes
+    src/assets/img/photos/<album>/<name>-600.webp and -1200.webp: upright
+    (camera orientation applied), sRGB, and stripped of all metadata
+    (EXIF, GPS, camera details, XMP, colour profile). Originals are never
+    modified. HEIC files must be exported as JPEG first.
+    """
+    root = MASTERS / "photos"
+    if not root.exists():
+        return
+    for src in sorted(root.rglob("*")):
+        if src.suffix.lower() == ".heic":
+            print(f"skip (export as JPEG first): {src.relative_to(ROOT)}")
+            continue
+        if not src.is_file() or src.suffix.lower() not in PHOTO_EXTENSIONS:
+            continue
+        album = src.parent.relative_to(root)
+        slug = "".join(c if c.isalnum() else "-" for c in src.stem.lower()).strip("-")
+        print(f"photos/{album.as_posix()}/{src.name}")
+        im = Image.open(src)
+        if 0x8825 in im.getexif():
+            print("  note: the original contains GPS location data (removed from the web copies)")
+        im = to_srgb(ImageOps.exif_transpose(im))
+        for w in PHOTO_WIDTHS:
+            w = min(w, im.width)
+            out = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+            dest = OUT / "photos" / album / f"{slug}-{w}.webp"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            clean = Image.new("RGB", out.size)
+            clean.paste(out)                      # pixel data only
+            clean.save(dest, "WEBP", quality=82, method=6)
+            report(dest, clean)
 
 
 if __name__ == "__main__":

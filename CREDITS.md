@@ -72,7 +72,7 @@ contains location data. Clean, metadata-free copies of those used on the new pag
 |---|---|---|
 | `band2025_performance.jpg` (Wind Ensemble performance, Fall 2025) | About | **⚠ To confirm:** photographer credit; other people appear, so confirm they are happy to be shown. |
 | `gwc2025_execBoard.jpg` (Girls Who Code executive board, Fall 2025) | About | **⚠ To confirm:** photographer credit; consent of the other board members. |
-| `ncae2026_postComp.jpg` | **Not used:** the whiteboard behind the team shows credentials. It is still published on the live site through the old gallery and should be removed or cropped there. | — |
+| `ncae2026_postComp.jpg` | **Not used as it stands:** the whiteboard behind the team shows credentials. Redacted copies (solid patches over the writing; full frame and a tighter crop) are made by `tools/redact_photos.py` into `masters/photos/redacted/`, with web copies in `src/assets/img/photos/redacted/`. The original is still published on the live site and in the repository history; see the remediation plan. | **⚠ To confirm:** photographer credit; consent of the other team members. |
 
 The remaining photographs will be reviewed and optimised in the Beyond the Desk phase.
 

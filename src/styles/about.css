@@ -115,6 +115,7 @@
   color: var(--ink-muted);
 }
 .transcript__honours li { padding-block: 0.15rem; }
+.transcript .draft-note { margin-top: 0.3rem; }
 
 .looking-ahead { position: relative; max-width: 25rem; padding-top: var(--space-s); }
 .looking-ahead__clip {

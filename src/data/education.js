@@ -8,6 +8,7 @@ export const education = [
     expected: 'May 2027',
     // From the previous site (awaiting review)
     honours: ['Fall 2025 President’s List (4.0 GPA)', 'Fall 2023 & Summer 2025 Dean’s List'],
+    honoursConfirmed: false, // kept from the previous site; awaiting Ericka's confirmation
     review: 'Honours kept from the previous site.',
   },
   {
@@ -18,19 +19,21 @@ export const education = [
   },
 ];
 
-/* Coursework at Augusta University, as listed on the previous site (awaiting review). */
+/* Coursework at Augusta University, as listed on the previous site (awaiting review).
+   "inProgress" comes from the previous site and may be out of date: statusConfirmed
+   stays false until Ericka confirms it, and the page marks it as unconfirmed. */
 export const coursework = [
   { code: 'CYBR 2600', title: 'Networking & Cyber Security', area: 'Security', summary: 'Core networking concepts applied to cybersecurity — protocols, vulnerabilities, defense strategies, and hands-on security fundamentals.' },
-  { code: 'CSCI 4950', title: 'Security+ Bootcamp', area: 'Security', inProgress: true, summary: 'Intensive prep course covering CompTIA Security+ exam domains including threats, cryptography, identity management, and risk management.' },
+  { code: 'CSCI 4950', title: 'Security+ Bootcamp', area: 'Security', inProgress: true, statusConfirmed: false, summary: 'Intensive prep course covering CompTIA Security+ exam domains including threats, cryptography, identity management, and risk management.' },
   { code: 'AIST 2120', title: 'Scripting & Automation', area: 'Development', summary: 'Writing scripts to automate system tasks, manage files, and streamline workflows. Focus on practical scripting for real IT environments.' },
   { code: 'CSCI 1301 / 1302', title: 'Principles of Computer Programming I & II', area: 'Development', summary: 'Foundational and intermediate programming — data structures, algorithms, OOP, and problem-solving applied across languages.' },
   { code: 'CSCI 3600', title: 'Internet Programming', area: 'Web', summary: 'Building dynamic web applications — server-side logic, APIs, and full-stack web development concepts.' },
   { code: 'AIST 2220', title: 'Intro to Web Development', area: 'Web', summary: 'Semantic HTML, CSS layouts, responsive design, and JavaScript fundamentals for building accessible, well-structured websites.' },
   { code: 'MINF 2650', title: 'Principles of Data Management & Analysis', area: 'Data', summary: 'Database design, SQL querying, data modeling, and analysis techniques for managing information systems.' },
-  { code: 'AIST 3610', title: 'System Analysis and Design', area: 'Systems', inProgress: true, summary: 'Methodologies for analyzing, designing, and implementing IT systems — requirements gathering, modeling, and documentation.' },
+  { code: 'AIST 3610', title: 'System Analysis and Design', area: 'Systems', inProgress: true, statusConfirmed: false, summary: 'Methodologies for analyzing, designing, and implementing IT systems — requirements gathering, modeling, and documentation.' },
   { code: 'MINF 3625', title: 'IT Project Management', area: 'Business', summary: 'Project lifecycle, Agile and waterfall methodologies, stakeholder communication, and risk management in IT contexts.' },
   { code: 'CSCI 2700', title: 'Ethics in Computer Science', area: 'Policy', summary: 'Ethical frameworks for technology — privacy, intellectual property, professional responsibility, and the social impact of computing.' },
-  { code: 'MINF 3650', title: 'Information Systems', area: 'Systems', inProgress: true, summary: 'Overview of how organizations design, manage, and use information systems to support business and operational goals.' },
+  { code: 'MINF 3650', title: 'Information Systems', area: 'Systems', inProgress: true, statusConfirmed: false, summary: 'Overview of how organizations design, manage, and use information systems to support business and operational goals.' },
   { code: 'QUAN 3600', title: 'Fundamentals of Analytics for Business', area: 'Data', summary: 'Applied analytics using data to support business decision-making — statistical methods, visualization, and interpretation.' },
 ];
 

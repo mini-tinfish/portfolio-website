@@ -107,10 +107,19 @@ and thoughtful composition, not from generated ornament.
   (the complete mini tinfish story, with the fish, signature and a Pinyon line from her own words
   in a sticky margin); Community on cloth (offices and memberships; the Girls Who Code board
   photograph resting on lace), ending with a link to Chapter II.
-- **Photographs:** use only clean copies in `src/assets/img/photos/` (made by the script from
-  `public/images/` or `masters/`). Never use `ncae2026_postComp.jpg` as it stands (a whiteboard
-  shows credentials). Captions and alt text come from the data, never guessed; do not identify
-  people in group photographs.
+- **Photographs:** use only clean copies in `src/assets/img/photos/`. Personal photographs go in
+  `masters/photos/<album>/` (e.g. `study-abroad/`; git-ignored, back them up like other masters);
+  `tools/optimize_images.py` writes `src/assets/img/photos/<album>/<name>-600|1200.webp`, upright,
+  converted to sRGB and stripped of all metadata, and warns when an original carries GPS data.
+  HEIC must be exported as JPEG first. Check every photograph for sensitive content (screens,
+  whiteboards, papers, badges) before use. Captions and alt text come from the data, never
+  guessed; do not identify people in group photographs.
+- **Redaction:** `tools/redact_photos.py` paints solid patches (never blur) over listed regions and
+  writes redacted copies to `masters/photos/redacted/`. `ncae2026_postComp.jpg` must never be used
+  unredacted (its whiteboard shows credentials); redacted copies exist.
+- **Unconfirmed content** is shown with a visible draft note until Ericka confirms it: the honours
+  (`honoursConfirmed: false`) and the "in progress" course statuses (`statusConfirmed: false`) in
+  `src/data/education.js`.
 - **Layering rules:** decorative layers (artwork, ribbon, clip, lace, botanicals) may overlap
   mounts, papers and section edges, but must never cover essential text or links at any width.
   Check with a browser probe (elementsFromPoint over text-line rectangles, full-page viewport)
@@ -216,6 +225,10 @@ and `homepage-approved` (the approved homepage, before the About page).
   stripped).
 
 ## Deployment (not yet changed — needs Ericka's approval)
+
+**Blocker before any deployment of this branch:** `public/images/ncae2026_postComp.jpg` (used by
+`public/legacy.html`) is copied into `dist/` and would republish the credentials. Replace it with
+the redacted copy or remove it (and the legacy carousel slide) first, as Ericka decides.
 
 GitHub Pages currently serves `main` as plain files. The React site must be **built**, so going
 live will need either a GitHub Actions workflow that builds and deploys `dist/` (recommended;

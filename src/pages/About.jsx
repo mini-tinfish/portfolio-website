@@ -6,6 +6,7 @@ import { nameOrigin } from '../data/curiosities.js';
 import { photos } from '../data/photos.js';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
+import { DraftNote } from '../components/content/Text.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
 import { MountedPhoto } from '../components/ornament/Ornaments.jsx';
 import emblem160 from '../assets/img/brand/emblem-tinfish-160.webp';
@@ -96,6 +97,7 @@ export default function About() {
                     <li key={honour}>{honour}</li>
                   ))}
                 </ul>
+                {!degree.honoursConfirmed && <DraftNote>Honours from the previous site, awaiting confirmation.</DraftNote>}
               </>
             )}
           </article>
@@ -128,7 +130,11 @@ export default function About() {
                     <li className="course" key={course.code}>
                       <span className="course__code">{course.code}</span>
                       <span className="course__title">{course.title}</span>
-                      {course.inProgress && <span className="course__status">in progress</span>}
+                      {course.inProgress && (
+                        <span className="course__status">
+                          in progress{course.statusConfirmed === false && ' (status awaiting confirmation)'}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
