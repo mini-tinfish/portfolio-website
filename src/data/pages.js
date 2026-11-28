@@ -86,8 +86,18 @@ export const caseStudyPages = featuredProjects.map((project) => ({
   description: project.brief,
 }));
 
-/** Every pre-rendered page: the chapters and the case studies. */
-export const allPages = [...pages, ...caseStudyPages];
+/* The Personal Library, a room of Beyond the Desk (keeps that tab current). */
+export const libraryPage = {
+  id: 'library',
+  path: '/beyond/library/',
+  nav: 'Beyond the Desk',
+  chapter: 'The Personal Library',
+  title: 'The Personal Library — Ericka Mae Tyndall',
+  description: 'The books Ericka Mae Tyndall has read and is reading: an interactive bookshelf, a reading ledger and a catalogue.',
+};
+
+/** Every pre-rendered page: the chapters, the case studies and the library. */
+export const allPages = [...pages, ...caseStudyPages, libraryPage];
 
 /** Find the page record for a router pathname (without the base path). */
 export function pageForPath(pathname) {

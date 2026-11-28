@@ -1,0 +1,37 @@
+{
+  "about": "Controls what tools/import_library.py publishes from Ericka's private Goodreads export into src/data/library.json. Everything not switched on here stays private. Change a value only with Ericka's approval, then re-run the import.",
+  "source": "~/portfolio-private-references/goodreads_library_export.csv",
+  "shelves": [
+    "read",
+    "currently-reading"
+  ],
+  "publish": {
+    "title": true,
+    "author": true,
+    "series": true,
+    "originalYear": true,
+    "publisher": true,
+    "pages": true,
+    "status": true,
+    "genres": true,
+    "cover": true,
+    "rating": false,
+    "dateRead": false,
+    "reviews": false,
+    "favourites": false
+  },
+  "neverPublished": [
+    "My Review and Spoiler (personal reviews)",
+    "Private Notes",
+    "Bookshelves (personal shelf names), Date Added, Read Count, Owned Copies",
+    "Binding (the edition format is not presented as a copy Ericka owns)",
+    "Goodreads Book Id and the to-read shelf"
+  ],
+  "exclude": {
+    "After (After, #1)": "On a private did-not-finish shelf: not shown as read unless Ericka decides otherwise."
+  },
+  "favourites": [],
+  "journal": [],
+  "genreOverrides": {},
+  "genreNote": "Genres are derived from Open Library subjects, the original publication year (1970 or earlier: Classics) and Ericka’s own romance and poetry shelving (shelf names stay private). Correct a book here by its full Goodreads title, e.g. \"Birthday Girl\": [\"Romance\"]."
+}

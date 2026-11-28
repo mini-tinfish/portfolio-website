@@ -83,6 +83,16 @@ contains location data. Clean, metadata-free copies of those used on the new pag
 
 Publication of every photograph is recorded in `scripts/approved-assets.json` (all currently `preview`: not yet cleared for a public release). `ncae2026_preComp.jpg` is used only by the legacy page: it shows laptop screens and printed sheets and needs review before any use.
 
+## Book covers (Personal Library)
+
+Cover artwork on the Personal Library page comes from the [Open Library](https://openlibrary.org)
+Covers API (Internet Archive). The covers are the publishers' artwork, shown to identify the
+books Ericka has read; each detail view credits Open Library and notes when the cover is the
+work's default rather than the exact edition. The covers are downloaded once by
+`tools/import_library.py` (cached in `masters/covers/`, git-ignored) and published only through
+the "book-covers" entry of `scripts/approved-assets.json`. **⚠ To confirm:** use of the cover
+artwork before a public release.
+
 ## Software
 
 Built with [React](https://react.dev/) and React DOM (MIT), [React Router](https://reactrouter.com/)

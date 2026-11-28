@@ -117,13 +117,13 @@ const allowed = new Map();   // sha256 -> why it may be published
 const img = path.join(root, 'src', 'assets', 'img');
 for (const file of await walk(img)) {
   const rel = path.relative(img, file).replaceAll('\\', '/');
-  if (rel.startsWith('photos/') || rel.startsWith('projects/') || !/\.(webp|png|jpe?g|svg|avif|gif)$/i.test(rel)) continue;
+  if (['photos/', 'projects/', 'covers/'].some((folder) => rel.startsWith(folder)) ||!/\.(webp|png|jpe?g|svg|avif|gif)$/i.test(rel)) continue;
   allowed.set(await sha(file), `design artwork ${rel}`);
 }
-// Every file in photos/ and projects/ must have been made by the pipeline
+// Every file in photos/, projects/ and covers/ must have been made by the pipeline
 // (an entry in published.json); a file placed there by hand is rejected even
 // if it duplicates an approved image.
-for (const folder of ['photos', 'projects']) {
+for (const folder of ['photos', 'projects', 'covers']) {
   const dir = path.join(img, folder);
   const present = await fs.stat(dir).then(() => true, () => false);
   for (const file of present ? await walk(dir) : []) {

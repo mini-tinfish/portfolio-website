@@ -2,6 +2,7 @@ import { pages } from '../data/pages.js';
 import { profile } from '../data/profile.js';
 import { cabinetIntro, campus, littleCuriosities, music, pursuits, reading, travels } from '../data/cabinet.js';
 import { albumPhotos, photos } from '../data/photos.js';
+import { books as libraryBooks } from '../data/library.js';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
 import { PhotoAlbum } from '../components/content/Album.jsx';
@@ -168,6 +169,10 @@ export default function Beyond() {
           </div>
             <Marginalia art="ribbon" className="reading__ribbon" />
           </div>
+          <p className="reading__invite">
+            <ChapterLink to="/beyond/library/">Step into the Personal Library</ChapterLink>
+            <span className="reading__invite-note">{libraryBooks.length} volumes on the shelf, from my Goodreads library</span>
+          </p>
         </section>
 
         <section id="music" className="cabinet__entry music" aria-labelledby="music-title">

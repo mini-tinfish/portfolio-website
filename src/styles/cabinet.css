@@ -136,6 +136,15 @@
 .reading__list-title { font-size: 1.05rem; }
 .reading__note { display: block; font-size: var(--size-caption); color: var(--ink-muted); }
 .reading__reflection { margin-top: var(--space-2xs); font-size: var(--size-small); }
+.reading__invite {                   /* the way into the Personal Library, below the bookmark */
+  display: grid;
+  justify-items: start;
+  max-width: 31rem;
+  margin-top: 6.25rem;
+  padding: 0.6rem 1rem 0.7rem;
+  border-left: 2px solid var(--brass-dim);
+}
+.reading__invite-note { font-size: var(--size-caption); color: var(--color-text-muted); }
 .reading__ribbon { z-index: 0; right: 14%; top: calc(100% - 5.5rem); width: 2rem; filter: drop-shadow(3px 6px 6px rgb(0 0 0 / 0.6)); }
 
 .music__photo { width: min(100%, 16rem); }

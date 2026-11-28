@@ -172,6 +172,26 @@ and thoughtful composition, not from generated ornament.
   dragon perched on one; photos open in an accessible viewer). Little Curiosities (specimen labels
   on a small cloth board, the rabbit heralding). Content in `src/data/cabinet.js`; the roses and
   wax seal are kept for Contact.
+- **The Personal Library** (`/beyond/library/`, `src/pages/Library.jsx`, linked from the Literary
+  Corner; keeps the Beyond the Desk tab current): breadcrumb and title; genre "drawer labels" (paper
+  in brass card-holders) and search (JS only); a walnut bookcase whose books are CSS-3D volumes
+  (`src/components/library/Bookshelf.jsx`: spine in the cover's colour, front cover on the side
+  face, page block on top; finishes and wear; lean/recede by position; native horizontal scroll,
+  mouse drag, one tab stop with arrow keys/Home/End; hover/focus pull-out with a paper card; a
+  modal detail view with the enlarged cover, Previous/Next, "Shelve it", Escape, focus returned to
+  the book); then On the Reading Table and the Reading Ledger on a cloth board; Favourite Volumes
+  and Reading Journal only when approved; a plain catalogue of every book (the no-JS fallback).
+- **Library data:** Ericka's Goodreads export is private (`~/portfolio-private-references/`, never in
+  the repo). `python tools/import_library.py` publishes only the fields switched on in
+  `scripts/library-config.json` into `src/data/library.json` and `src/styles/library-books.css`
+  (per-book sizes/colours as CSS custom properties: no inline styles, CSP-safe). It looks covers up
+  on Open Library (edition by ISBN first, then the work; one request a second, responses cached in
+  `masters/library-cache/`), downloads them to `masters/covers/` and writes a private report to
+  `drafts/`. Reviews, private notes, shelf names, dates and ratings stay private unless approved
+  in the config. Covers are published only through the "book-covers" collection in
+  `scripts/approved-assets.json` (currently preview; publishers' artwork, rights to confirm).
+  Natural-language search and visitor recommendations are not built: see
+  `docs/future-integrations.md`.
 - **Layering rules:** decorative layers (artwork, ribbon, clip, lace, botanicals) may overlap
   mounts, papers and section edges, but must never cover essential text or links at any width.
   Check with a browser probe (elementsFromPoint over text-line rectangles, full-page viewport)
@@ -244,10 +264,10 @@ src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader),
                            Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text,
                            Works (ScreenshotMount, Materials, ProjectLinks), Catalogue,
                            Album (PhotoAlbum: mounted photos + <dialog> viewer)
-src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond (complete);
+src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond, Library (complete);
                            ChapterStub + Contact (in preparation); NotFound
 src/styles/                tokens · base · ornament · layout · home · about · experience · works ·
-                           cabinet · pages (index.css imports all)
+                           cabinet · library (+ generated library-books) · pages (index.css imports all)
 src/assets/fonts/          woff2 + OFL licences
 src/assets/img/<group>/    metadata-free derivatives (banners, ornaments, portraits, photos,
                            projects, textures, vignettes)
@@ -292,6 +312,7 @@ and `homepage-approved` (the approved homepage, before the About page).
   public-safe résumé.
 - The preserved old site (`public/legacy.html`, `archive.html`, `styles.css`, `main.js`,
   `images/`) still carries the retired branding: decide whether to drop it before publishing.
+- Book covers ("book-covers", Open Library) are `preview`: confirm the artwork rights first.
 - Every photograph and public image is still `preview` in `scripts/approved-assets.json`: a
   release build (`PUBLISH_MODE=release`) fails until Ericka approves them and confirms rights.
 - Artwork licences (CREDITS.md), photography permissions, public contact details and final

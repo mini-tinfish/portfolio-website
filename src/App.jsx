@@ -5,6 +5,7 @@ import About from './pages/About.jsx';
 import Experience from './pages/Experience.jsx';
 import Projects from './pages/Projects.jsx';
 import CaseStudy from './pages/CaseStudy.jsx';
+import Library from './pages/Library.jsx';
 import Beyond from './pages/Beyond.jsx';
 import Contact from './pages/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="projects" element={<Projects />} />
         <Route path="projects/:projectId" element={<CaseStudy />} />
         <Route path="beyond" element={<Beyond />} />
+        <Route path="beyond/library" element={<Library />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Route>

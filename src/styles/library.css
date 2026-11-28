@@ -1,0 +1,351 @@
+/* ==========================================================================
+   THE PERSONAL LIBRARY — a walnut bookcase in an old study. Each book is a
+   small 3D volume (CSS transforms only): a spine in its cover's colour, the
+   front cover on its side face, the page block on top. Sizes and colours per
+   book come from library-books.css (generated), keyed by data-book.
+   ========================================================================== */
+
+.library-page {                      /* defaults; each book overrides them (library-books.css) */
+  --book-h: 230px; --book-w: 32px; --book-d: 150px;
+  --spine: #4a3826; --accent: #c9a96a; --spine-ink: #f6eedc;
+  position: relative; padding: var(--space-s) var(--page-pad) var(--space-2xl); }
+.library-opening .chapter-head { margin-top: var(--space-s); }
+.library-opening__intro { max-width: 60ch; }
+.library-section { position: relative; margin-top: var(--space-xl); }
+
+/* ---- Catalogue-drawer labels: genres and search (JS only) ----------------- */
+.drawer-labels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+  gap: var(--space-m) var(--space-xl);
+  align-items: start;
+}
+.drawer-labels__genres { display: flex; flex-wrap: wrap; gap: 0.55rem 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.drawer-labels__legend { display: block; margin-bottom: 0.45rem; padding: 0; font-family: var(--font-display); font-size: var(--size-small); color: var(--color-text-muted); }
+.drawer-label { position: relative; display: inline-flex; }
+.drawer-label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.drawer-label > span {                 /* a paper label in a brass card-holder */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0.2rem 0.85rem;
+  font-family: var(--font-display);
+  font-size: var(--size-caption);
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--paper) var(--img-paper-tile) center / 520px auto;
+  border: 2px solid var(--brass-dim);
+  box-shadow: inset 0 0 0 2px rgb(43 31 22 / 0.22), 0 2px 3px rgb(0 0 0 / 0.55);
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.drawer-label__count { color: var(--ink-muted); }
+.drawer-label:hover > span { border-color: var(--brass-bright); }
+.drawer-label input:checked + span { color: var(--ivory); background: var(--oxblood); border-color: var(--brass-bright); }
+.drawer-label input:checked + span .drawer-label__count { color: rgb(242 233 214 / 0.85); }
+.drawer-label input:focus-visible + span { outline: 2px solid var(--brass-bright); outline-offset: 3px; }
+.drawer-labels__search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  font: inherit;
+  font-size: var(--size-small);
+  color: var(--ivory);
+  background: rgb(16 11 8 / 0.65);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+}
+.drawer-labels__search input::placeholder { color: var(--ivory-muted); opacity: 0.8; }
+.library-shelf__status { margin-top: var(--space-m); font-size: var(--size-small); color: var(--color-text-muted); }
+.library-shelf__hint { margin-top: var(--space-xs); font-size: var(--size-caption); color: var(--color-text-muted); }
+
+/* ---- The bookcase ------------------------------------------------------------ */
+.bookcase {
+  position: relative;
+  margin-top: var(--space-xs);
+  padding: 14px 14px 0;
+  background: #2C211B var(--img-walnut) center / 900px auto;
+  box-shadow: 0 26px 40px -22px rgb(0 0 0 / 0.95), inset 0 0 0 1px rgb(255 230 190 / 0.07);
+}
+.bookcase__room {                      /* the dark panelled back of the case */
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgb(120 84 52 / 0.28), transparent 65%),
+    linear-gradient(rgb(12 8 6 / 0.78), rgb(12 8 6 / 0.86)),
+    #1a120c var(--img-walnut) center / 700px auto;
+  box-shadow:
+    inset 0 18px 24px rgb(0 0 0 / 0.85),
+    inset 14px 0 20px rgb(0 0 0 / 0.7),
+    inset -14px 0 20px rgb(0 0 0 / 0.7);
+}
+.bookcase__scroller {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 108px 3rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass-dim) transparent;
+  cursor: grab;
+}
+.bookcase__scroller.is-dragging { cursor: grabbing; user-select: none; }
+.bookcase__plank {
+  position: relative;
+  height: 24px;
+  margin: 0 -14px;
+  background:
+    linear-gradient(rgb(255 228 186 / 0.16), transparent 35%, rgb(0 0 0 / 0.4)),
+    #3a2a1d var(--img-walnut) center / 700px auto;
+  border-top: 2px solid var(--brass-dim);
+  box-shadow: 0 12px 16px -8px rgb(0 0 0 / 0.85);
+}
+
+.shelf { display: flex; align-items: flex-end; gap: 2px; min-width: max-content; min-height: 270px; }
+.shelf__slot { flex: none; perspective: 900px; perspective-origin: 50% 12%; }
+.shelf__empty { display: grid; place-content: center; min-height: 270px; padding: 0 var(--space-m) var(--space-l); text-align: center; color: var(--color-text-muted); }
+
+/* ---- A book -------------------------------------------------------------- */
+.book {
+  position: relative;
+  display: block;
+  width: var(--book-w);
+  height: var(--book-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--recede, 0px)) rotateY(var(--lean, 0deg));
+}
+.book__body { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 420ms var(--ease-out); }
+.book:focus-visible { outline: none; }
+.book:focus-visible .book__spine { outline: 3px solid var(--brass-bright); outline-offset: 2px; }
+@media (hover: hover) {
+  .book:hover .book__body { transform: translateZ(26px) translateY(-14px) rotateY(-24deg); }
+}
+.book:focus-visible .book__body { transform: translateZ(26px) translateY(-14px) rotateY(-24deg); }
+.book.is-drawn .book__body,
+.book.is-out .book__body { transform: translateZ(70px) translateY(-36px) rotateY(-62deg); }
+
+.book__spine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0 8px;
+  overflow: hidden;
+  color: var(--spine-ink);
+  background: var(--spine);
+  box-shadow: inset 2px 0 3px rgb(255 255 255 / 0.14), inset -3px 0 4px rgb(0 0 0 / 0.38);
+  backface-visibility: hidden;
+}
+.book__spine::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.book--gloss .book__spine::after { background: linear-gradient(90deg, transparent 18%, rgb(255 255 255 / 0.26) 40%, transparent 62%); }
+.book--matte .book__spine::after { background: linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent 30%, transparent 70%, rgb(0 0 0 / 0.24)); }
+.book--cloth .book__spine::after {
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.09) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.2), transparent 35%, transparent 70%, rgb(0 0 0 / 0.26));
+}
+.book--wear-1 .book__spine { box-shadow: inset 2px 0 3px rgb(255 255 255 / 0.14), inset -3px 0 4px rgb(0 0 0 / 0.38), inset 0 7px 6px -5px rgb(0 0 0 / 0.4), inset 0 -7px 6px -5px rgb(0 0 0 / 0.4); }
+.book--wear-2 .book__spine::before {   /* a little rubbed at the head */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 4%, rgb(255 245 225 / 0.2), transparent 32%), radial-gradient(ellipse at 40% 97%, rgb(0 0 0 / 0.3), transparent 30%);
+  pointer-events: none;
+}
+.book__band { position: relative; flex: none; width: 100%; height: 6px; border-block: 1px solid var(--accent); opacity: 0.85; }
+.book__title {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(var(--book-h) - 70px);
+  padding: 6px 0;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(10px, calc(var(--book-w) * 0.38), 15px);
+  line-height: 1.05;
+}
+.book__author { position: relative; flex: none; max-height: 54px; margin-bottom: 4px; overflow: hidden; writing-mode: vertical-rl; white-space: nowrap; font-family: var(--font-display); font-size: 10px; opacity: 0.85; }
+.book__cover {                        /* the front cover, on the book's right side */
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: var(--book-d);
+  height: 100%;
+  overflow: hidden;
+  background: var(--spine);
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  backface-visibility: hidden;
+}
+.book__cover .book-cover { display: block; width: 100%; height: 100%; object-fit: cover; }
+.book__top {                          /* the page block, seen from above */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--book-d);
+  background: repeating-linear-gradient(90deg, #efe4c9 0 1px, #d6c59f 1px 2px);
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+}
+
+/* ---- The floating catalogue card ----------------------------------------- */
+.book-card {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  left: var(--card-x, 0px);
+  width: 15rem;
+  padding: 0.65rem 0.9rem 0.55rem;
+  color: var(--ink);
+  background: var(--paper) var(--img-paper-tile) center / 520px auto;
+  border: 1px solid rgb(43 31 22 / 0.5);
+  box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.85);
+  pointer-events: none;
+}
+.book-card__title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.book-card__author { font-size: var(--size-caption); }
+.book-card__meta { font-size: 0.8125rem; color: var(--ink-muted); }
+
+/* ---- Covers (real artwork or typographic) --------------------------------- */
+.book-cover { display: block; }
+.book-cover--type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1rem 0.75rem;
+  text-align: center;
+  color: var(--spine-ink);
+  background: var(--spine);
+  box-shadow: inset 0 0 0 6px var(--spine), inset 0 0 0 7px var(--accent);
+}
+.book-cover__title { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
+.book-cover__rule { width: 2.5rem; height: 1px; background: var(--accent); }
+.book-cover__author { font-size: 0.75rem; }
+.book-cover--large { aspect-ratio: 2 / 3; padding: 2rem 1.4rem; }
+.book-cover--large .book-cover__title { font-size: 1.6rem; }
+.book-cover--large .book-cover__author { font-size: 1rem; }
+
+/* ---- The detail view (modal dialog) ---------------------------------------- */
+.volume {
+  width: min(94vw, 52rem);
+  max-height: 94vh;
+  padding: var(--space-m);
+  overflow: auto;
+  color: var(--ivory);
+  background: #1F1A15;
+  border: 1px solid var(--brass-dim);
+}
+.volume::backdrop { background: rgb(10 7 5 / 0.86); }
+.volume, .viewer { margin: auto; }   /* the global reset removes the dialog's own centring */
+.volume[open] { animation: volume-in 320ms var(--ease-out); }
+@keyframes volume-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+.volume__layout { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-l); align-items: start; }
+.volume__cover img.book-cover { width: 100%; height: auto; box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.95); border-radius: 1px 3px 3px 1px; }
+.volume__status { font-family: var(--font-display); font-size: var(--size-small); color: var(--gold); }
+.volume__title { margin-top: 0.2rem; font-size: var(--size-h2); line-height: 1.15; }
+.volume__series { margin-top: 0.2rem; font-size: var(--size-small); color: var(--color-text-muted); }
+.volume__author { margin-top: 0.3rem; font-family: var(--font-display); font-size: 1.15rem; color: var(--ivory); }
+.volume__fields { margin-top: var(--space-s); }
+.volume__fields div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--space-s); padding-block: 0.4rem; border-top: 1px solid var(--rule-faint); }
+.volume__fields dt { font-family: var(--font-display); font-size: var(--size-small); color: var(--gold); }
+.volume__fields dd { margin: 0; font-size: var(--size-small); }
+.volume__credit, .volume__count { margin-top: var(--space-xs); font-size: var(--size-caption); color: var(--color-text-muted); }
+.volume__controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-top: var(--space-m); }
+.viewer__button:disabled { opacity: 0.45; cursor: default; }
+
+/* ---- The desk: reading table and ledger, on a cloth board ------------------ */
+.library-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.85fr);
+  gap: var(--space-xl) clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: start;
+  margin-top: var(--space-2xl);
+  padding: var(--space-xl) clamp(1.25rem, 4vw, 3rem) calc(var(--space-xl) + 2rem);
+  border: 1px solid var(--brass-dim);
+  box-shadow: 0 22px 34px -20px rgb(0 0 0 / 0.95);
+}
+.library-desk .section-header { margin-bottom: var(--space-m); }
+.reading-table__books { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--space-m) var(--space-s); }
+.reading-table__books li { display: grid; gap: 0.3rem; align-content: start; }
+.reading-table__cover { display: block; aspect-ratio: 2 / 3; overflow: hidden; box-shadow: 0 10px 16px -8px rgb(0 0 0 / 0.9); }
+.reading-table__cover .book-cover { width: 100%; height: 100%; object-fit: cover; }
+.reading-table__cover .book-cover--type { padding: 0.5rem 0.4rem; }
+.reading-table__cover .book-cover__title { font-size: 0.75rem; }
+.reading-table__cover .book-cover__author { font-size: 0.65rem; }
+.reading-table__title { font-family: var(--font-display); font-size: var(--size-caption); line-height: 1.25; color: var(--ivory); }
+.reading-table__author { font-size: 0.8125rem; color: var(--color-text-muted); }
+
+.reading-ledger { position: relative; }
+.reading-ledger__sheet {
+  position: relative;
+  z-index: 1;
+  padding: 1.3rem 1.6rem 1rem calc(1.6rem + 1.4rem);
+  border-top: 3px double rgb(150 52 60 / 0.55);
+}
+.reading-ledger__sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.4rem;
+  width: 5px;
+  border-inline: 1px solid rgb(150 52 60 / 0.55);
+}
+.reading-ledger__title { font-size: 1.25rem; }
+.reading-ledger__figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-m); margin-top: var(--space-2xs); }
+.reading-ledger__figures div { display: flex; flex-direction: column-reverse; padding-block: 0.45rem; border-top: 1px solid rgb(92 70 50 / 0.25); }
+.reading-ledger__figures dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1.05; color: var(--ink-red); }
+.reading-ledger__figures dt { font-size: var(--size-caption); color: var(--ink-muted); }
+.reading-ledger__notes { margin-top: var(--space-2xs); font-size: var(--size-small); }
+.reading-ledger__notes li { padding-block: 0.2rem; }
+.reading-ledger__source { margin-top: var(--space-2xs); font-size: 0.8125rem; color: var(--ink-muted); }
+.reading-ledger__ribbon { z-index: 0; right: 14%; top: calc(100% - 4.5rem); width: 2rem; filter: drop-shadow(3px 6px 6px rgb(0 0 0 / 0.6)); }
+
+/* ---- The catalogue: the whole library as a list ----------------------------- */
+.library-catalogue { margin-top: calc(var(--space-2xl) * 1.2); }
+.library-catalogue__intro { color: var(--color-text-muted); margin-top: calc(-1 * var(--space-s)); }
+.library-catalogue__sheet { margin-top: var(--space-m); padding: var(--space-m) clamp(1rem, 3vw, 2rem); }
+.library-catalogue__group + .library-catalogue__group { margin-top: var(--space-m); }
+.library-catalogue__heading { font-size: 1.15rem; }
+.library-catalogue__count { font-family: var(--font-body); font-weight: 400; font-size: var(--size-small); color: var(--ink-muted); }
+.catalogue-ledger { margin-top: var(--space-2xs); columns: 2 19rem; column-gap: 2.25rem; }
+.catalogue-ledger li { padding-block: 0.25rem; break-inside: avoid; font-size: var(--size-small); border-bottom: 1px solid rgb(92 70 50 / 0.18); }
+.catalogue-ledger cite { font-style: normal; font-weight: 600; }
+.catalogue-ledger__meta { color: var(--ink-muted); }
+.library-section > .catalogue-ledger li { border-color: var(--rule-faint); }
+.library-section > .catalogue-ledger .catalogue-ledger__meta { color: var(--color-text-muted); }
+.journal-entry { padding: var(--space-m); }
+.journal-entry + .journal-entry { margin-top: var(--space-s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .book__body { transition: none; }
+  .volume[open] { animation: none; }
+}
+
+@media (max-width: 63.99em) {
+  .library-desk { grid-template-columns: minmax(0, 1fr); }
+  .reading-ledger { max-width: 30rem; }
+}
+@media (max-width: 47.99em) {
+  .drawer-labels { grid-template-columns: minmax(0, 1fr); }
+  .bookcase { padding: 10px 10px 0; }
+  .bookcase__plank { margin: 0 -10px; }
+  .bookcase__scroller { padding: 100px 1.25rem 0; }
+  .volume { padding: var(--space-s); }
+  .volume__layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-m); }
+  .volume__cover { width: min(60%, 14rem); }
+  .volume__fields div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

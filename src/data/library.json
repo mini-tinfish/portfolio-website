@@ -1,0 +1,2381 @@
+{
+ "books": [
+  {
+   "id": "red-queen-aveyard",
+   "title": "Red Queen",
+   "series": "Red Queen, #1",
+   "author": "Victoria Aveyard",
+   "year": 2015,
+   "publisher": "HarperTeen",
+   "pages": 388,
+   "status": "reading",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "red-queen-aveyard",
+    "source": "edition",
+    "openLibrary": "/works/OL17356883W"
+   },
+   "spine": {
+    "color": "#868d92",
+    "accent": "#615f63",
+    "ink": "#f6eedc",
+    "height": 238,
+    "thickness": 41,
+    "depth": 150,
+    "finish": "gloss",
+    "wear": 0
+   }
+  },
+  {
+   "id": "birthday-girl-douglas",
+   "title": "Birthday Girl",
+   "author": "Penelope Douglas",
+   "year": 2018,
+   "publisher": "Penelope Douglas LLC",
+   "pages": 407,
+   "status": "reading",
+   "genres": [
+    "Fiction"
+   ],
+   "cover": {
+    "file": "birthday-girl-douglas",
+    "source": "work",
+    "openLibrary": "/works/OL20873752W"
+   },
+   "spine": {
+    "color": "#10161d",
+    "accent": "#4f626b",
+    "ink": "#f6eedc",
+    "height": 233,
+    "thickness": 43,
+    "depth": 151,
+    "finish": "cloth",
+    "wear": 2
+   }
+  },
+  {
+   "id": "bride-hazelwood",
+   "title": "Bride",
+   "series": "Bride, #1",
+   "author": "Ali Hazelwood",
+   "year": 2024,
+   "publisher": "Berkley",
+   "pages": 410,
+   "status": "reading",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "bride-hazelwood",
+    "source": "work",
+    "openLibrary": "/works/OL37588041W"
+   },
+   "spine": {
+    "color": "#292929",
+    "accent": "#c8c0bb",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 43,
+    "depth": 152,
+    "finish": "cloth",
+    "wear": 2
+   }
+  },
+  {
+   "id": "secrets-of-a-summer-night-kleypas",
+   "title": "Secrets of a Summer Night",
+   "series": "Wallflowers, #1",
+   "author": "Lisa Kleypas",
+   "year": 2004,
+   "publisher": "Avon",
+   "pages": 400,
+   "status": "reading",
+   "genres": [
+    "Fiction"
+   ],
+   "spine": {
+    "color": "#24372c",
+    "accent": "#c9a96a",
+    "ink": "#f6eedc",
+    "height": 219,
+    "thickness": 42,
+    "depth": 146,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "six-crimson-cranes-lim",
+   "title": "Six Crimson Cranes",
+   "series": "Six Crimson Cranes, #1",
+   "author": "Elizabeth Lim",
+   "year": 2021,
+   "publisher": "Knopf",
+   "pages": 454,
+   "status": "reading",
+   "genres": [
+    "Fantasy",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "six-crimson-cranes-lim",
+    "source": "edition",
+    "openLibrary": "/works/OL24667963W"
+   },
+   "spine": {
+    "color": "#3b241f",
+    "accent": "#dfe0da",
+    "ink": "#f6eedc",
+    "height": 228,
+    "thickness": 46,
+    "depth": 151,
+    "finish": "gloss",
+    "wear": 2
+   }
+  },
+  {
+   "id": "a-breath-of-life-lispector",
+   "title": "A Breath of Life",
+   "author": "Clarice Lispector",
+   "year": 1978,
+   "publisher": "New Directions",
+   "pages": 167,
+   "status": "reading",
+   "genres": [
+    "Fiction"
+   ],
+   "cover": {
+    "file": "a-breath-of-life-lispector",
+    "source": "edition",
+    "openLibrary": "/works/OL1002150W"
+   },
+   "spine": {
+    "color": "#1f1313",
+    "accent": "#634744",
+    "ink": "#f6eedc",
+    "height": 231,
+    "thickness": 25,
+    "depth": 146,
+    "finish": "gloss",
+    "wear": 0
+   }
+  },
+  {
+   "id": "alchemised-senlinyu",
+   "title": "Alchemised",
+   "author": "SenLinYu",
+   "year": 2025,
+   "publisher": "Del Rey",
+   "pages": 1029,
+   "status": "reading",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "alchemised-senlinyu",
+    "source": "edition",
+    "openLibrary": "/works/OL42543873W"
+   },
+   "spine": {
+    "color": "#28252b",
+    "accent": "#746261",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 64,
+    "depth": 151,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-stopover-swan",
+   "title": "The Stopover",
+   "series": "The Miles High Club #1",
+   "author": "T.L. Swan",
+   "year": 2019,
+   "publisher": "Montlake Romance",
+   "pages": 525,
+   "status": "reading",
+   "genres": [
+    "Fiction"
+   ],
+   "spine": {
+    "color": "#5b2a2e",
+    "accent": "#c9a96a",
+    "ink": "#f6eedc",
+    "height": 227,
+    "thickness": 51,
+    "depth": 151,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "the-picture-of-dorian-gray-wilde",
+   "title": "The Picture of Dorian Gray",
+   "author": "Oscar Wilde",
+   "year": 1890,
+   "publisher": "Penguin Classics",
+   "pages": 253,
+   "status": "reading",
+   "genres": [
+    "Classics",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "the-picture-of-dorian-gray-wilde",
+    "source": "edition",
+    "openLibrary": "/works/OL8193416W"
+   },
+   "spine": {
+    "color": "#030303",
+    "accent": "#a98361",
+    "ink": "#f6eedc",
+    "height": 228,
+    "thickness": 31,
+    "depth": 147,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "the-waves-woolf",
+   "title": "The Waves",
+   "author": "Virginia Woolf",
+   "year": 1931,
+   "publisher": "Harvest Books",
+   "pages": 297,
+   "status": "reading",
+   "genres": [
+    "Classics",
+    "Nonfiction"
+   ],
+   "cover": {
+    "file": "the-waves-woolf",
+    "source": "edition",
+    "openLibrary": "/works/OL39316W"
+   },
+   "spine": {
+    "color": "#010202",
+    "accent": "#202320",
+    "ink": "#f6eedc",
+    "height": 224,
+    "thickness": 34,
+    "depth": 149,
+    "finish": "gloss",
+    "wear": 2
+   }
+  },
+  {
+   "id": "tuck-everlasting-babbitt",
+   "title": "Tuck Everlasting",
+   "author": "Natalie Babbitt",
+   "year": 1975,
+   "publisher": "Farrar, Straus and Giroux (BYR)",
+   "pages": 148,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "tuck-everlasting-babbitt",
+    "source": "edition",
+    "openLibrary": "/works/OL2775698W"
+   },
+   "spine": {
+    "color": "#905638",
+    "accent": "#fefe71",
+    "ink": "#f6eedc",
+    "height": 230,
+    "thickness": 23,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 2
+   }
+  },
+  {
+   "id": "fahrenheit-451-bradbury",
+   "title": "Fahrenheit 451",
+   "author": "Ray Bradbury",
+   "year": 1963,
+   "publisher": "DeBolsillo",
+   "pages": 158,
+   "status": "read",
+   "genres": [
+    "Classics",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "fahrenheit-451-bradbury",
+    "source": "edition",
+    "openLibrary": "/works/OL103123W"
+   },
+   "spine": {
+    "color": "#c12219",
+    "accent": "#0c0304",
+    "ink": "#f6eedc",
+    "height": 225,
+    "thickness": 24,
+    "depth": 149,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-beholder-bright",
+   "title": "The Beholder",
+   "series": "The Beholder, #1",
+   "author": "Anna Bright",
+   "year": 2019,
+   "publisher": "HarperTeen",
+   "pages": 435,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "cover": {
+    "file": "the-beholder-bright",
+    "source": "work",
+    "openLibrary": "/works/OL20152942W"
+   },
+   "spine": {
+    "color": "#1c232e",
+    "accent": "#4e4440",
+    "ink": "#f6eedc",
+    "height": 224,
+    "thickness": 45,
+    "depth": 148,
+    "finish": "cloth",
+    "wear": 0
+   }
+  },
+  {
+   "id": "the-stranger-camus",
+   "title": "The Stranger",
+   "author": "Albert Camus",
+   "year": 1942,
+   "publisher": "Vintage International",
+   "pages": 123,
+   "status": "read",
+   "genres": [
+    "Classics"
+   ],
+   "spine": {
+    "color": "#2b3446",
+    "accent": "#d8c08a",
+    "ink": "#f6eedc",
+    "height": 225,
+    "thickness": 21,
+    "depth": 150,
+    "finish": "gloss",
+    "wear": 2
+   }
+  },
+  {
+   "id": "dangerous-alliance-an-austentacious-romance-a-regency-myster",
+   "title": "Dangerous Alliance: An Austentacious Romance: A Regency Mystery Romance of Jane Austen Wit, Treacherous Courtship, and High Society Scandals",
+   "author": "Jennieke Cohen",
+   "year": 2019,
+   "publisher": "HarperCollins",
+   "pages": 429,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "cover": {
+    "file": "dangerous-alliance-an-austentacious-romance-a-regency-myster",
+    "source": "edition",
+    "openLibrary": "/works/OL20636006W"
+   },
+   "spine": {
+    "color": "#e96c6d",
+    "accent": "#5a4340",
+    "ink": "#f6eedc",
+    "height": 232,
+    "thickness": 44,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "when-a-scot-ties-the-knot-dare",
+   "title": "When a Scot Ties the Knot",
+   "series": "Castles Ever After, #3",
+   "author": "Tessa Dare",
+   "year": 2015,
+   "publisher": "Avon",
+   "pages": 390,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "when-a-scot-ties-the-knot-dare",
+    "source": "work",
+    "openLibrary": "/works/OL20006559W"
+   },
+   "spine": {
+    "color": "#2d2b2a",
+    "accent": "#587e78",
+    "ink": "#f6eedc",
+    "height": 221,
+    "thickness": 41,
+    "depth": 147,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "do-you-want-to-start-a-scandal-dare",
+   "title": "Do You Want to Start a Scandal",
+   "series": "Spindle Cove, #5; Castles Ever After, #4",
+   "author": "Tessa Dare",
+   "year": 2016,
+   "publisher": "Avon",
+   "pages": 387,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "do-you-want-to-start-a-scandal-dare",
+    "source": "work",
+    "openLibrary": "/works/OL20033445W"
+   },
+   "spine": {
+    "color": "#5c93a4",
+    "accent": "#574755",
+    "ink": "#f6eedc",
+    "height": 228,
+    "thickness": 41,
+    "depth": 150,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-duchess-deal-dare",
+   "title": "The Duchess Deal",
+   "series": "Girl Meets Duke, #1",
+   "author": "Tessa Dare",
+   "year": 2017,
+   "publisher": "Avon",
+   "pages": 389,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "the-duchess-deal-dare",
+    "source": "work",
+    "openLibrary": "/works/OL18821119W"
+   },
+   "spine": {
+    "color": "#c07558",
+    "accent": "#af9f97",
+    "ink": "#f6eedc",
+    "height": 235,
+    "thickness": 41,
+    "depth": 149,
+    "finish": "gloss",
+    "wear": 1
+   }
+  },
+  {
+   "id": "deep-blue-donnelly",
+   "title": "Deep Blue",
+   "series": "Waterfire Saga, #1",
+   "author": "Jennifer Donnelly",
+   "year": 2014,
+   "publisher": "Scholastic Inc.",
+   "pages": 340,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "deep-blue-donnelly",
+    "source": "edition",
+    "openLibrary": "/works/OL17077897W"
+   },
+   "spine": {
+    "color": "#1f4160",
+    "accent": "#0c848e",
+    "ink": "#f6eedc",
+    "height": 231,
+    "thickness": 38,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "white-nights-dostoevsky",
+   "title": "White Nights",
+   "author": "Fyodor Dostoevsky",
+   "year": 1848,
+   "pages": 82,
+   "status": "read",
+   "genres": [
+    "Classics"
+   ],
+   "spine": {
+    "color": "#24372c",
+    "accent": "#c9a96a",
+    "ink": "#f6eedc",
+    "height": 222,
+    "thickness": 18,
+    "depth": 148,
+    "finish": "gloss",
+    "wear": 0
+   }
+  },
+  {
+   "id": "punk-57-douglas",
+   "title": "Punk 57",
+   "author": "Penelope Douglas",
+   "year": 2016,
+   "publisher": "Penelope Douglas LLC",
+   "pages": 343,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Mystery & Thriller"
+   ],
+   "cover": {
+    "file": "punk-57-douglas",
+    "source": "edition",
+    "openLibrary": "/works/OL20808172W"
+   },
+   "spine": {
+    "color": "#06070a",
+    "accent": "#901f6f",
+    "ink": "#f6eedc",
+    "height": 228,
+    "thickness": 38,
+    "depth": 147,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "bringing-down-the-duke-dunmore",
+   "title": "Bringing Down the Duke",
+   "series": "A League of Extraordinary Women, #1",
+   "author": "Evie Dunmore",
+   "year": 2019,
+   "publisher": "Berkley",
+   "pages": 335,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "bringing-down-the-duke-dunmore",
+    "source": "edition",
+    "openLibrary": "/works/OL20333713W"
+   },
+   "spine": {
+    "color": "#5751a1",
+    "accent": "#f9e8bb",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 37,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "simple-passion-ernaux",
+   "title": "Simple Passion",
+   "author": "Annie Ernaux",
+   "year": 1991,
+   "publisher": "Seven Stories Press",
+   "pages": 67,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "spine": {
+    "color": "#24372c",
+    "accent": "#c9a96a",
+    "ink": "#f6eedc",
+    "height": 227,
+    "thickness": 17,
+    "depth": 151,
+    "finish": "gloss",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-great-gatsby-fitzgerald",
+   "title": "The Great Gatsby",
+   "author": "F. Scott Fitzgerald",
+   "year": 1925,
+   "publisher": "Scribner",
+   "pages": 180,
+   "status": "read",
+   "genres": [
+    "Classics",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "the-great-gatsby-fitzgerald",
+    "source": "edition",
+    "openLibrary": "/works/OL468431W"
+   },
+   "spine": {
+    "color": "#3e5a8d",
+    "accent": "#837c8a",
+    "ink": "#f6eedc",
+    "height": 240,
+    "thickness": 26,
+    "depth": 146,
+    "finish": "gloss",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-pirate-prince-foley",
+   "title": "The Pirate Prince",
+   "series": "Ascension Trilogy #1",
+   "author": "Gaelen Foley",
+   "year": 1998,
+   "publisher": "Ivy Books",
+   "pages": 407,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "spine": {
+    "color": "#24372c",
+    "accent": "#c9a96a",
+    "ink": "#f6eedc",
+    "height": 222,
+    "thickness": 43,
+    "depth": 148,
+    "finish": "cloth",
+    "wear": 2
+   }
+  },
+  {
+   "id": "until-friday-night-glines",
+   "title": "Until Friday Night",
+   "series": "The Field Party, #1",
+   "author": "Abbi Glines",
+   "year": 2015,
+   "publisher": "Simon Pulse",
+   "pages": 336,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "until-friday-night-glines",
+    "source": "work",
+    "openLibrary": "/works/OL25384367W"
+   },
+   "spine": {
+    "color": "#2f2725",
+    "accent": "#826a52",
+    "ink": "#f6eedc",
+    "height": 238,
+    "thickness": 37,
+    "depth": 151,
+    "finish": "cloth",
+    "wear": 2
+   }
+  },
+  {
+   "id": "under-the-lights-glines",
+   "title": "Under the Lights",
+   "series": "The Field Party, #2",
+   "author": "Abbi Glines",
+   "year": 2016,
+   "publisher": "Simon & Schuster UK",
+   "pages": 320,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "spine": {
+    "color": "#24372c",
+    "accent": "#c9a96a",
+    "ink": "#f6eedc",
+    "height": 231,
+    "thickness": 36,
+    "depth": 154,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "after-the-game-glines",
+   "title": "After the Game",
+   "series": "The Field Party, #3",
+   "author": "Abbi Glines",
+   "year": 2017,
+   "publisher": "Simon & Schuster Books for Young Readers",
+   "pages": 352,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Young Adult"
+   ],
+   "spine": {
+    "color": "#24372c",
+    "accent": "#c9a96a",
+    "ink": "#f6eedc",
+    "height": 226,
+    "thickness": 38,
+    "depth": 151,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "losing-the-field-glines",
+   "title": "Losing the Field",
+   "series": "The Field Party, #4",
+   "author": "Abbi Glines",
+   "year": 2018,
+   "publisher": "Simon & Schuster Books for Young Readers",
+   "pages": 336,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "losing-the-field-glines",
+    "source": "edition",
+    "openLibrary": "/works/OL20165428W"
+   },
+   "spine": {
+    "color": "#130d0c",
+    "accent": "#d08476",
+    "ink": "#f6eedc",
+    "height": 222,
+    "thickness": 37,
+    "depth": 147,
+    "finish": "matte",
+    "wear": 2
+   }
+  },
+  {
+   "id": "lord-of-the-flies-golding",
+   "title": "Lord of the Flies",
+   "author": "William Golding",
+   "year": 1954,
+   "publisher": "Penguin Books",
+   "pages": 182,
+   "status": "read",
+   "genres": [
+    "Classics",
+    "Mystery & Thriller"
+   ],
+   "cover": {
+    "file": "lord-of-the-flies-golding",
+    "source": "edition",
+    "openLibrary": "/works/OL455327W"
+   },
+   "spine": {
+    "color": "#51847b",
+    "accent": "#305f59",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 26,
+    "depth": 152,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "i-who-have-never-known-men-harpman",
+   "title": "I Who Have Never Known Men",
+   "author": "Jacqueline Harpman",
+   "year": 1995,
+   "publisher": "Transit Books",
+   "pages": 173,
+   "status": "read",
+   "genres": [
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "i-who-have-never-known-men-harpman",
+    "source": "edition",
+    "openLibrary": "/works/OL102360W"
+   },
+   "spine": {
+    "color": "#cac8c2",
+    "accent": "#bf5d57",
+    "ink": "#1d1510",
+    "height": 233,
+    "thickness": 25,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-love-hypothesis-hazelwood",
+   "title": "The Love Hypothesis",
+   "author": "Ali Hazelwood",
+   "year": 2021,
+   "publisher": "Berkley Books",
+   "pages": 373,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "the-love-hypothesis-hazelwood",
+    "source": "edition",
+    "openLibrary": "/works/OL24178205W"
+   },
+   "spine": {
+    "color": "#309fbf",
+    "accent": "#70b7cd",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 40,
+    "depth": 151,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "love-on-the-brain-hazelwood",
+   "title": "Love on the Brain",
+   "author": "Ali Hazelwood",
+   "year": 2022,
+   "publisher": "Berkley",
+   "pages": 368,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "love-on-the-brain-hazelwood",
+    "source": "work",
+    "openLibrary": "/works/OL26350090W"
+   },
+   "spine": {
+    "color": "#4c1d41",
+    "accent": "#f4c0c7",
+    "ink": "#f6eedc",
+    "height": 246,
+    "thickness": 40,
+    "depth": 149,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "love-theoretically-hazelwood",
+   "title": "Love, Theoretically",
+   "author": "Ali Hazelwood",
+   "year": 2023,
+   "publisher": "Sphere",
+   "pages": 389,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "love-theoretically-hazelwood",
+    "source": "edition",
+    "openLibrary": "/works/OL28803485W"
+   },
+   "spine": {
+    "color": "#f4af4a",
+    "accent": "#915259",
+    "ink": "#1d1510",
+    "height": 224,
+    "thickness": 41,
+    "depth": 146,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "not-in-love-hazelwood",
+   "title": "Not in Love",
+   "series": "Not in Love, #1",
+   "author": "Ali Hazelwood",
+   "year": 2024,
+   "publisher": "Berkley",
+   "pages": 379,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "not-in-love-hazelwood",
+    "source": "edition",
+    "openLibrary": "/works/OL37588709W"
+   },
+   "spine": {
+    "color": "#feccfd",
+    "accent": "#260d64",
+    "ink": "#1d1510",
+    "height": 224,
+    "thickness": 40,
+    "depth": 148,
+    "finish": "gloss",
+    "wear": 1
+   }
+  },
+  {
+   "id": "two-can-play-hazelwood",
+   "title": "Two Can Play",
+   "author": "Ali Hazelwood",
+   "year": 2024,
+   "publisher": "Berkley",
+   "pages": 187,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "cover": {
+    "file": "two-can-play-hazelwood",
+    "source": "edition",
+    "openLibrary": "/works/OL44998429W"
+   },
+   "spine": {
+    "color": "#1f19eb",
+    "accent": "#6a3ed3",
+    "ink": "#f6eedc",
+    "height": 231,
+    "thickness": 26,
+    "depth": 154,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "deep-end-hazelwood",
+   "title": "Deep End",
+   "author": "Ali Hazelwood",
+   "year": 2025,
+   "publisher": "Berkley",
+   "pages": 464,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "cover": {
+    "file": "deep-end-hazelwood",
+    "source": "work",
+    "openLibrary": "/works/OL42413995W"
+   },
+   "spine": {
+    "color": "#34164e",
+    "accent": "#23a9be",
+    "ink": "#f6eedc",
+    "height": 231,
+    "thickness": 47,
+    "depth": 151,
+    "finish": "cloth",
+    "wear": 2
+   }
+  },
+  {
+   "id": "the-outsiders-hinton",
+   "title": "The Outsiders",
+   "author": "S.E. Hinton",
+   "year": 1967,
+   "publisher": "Puffin Books (US/CAN)",
+   "pages": 208,
+   "status": "read",
+   "genres": [
+    "Classics",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "the-outsiders-hinton",
+    "source": "edition",
+    "openLibrary": "/works/OL2718328W"
+   },
+   "spine": {
+    "color": "#000000",
+    "accent": "#7b5c4b",
+    "ink": "#f6eedc",
+    "height": 237,
+    "thickness": 28,
+    "depth": 148,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "the-kiss-quotient-hoang",
+   "title": "The Kiss Quotient",
+   "series": "The Kiss Quotient, #1",
+   "author": "Helen Hoang",
+   "year": 2018,
+   "publisher": "Berkley",
+   "pages": 333,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "the-kiss-quotient-hoang",
+    "source": "work",
+    "openLibrary": "/works/OL19744698W"
+   },
+   "spine": {
+    "color": "#019096",
+    "accent": "#7fa666",
+    "ink": "#f6eedc",
+    "height": 232,
+    "thickness": 37,
+    "depth": 149,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-kite-runner-hosseini",
+   "title": "The Kite Runner",
+   "author": "Khaled Hosseini",
+   "year": 2003,
+   "publisher": "Riverhead Books",
+   "pages": 371,
+   "status": "read",
+   "genres": [
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "the-kite-runner-hosseini",
+    "source": "edition",
+    "openLibrary": "/works/OL5781992W"
+   },
+   "spine": {
+    "color": "#322a21",
+    "accent": "#695b45",
+    "ink": "#f6eedc",
+    "height": 247,
+    "thickness": 40,
+    "depth": 149,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "light-filters-in-poems-kaufman",
+   "title": "Light Filters in: Poems",
+   "author": "Caroline Kaufman",
+   "year": 2018,
+   "publisher": "HarperCollins",
+   "pages": 224,
+   "status": "read",
+   "genres": [
+    "Poetry",
+    "Young Adult"
+   ],
+   "spine": {
+    "color": "#2b3446",
+    "accent": "#d8c08a",
+    "ink": "#f6eedc",
+    "height": 222,
+    "thickness": 29,
+    "depth": 148,
+    "finish": "gloss",
+    "wear": 0
+   }
+  },
+  {
+   "id": "the-sun-and-her-flowers-kaur",
+   "title": "The Sun and Her Flowers",
+   "author": "Rupi Kaur",
+   "year": 2018,
+   "publisher": "Andrews McMeel Publishing",
+   "pages": 256,
+   "status": "read",
+   "genres": [
+    "Poetry",
+    "Nonfiction"
+   ],
+   "cover": {
+    "file": "the-sun-and-her-flowers-kaur",
+    "source": "edition",
+    "openLibrary": "/works/OL17800586W"
+   },
+   "spine": {
+    "color": "#575f58",
+    "accent": "#8d897a",
+    "ink": "#f6eedc",
+    "height": 247,
+    "thickness": 31,
+    "depth": 150,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "if-cats-disappeared-from-the-world-kawamura",
+   "title": "If Cats Disappeared from the World",
+   "author": "Genki Kawamura",
+   "year": 2012,
+   "publisher": "Picador",
+   "pages": 202,
+   "status": "read",
+   "genres": [
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "if-cats-disappeared-from-the-world-kawamura",
+    "source": "edition",
+    "openLibrary": "/works/OL19966730W"
+   },
+   "spine": {
+    "color": "#fcf7da",
+    "accent": "#aaa58f",
+    "ink": "#1d1510",
+    "height": 236,
+    "thickness": 27,
+    "depth": 153,
+    "finish": "gloss",
+    "wear": 0
+   }
+  },
+  {
+   "id": "a-curse-so-dark-and-lonely-kemmerer",
+   "title": "A Curse So Dark and Lonely",
+   "series": "Cursebreakers, #1",
+   "author": "Brigid Kemmerer",
+   "year": 2019,
+   "publisher": "Bloomsbury YA",
+   "pages": 484,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "a-curse-so-dark-and-lonely-kemmerer",
+    "source": "edition",
+    "openLibrary": "/works/OL20155371W"
+   },
+   "spine": {
+    "color": "#242429",
+    "accent": "#455966",
+    "ink": "#f6eedc",
+    "height": 228,
+    "thickness": 48,
+    "depth": 151,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "a-heart-so-fierce-and-broken-kemmerer",
+   "title": "A Heart So Fierce and Broken",
+   "series": "Cursebreakers, #2",
+   "author": "Brigid Kemmerer",
+   "year": 2020,
+   "publisher": "Bloomsbury YA",
+   "pages": 450,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Young Adult"
+   ],
+   "spine": {
+    "color": "#5b2a2e",
+    "accent": "#c9a96a",
+    "ink": "#f6eedc",
+    "height": 223,
+    "thickness": 46,
+    "depth": 149,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-deal-kennedy",
+   "title": "The Deal",
+   "series": "Off-Campus, #1",
+   "author": "Elle Kennedy",
+   "year": 2015,
+   "publisher": "Piatkus",
+   "pages": 332,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "the-deal-kennedy",
+    "source": "work",
+    "openLibrary": "/works/OL42430111W"
+   },
+   "spine": {
+    "color": "#714855",
+    "accent": "#2d203c",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 37,
+    "depth": 153,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-mistake-kennedy",
+   "title": "The Mistake",
+   "series": "Off-Campus, #2",
+   "author": "Elle Kennedy",
+   "year": 2015,
+   "publisher": "Bloom Books",
+   "pages": 283,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "cover": {
+    "file": "the-mistake-kennedy",
+    "source": "work",
+    "openLibrary": "/works/OL22057778W"
+   },
+   "spine": {
+    "color": "#8d6c81",
+    "accent": "#a5c2d4",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 33,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "to-kill-a-mockingbird-lee",
+   "title": "To Kill a Mockingbird",
+   "author": "Harper Lee",
+   "year": 1960,
+   "publisher": "Harper Perennial Modern Classics",
+   "pages": 323,
+   "status": "read",
+   "genres": [
+    "Classics"
+   ],
+   "cover": {
+    "file": "to-kill-a-mockingbird-lee",
+    "source": "edition",
+    "openLibrary": "/works/OL3140822W"
+   },
+   "spine": {
+    "color": "#0d0d0e",
+    "accent": "#414535",
+    "ink": "#f6eedc",
+    "height": 228,
+    "thickness": 36,
+    "depth": 146,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-shadows-between-us-levenseller",
+   "title": "The Shadows Between Us",
+   "series": "The Stathos Sisters, #1",
+   "author": "Tricia Levenseller",
+   "year": 2020,
+   "publisher": "Feiwel and Friends",
+   "pages": 326,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "the-shadows-between-us-levenseller",
+    "source": "edition",
+    "openLibrary": "/works/OL20648310W"
+   },
+   "spine": {
+    "color": "#050508",
+    "accent": "#35272b",
+    "ink": "#f6eedc",
+    "height": 223,
+    "thickness": 36,
+    "depth": 147,
+    "finish": "cloth",
+    "wear": 0
+   }
+  },
+  {
+   "id": "spin-the-dawn-lim",
+   "title": "Spin the Dawn",
+   "series": "The Blood of Stars, #1",
+   "author": "Elizabeth Lim",
+   "year": 2019,
+   "publisher": "Alfred A. Knopf",
+   "pages": 392,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "spin-the-dawn-lim",
+    "source": "work",
+    "openLibrary": "/works/OL20081401W"
+   },
+   "spine": {
+    "color": "#171b28",
+    "accent": "#474d5e",
+    "ink": "#f6eedc",
+    "height": 233,
+    "thickness": 41,
+    "depth": 154,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "five-feet-apart-lippincott",
+   "title": "Five Feet Apart",
+   "author": "Rachael Lippincott",
+   "year": 2018,
+   "publisher": "Simon & Schuster Books for Young Readers",
+   "pages": 288,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "five-feet-apart-lippincott",
+    "source": "work",
+    "openLibrary": "/works/OL18199566W"
+   },
+   "spine": {
+    "color": "#151414",
+    "accent": "#dce0e2",
+    "ink": "#f6eedc",
+    "height": 225,
+    "thickness": 34,
+    "depth": 146,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "the-princess-saves-herself-in-this-one-lovelace",
+   "title": "The Princess Saves Herself in This One",
+   "series": "Women Are Some Kind of Magic, #1",
+   "author": "Amanda Lovelace",
+   "year": 2016,
+   "publisher": "CreateSpace",
+   "pages": 156,
+   "status": "read",
+   "genres": [
+    "Poetry",
+    "Nonfiction"
+   ],
+   "cover": {
+    "file": "the-princess-saves-herself-in-this-one-lovelace",
+    "source": "edition",
+    "openLibrary": "/works/OL20048204W"
+   },
+   "spine": {
+    "color": "#000000",
+    "accent": "#414141",
+    "ink": "#f6eedc",
+    "height": 227,
+    "thickness": 24,
+    "depth": 151,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-giver-lowry",
+   "title": "The Giver",
+   "series": "Giver, #1",
+   "author": "Lois Lowry",
+   "year": 1993,
+   "publisher": "Ember",
+   "pages": 208,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "the-giver-lowry",
+    "source": "edition",
+    "openLibrary": "/works/OL1846076W"
+   },
+   "spine": {
+    "color": "#000000",
+    "accent": "#584d45",
+    "ink": "#f6eedc",
+    "height": 235,
+    "thickness": 28,
+    "depth": 152,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "shatter-me-mafi",
+   "title": "Shatter Me",
+   "series": "Shatter Me, #1",
+   "author": "Tahereh Mafi",
+   "year": 2011,
+   "publisher": "Harper",
+   "pages": 338,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "shatter-me-mafi",
+    "source": "edition",
+    "openLibrary": "/works/OL16014245W"
+   },
+   "spine": {
+    "color": "#212224",
+    "accent": "#7d8083",
+    "ink": "#f6eedc",
+    "height": 222,
+    "thickness": 37,
+    "depth": 148,
+    "finish": "gloss",
+    "wear": 0
+   }
+  },
+  {
+   "id": "destroy-me-mafi",
+   "title": "Destroy Me",
+   "series": "Shatter Me, #1.5",
+   "author": "Tahereh Mafi",
+   "year": 2012,
+   "publisher": "Harper",
+   "pages": 111,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "destroy-me-mafi",
+    "source": "edition",
+    "openLibrary": "/works/OL21775531W"
+   },
+   "spine": {
+    "color": "#071415",
+    "accent": "#326764",
+    "ink": "#f6eedc",
+    "height": 231,
+    "thickness": 20,
+    "depth": 154,
+    "finish": "gloss",
+    "wear": 2
+   }
+  },
+  {
+   "id": "unravel-me-mafi",
+   "title": "Unravel Me",
+   "series": "Shatter Me, #2",
+   "author": "Tahereh Mafi",
+   "year": 2013,
+   "publisher": "HarperCollins",
+   "pages": 480,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "unravel-me-mafi",
+    "source": "edition",
+    "openLibrary": "/works/OL19963111W"
+   },
+   "spine": {
+    "color": "#7496b1",
+    "accent": "#2b5a74",
+    "ink": "#f6eedc",
+    "height": 231,
+    "thickness": 48,
+    "depth": 152,
+    "finish": "matte",
+    "wear": 2
+   }
+  },
+  {
+   "id": "ignite-me-mafi",
+   "title": "Ignite Me",
+   "series": "Shatter Me, #3",
+   "author": "Tahereh Mafi",
+   "year": 2014,
+   "publisher": "HarperCollins",
+   "pages": 408,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "ignite-me-mafi",
+    "source": "edition",
+    "openLibrary": "/works/OL16813331W"
+   },
+   "spine": {
+    "color": "#123d41",
+    "accent": "#7d9383",
+    "ink": "#f6eedc",
+    "height": 233,
+    "thickness": 43,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "restore-me-mafi",
+   "title": "Restore Me",
+   "series": "Shatter Me, #4",
+   "author": "Tahereh Mafi",
+   "year": 2018,
+   "publisher": "HarperCollins",
+   "pages": 448,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "restore-me-mafi",
+    "source": "edition",
+    "openLibrary": "/works/OL19737574W"
+   },
+   "spine": {
+    "color": "#e6e6e4",
+    "accent": "#a4a8a6",
+    "ink": "#1d1510",
+    "height": 231,
+    "thickness": 46,
+    "depth": 150,
+    "finish": "gloss",
+    "wear": 1
+   }
+  },
+  {
+   "id": "defy-me-mafi",
+   "title": "Defy Me",
+   "series": "Shatter Me, #5",
+   "author": "Tahereh Mafi",
+   "year": 2019,
+   "publisher": "HarperTeen",
+   "pages": 357,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "defy-me-mafi",
+    "source": "edition",
+    "openLibrary": "/works/OL20145719W"
+   },
+   "spine": {
+    "color": "#b5bfc7",
+    "accent": "#8995a3",
+    "ink": "#1d1510",
+    "height": 230,
+    "thickness": 39,
+    "depth": 152,
+    "finish": "gloss",
+    "wear": 0
+   }
+  },
+  {
+   "id": "imagine-me-mafi",
+   "title": "Imagine Me",
+   "series": "Shatter Me, #6",
+   "author": "Tahereh Mafi",
+   "year": 2020,
+   "publisher": "HarperCollins",
+   "pages": 450,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "cover": {
+    "file": "imagine-me-mafi",
+    "source": "work",
+    "openLibrary": "/works/OL20689526W"
+   },
+   "spine": {
+    "color": "#505b60",
+    "accent": "#919ca0",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 46,
+    "depth": 152,
+    "finish": "cloth",
+    "wear": 2
+   }
+  },
+  {
+   "id": "serpent-dove-mahurin",
+   "title": "Serpent & Dove",
+   "series": "Serpent & Dove, #1",
+   "author": "Shelby Mahurin",
+   "year": 2019,
+   "publisher": "HarperTeen",
+   "pages": 513,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "serpent-dove-mahurin",
+    "source": "work",
+    "openLibrary": "/works/OL20513413W"
+   },
+   "spine": {
+    "color": "#323131",
+    "accent": "#685d4e",
+    "ink": "#f6eedc",
+    "height": 227,
+    "thickness": 50,
+    "depth": 150,
+    "finish": "cloth",
+    "wear": 2
+   }
+  },
+  {
+   "id": "beautiful-disaster-mcguire",
+   "title": "Beautiful Disaster",
+   "series": "Beautiful, #1",
+   "author": "Jamie McGuire",
+   "year": 2011,
+   "publisher": "Jamie McGuire",
+   "pages": 432,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "beautiful-disaster-mcguire",
+    "source": "work",
+    "openLibrary": "/works/OL16310814W"
+   },
+   "spine": {
+    "color": "#4a5056",
+    "accent": "#94a0ab",
+    "ink": "#f6eedc",
+    "height": 239,
+    "thickness": 44,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "cinder-meyer",
+   "title": "Cinder",
+   "series": "The Lunar Chronicles, #1",
+   "author": "Marissa Meyer",
+   "year": 2012,
+   "publisher": "Feiwel & Friends",
+   "pages": 400,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "cinder-meyer",
+    "source": "work",
+    "openLibrary": "/works/OL16282945W"
+   },
+   "spine": {
+    "color": "#000000",
+    "accent": "#c8cec6",
+    "ink": "#f6eedc",
+    "height": 224,
+    "thickness": 42,
+    "depth": 149,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "scarlet-meyer",
+   "title": "Scarlet",
+   "series": "The Lunar Chronicles, #2",
+   "author": "Marissa Meyer",
+   "year": 2013,
+   "publisher": "Feiwel & Friends",
+   "pages": 454,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "scarlet-meyer",
+    "source": "edition",
+    "openLibrary": "/works/OL17452055W"
+   },
+   "spine": {
+    "color": "#06080f",
+    "accent": "#263153",
+    "ink": "#f6eedc",
+    "height": 225,
+    "thickness": 46,
+    "depth": 148,
+    "finish": "cloth",
+    "wear": 0
+   }
+  },
+  {
+   "id": "cress-meyer",
+   "title": "Cress",
+   "series": "The Lunar Chronicles, #3",
+   "author": "Marissa Meyer",
+   "year": 2014,
+   "publisher": "Feiwel & Friends",
+   "pages": 552,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "cress-meyer",
+    "source": "edition",
+    "openLibrary": "/works/OL17101027W"
+   },
+   "spine": {
+    "color": "#292c60",
+    "accent": "#6a546e",
+    "ink": "#f6eedc",
+    "height": 221,
+    "thickness": 53,
+    "depth": 146,
+    "finish": "cloth",
+    "wear": 0
+   }
+  },
+  {
+   "id": "the-crucible-miller",
+   "title": "The Crucible",
+   "author": "Arthur Miller",
+   "year": 1953,
+   "publisher": "Penguin Books",
+   "pages": 143,
+   "status": "read",
+   "genres": [
+    "Classics"
+   ],
+   "cover": {
+    "file": "the-crucible-miller",
+    "source": "edition",
+    "openLibrary": "/works/OL66347W"
+   },
+   "spine": {
+    "color": "#000000",
+    "accent": "#472556",
+    "ink": "#f6eedc",
+    "height": 249,
+    "thickness": 23,
+    "depth": 152,
+    "finish": "cloth",
+    "wear": 0
+   }
+  },
+  {
+   "id": "all-the-bright-places-niven",
+   "title": "All the Bright Places",
+   "author": "Jennifer Niven",
+   "year": 2015,
+   "publisher": "Knopf",
+   "pages": 388,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "all-the-bright-places-niven",
+    "source": "edition",
+    "openLibrary": "/works/OL17323489W"
+   },
+   "spine": {
+    "color": "#98aac0",
+    "accent": "#e0e6e5",
+    "ink": "#1d1510",
+    "height": 232,
+    "thickness": 41,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 2
+   }
+  },
+  {
+   "id": "island-of-the-blue-dolphins-o-dell",
+   "title": "Island of the Blue Dolphins",
+   "author": "Scott O'Dell",
+   "year": 1960,
+   "publisher": "HMH Books for Young Readers",
+   "pages": 194,
+   "status": "read",
+   "genres": [
+    "Classics",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "island-of-the-blue-dolphins-o-dell",
+    "source": "edition",
+    "openLibrary": "/works/OL1503145W"
+   },
+   "spine": {
+    "color": "#588bd7",
+    "accent": "#605f65",
+    "ink": "#f6eedc",
+    "height": 218,
+    "thickness": 27,
+    "depth": 146,
+    "finish": "gloss",
+    "wear": 2
+   }
+  },
+  {
+   "id": "animal-farm-orwell",
+   "title": "Animal Farm",
+   "author": "George Orwell",
+   "year": 1945,
+   "publisher": "Signet Classics",
+   "pages": 141,
+   "status": "read",
+   "genres": [
+    "Classics",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "animal-farm-orwell",
+    "source": "edition",
+    "openLibrary": "/works/OL1168007W"
+   },
+   "spine": {
+    "color": "#292621",
+    "accent": "#e6bace",
+    "ink": "#f6eedc",
+    "height": 257,
+    "thickness": 23,
+    "depth": 143,
+    "finish": "matte",
+    "wear": 2
+   }
+  },
+  {
+   "id": "hatchet-paulsen",
+   "title": "Hatchet",
+   "series": "Brian's Saga, #1",
+   "author": "Gary Paulsen",
+   "year": 1987,
+   "publisher": "Atheneum Books for Young Readers: Richard Jackson Books",
+   "pages": 208,
+   "status": "read",
+   "genres": [
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "hatchet-paulsen",
+    "source": "work",
+    "openLibrary": "/works/OL8125760W"
+   },
+   "spine": {
+    "color": "#1e2815",
+    "accent": "#8da047",
+    "ink": "#f6eedc",
+    "height": 224,
+    "thickness": 28,
+    "depth": 148,
+    "finish": "gloss",
+    "wear": 1
+   }
+  },
+  {
+   "id": "pillow-thoughts-peppernell",
+   "title": "Pillow Thoughts",
+   "series": "Pillow Thoughts, #1",
+   "author": "Courtney Peppernell",
+   "year": 2017,
+   "publisher": "Andrews McMeel Publishing",
+   "pages": 259,
+   "status": "read",
+   "genres": [
+    "Poetry"
+   ],
+   "cover": {
+    "file": "pillow-thoughts-peppernell",
+    "source": "work",
+    "openLibrary": "/works/OL19754878W"
+   },
+   "spine": {
+    "color": "#000000",
+    "accent": "#3e3e3e",
+    "ink": "#f6eedc",
+    "height": 239,
+    "thickness": 31,
+    "depth": 150,
+    "finish": "gloss",
+    "wear": 1
+   }
+  },
+  {
+   "id": "healing-the-heart-peppernell",
+   "title": "Healing the Heart",
+   "series": "Pillow Thoughts, #2",
+   "author": "Courtney Peppernell",
+   "year": 2018,
+   "publisher": "Andrews McMeel Publishing",
+   "pages": 224,
+   "status": "read",
+   "genres": [
+    "Poetry"
+   ],
+   "cover": {
+    "file": "healing-the-heart-peppernell",
+    "source": "edition",
+    "openLibrary": "/works/OL20190518W"
+   },
+   "spine": {
+    "color": "#1e2930",
+    "accent": "#364b59",
+    "ink": "#f6eedc",
+    "height": 235,
+    "thickness": 29,
+    "depth": 150,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "to-sir-phillip-with-love-quinn",
+   "title": "To Sir Phillip, With Love",
+   "series": "Bridgertons, #5",
+   "author": "Julia Quinn",
+   "year": 2003,
+   "publisher": "Avon",
+   "pages": 372,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "to-sir-phillip-with-love-quinn",
+    "source": "edition",
+    "openLibrary": "/works/OL554603W"
+   },
+   "spine": {
+    "color": "#7ba8b0",
+    "accent": "#5e6c63",
+    "ink": "#f6eedc",
+    "height": 241,
+    "thickness": 40,
+    "depth": 149,
+    "finish": "gloss",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-lightning-thief-riordan",
+   "title": "The Lightning Thief",
+   "series": "Percy Jackson and the Olympians, #1",
+   "author": "Rick Riordan",
+   "year": 2005,
+   "publisher": "Disney Hyperion Books",
+   "pages": 377,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Science Fiction"
+   ],
+   "cover": {
+    "file": "the-lightning-thief-riordan",
+    "source": "edition",
+    "openLibrary": "/works/OL492658W"
+   },
+   "spine": {
+    "color": "#142f2a",
+    "accent": "#285a46",
+    "ink": "#f6eedc",
+    "height": 228,
+    "thickness": 40,
+    "depth": 154,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-sea-of-monsters-riordan",
+   "title": "The Sea of Monsters",
+   "series": "Percy Jackson and the Olympians, #2",
+   "author": "Rick Riordan",
+   "year": 2006,
+   "publisher": "Disney-Hyperion",
+   "pages": 279,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Mystery & Thriller"
+   ],
+   "cover": {
+    "file": "the-sea-of-monsters-riordan",
+    "source": "work",
+    "openLibrary": "/works/OL492646W"
+   },
+   "spine": {
+    "color": "#039ed7",
+    "accent": "#4f5a52",
+    "ink": "#f6eedc",
+    "height": 249,
+    "thickness": 33,
+    "depth": 152,
+    "finish": "matte",
+    "wear": 2
+   }
+  },
+  {
+   "id": "the-titans-curse-riordan",
+   "title": "The Titan’s Curse",
+   "series": "Percy Jackson and the Olympians, #3",
+   "author": "Rick Riordan",
+   "year": 2007,
+   "publisher": "Puffin Books",
+   "pages": 352,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "the-titans-curse-riordan",
+    "source": "work",
+    "openLibrary": "/works/OL492647W"
+   },
+   "spine": {
+    "color": "#122747",
+    "accent": "#405a75",
+    "ink": "#f6eedc",
+    "height": 226,
+    "thickness": 38,
+    "depth": 149,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "sorcery-of-thorns-rogerson",
+   "title": "Sorcery of Thorns",
+   "series": "Sorcery of Thorns, #1",
+   "author": "Margaret Rogerson",
+   "year": 2019,
+   "publisher": "Margaret K. McElderry Books",
+   "pages": 456,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "sorcery-of-thorns-rogerson",
+    "source": "edition",
+    "openLibrary": "/works/OL19795390W"
+   },
+   "spine": {
+    "color": "#121315",
+    "accent": "#434d4a",
+    "ink": "#f6eedc",
+    "height": 227,
+    "thickness": 46,
+    "depth": 149,
+    "finish": "gloss",
+    "wear": 2
+   }
+  },
+  {
+   "id": "normal-people-rooney",
+   "title": "Normal People",
+   "author": "Sally Rooney",
+   "year": 2018,
+   "publisher": "Crown",
+   "pages": 273,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "normal-people-rooney",
+    "source": "edition",
+    "openLibrary": "/works/OL20150260W"
+   },
+   "spine": {
+    "color": "#2d516b",
+    "accent": "#30510c",
+    "ink": "#f6eedc",
+    "height": 225,
+    "thickness": 32,
+    "depth": 146,
+    "finish": "cloth",
+    "wear": 1
+   }
+  },
+  {
+   "id": "divine-rivals-ross",
+   "title": "Divine Rivals",
+   "series": "Letters of Enchantment, #1",
+   "author": "Rebecca Ross",
+   "year": 2023,
+   "publisher": "Wednesday Books",
+   "pages": 368,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "cover": {
+    "file": "divine-rivals-ross",
+    "source": "edition",
+    "openLibrary": "/works/OL27893158W"
+   },
+   "spine": {
+    "color": "#080705",
+    "accent": "#44444c",
+    "ink": "#f6eedc",
+    "height": 227,
+    "thickness": 40,
+    "depth": 149,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "harry-potter-and-the-sorcerer-s-stone-rowling",
+   "title": "Harry Potter and the Sorcerer's Stone",
+   "series": "Harry Potter, #1",
+   "author": "J.K. Rowling",
+   "year": 1997,
+   "publisher": "Scholastic Inc",
+   "pages": 309,
+   "status": "read",
+   "genres": [
+    "Fantasy",
+    "Young Adult"
+   ],
+   "cover": {
+    "file": "harry-potter-and-the-sorcerer-s-stone-rowling",
+    "source": "edition",
+    "openLibrary": "/works/OL82563W"
+   },
+   "spine": {
+    "color": "#3f3e4d",
+    "accent": "#9b6f64",
+    "ink": "#f6eedc",
+    "height": 221,
+    "thickness": 35,
+    "depth": 146,
+    "finish": "matte",
+    "wear": 0
+   }
+  },
+  {
+   "id": "ash-princess-sebastian",
+   "title": "Ash Princess",
+   "series": "Ash Princess Trilogy, #1",
+   "author": "Laura Sebastian",
+   "year": 2018,
+   "publisher": "Delacorte Books for Young Readers",
+   "pages": 448,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Fantasy"
+   ],
+   "cover": {
+    "file": "ash-princess-sebastian",
+    "source": "edition",
+    "openLibrary": "/works/OL19738900W"
+   },
+   "spine": {
+    "color": "#17161b",
+    "accent": "#4a424a",
+    "ink": "#f6eedc",
+    "height": 230,
+    "thickness": 46,
+    "depth": 152,
+    "finish": "cloth",
+    "wear": 0
+   }
+  },
+  {
+   "id": "manacled-senlinyu",
+   "title": "Manacled",
+   "author": "SenLinYu",
+   "year": 2019,
+   "publisher": "Self-Published (Archive of Our Own)",
+   "pages": 945,
+   "status": "read",
+   "genres": [
+    "Romance",
+    "Mystery & Thriller"
+   ],
+   "cover": {
+    "file": "manacled-senlinyu",
+    "source": "work",
+    "openLibrary": "/works/OL34957663W"
+   },
+   "spine": {
+    "color": "#393939",
+    "accent": "#080808",
+    "ink": "#f6eedc",
+    "height": 248,
+    "thickness": 64,
+    "depth": 151,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "julius-caesar-shakespeare",
+   "title": "Julius Caesar",
+   "author": "William Shakespeare",
+   "year": 1599,
+   "publisher": "Oxford University Press",
+   "pages": 175,
+   "status": "read",
+   "genres": [
+    "Classics",
+    "Nonfiction"
+   ],
+   "cover": {
+    "file": "julius-caesar-shakespeare",
+    "source": "edition",
+    "openLibrary": "/works/OL362702W"
+   },
+   "spine": {
+    "color": "#b11c28",
+    "accent": "#ccc2a1",
+    "ink": "#f6eedc",
+    "height": 202,
+    "thickness": 25,
+    "depth": 162,
+    "finish": "matte",
+    "wear": 1
+   }
+  },
+  {
+   "id": "the-launch-date-slator",
+   "title": "The Launch Date",
+   "author": "Annabelle Slator",
+   "year": 2025,
+   "publisher": "Avon",
+   "pages": 416,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "spine": {
+    "color": "#2b3446",
+    "accent": "#d8c08a",
+    "ink": "#f6eedc",
+    "height": 230,
+    "thickness": 43,
+    "depth": 153,
+    "finish": "gloss",
+    "wear": 0
+   }
+  },
+  {
+   "id": "rose-in-chains-soto",
+   "title": "Rose in Chains",
+   "series": "The Evermore Trilogy, #1",
+   "author": "Julie Soto",
+   "year": 2025,
+   "publisher": "Forever",
+   "pages": 464,
+   "status": "read",
+   "genres": [
+    "Fiction"
+   ],
+   "spine": {
+    "color": "#5b2a2e",
+    "accent": "#c9a96a",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 47,
+    "depth": 153,
+    "finish": "gloss",
+    "wear": 2
+   }
+  },
+  {
+   "id": "coming-of-rage-wright",
+   "title": "Coming Of Rage",
+   "author": "Morgan Leigh Wright",
+   "year": 2024,
+   "publisher": "Independently published",
+   "pages": 83,
+   "status": "read",
+   "genres": [
+    "Poetry"
+   ],
+   "spine": {
+    "color": "#4a3826",
+    "accent": "#d9c79c",
+    "ink": "#f6eedc",
+    "height": 229,
+    "thickness": 18,
+    "depth": 153,
+    "finish": "matte",
+    "wear": 2
+   }
+  },
+  {
+   "id": "the-wall-of-winnipeg-and-me-zapata",
+   "title": "The Wall of Winnipeg and Me",
+   "author": "Mariana Zapata",
+   "year": 2016,
+   "pages": 475,
+   "status": "read",
+   "genres": [
+    "Romance"
+   ],
+   "cover": {
+    "file": "the-wall-of-winnipeg-and-me-zapata",
+    "source": "work",
+    "openLibrary": "/works/OL20900214W"
+   },
+   "spine": {
+    "color": "#1e2120",
+    "accent": "#58594a",
+    "ink": "#f6eedc",
+    "height": 226,
+    "thickness": 48,
+    "depth": 146,
+    "finish": "matte",
+    "wear": 2
+   }
+  }
+ ],
+ "favourites": [],
+ "journal": []
+}

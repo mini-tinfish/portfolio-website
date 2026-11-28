@@ -228,8 +228,8 @@ MANIFEST = ROOT / "scripts" / "approved-assets.json"
 BLOCKED = ROOT / "scripts" / "blocked-assets.json"
 REGISTER = OUT / "published.json"
 PUBLISHABLE = {"approved", "preview"}
-WIDTHS = {"photo": [600, 1200], "screenshot": [800, 1600]}
-QUALITY = {"photo": 82, "screenshot": 88}
+WIDTHS = {"photo": [600, 1200], "screenshot": [800, 1600], "cover": [180, 360]}
+QUALITY = {"photo": 82, "screenshot": 88, "cover": 80}
 
 
 def to_srgb(im: Image.Image) -> Image.Image:
@@ -280,15 +280,39 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))["assets"]
     blocked = set(json.loads(BLOCKED.read_text(encoding="utf-8"))["sha256"])
 
-    for folder in ("photos", "projects"):
+    for folder in ("photos", "projects", "covers"):
         if (OUT / folder).exists():
             shutil.rmtree(OUT / folder)
     register = {}
     used_sources = set()
 
+    def write_copies(im, kind, folder, name, asset_id):
+        folder.mkdir(parents=True, exist_ok=True)
+        for w in sorted({min(w, im.width) for w in WIDTHS[kind]}):
+            out = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+            clean = Image.new("RGB", out.size)
+            clean.paste(out)                      # pixel data only
+            dest = folder / f"{name}-{w}.webp"
+            clean.save(dest, "WEBP", quality=QUALITY[kind], method=6)
+            register[dest.relative_to(OUT).as_posix()] = {
+                "asset": asset_id, "kind": kind, "width": clean.width, "height": clean.height,
+                "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
+            }
+
     for asset_id, entry in manifest.items():
         kind, status = entry.get("kind"), entry.get("status", "private")
         if kind not in WIDTHS or status not in PUBLISHABLE or entry.get("legacyOnly"):
+            continue
+        if entry.get("collection"):
+            # A collection (book covers): only the files named in its list are made.
+            listed = json.loads((ROOT / entry["list"]).read_text(encoding="utf-8"))["books"]
+            names = [b["cover"]["file"] for b in listed if b.get("cover")]
+            for name in names:
+                src = ROOT / entry["collection"] / f"{name}.jpg"
+                used_sources.add(src.relative_to(ROOT).as_posix())
+                if src.exists():
+                    write_copies(to_srgb(flatten(Image.open(src))), kind, OUT / kind.replace("cover", "covers"), name, asset_id)
+            print(f"{asset_id} ({status}): {len(names)} covers")
             continue
         src = (ROOT / entry["source"]).resolve()
         rel = src.relative_to(ROOT).as_posix()

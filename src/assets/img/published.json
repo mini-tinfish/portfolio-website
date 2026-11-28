@@ -68,5 +68,1020 @@
     "width": 1200,
     "height": 1113,
     "sha256": "f9f9d6a587b51d7ad57ae11679519e68930d90de15b9089e5eceaa8228ff227e"
+  },
+  "covers/red-queen-aveyard-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 286,
+    "sha256": "97d9067d80ee8158c85253320eb4c279b5437e334a2866d863e46cb977919a70"
+  },
+  "covers/red-queen-aveyard-315.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 315,
+    "height": 500,
+    "sha256": "41625b276600667578cd9f8380cc5b8125a801420af82dd86e50947184f387eb"
+  },
+  "covers/birthday-girl-douglas-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 278,
+    "sha256": "d1293a663dc2a5da261deea26d02cc089de7361ea4812bd664de2ab3063dbd74"
+  },
+  "covers/birthday-girl-douglas-324.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 324,
+    "height": 500,
+    "sha256": "da87ce95b0ea34c3af28d3abdf797bf20efe92c257fa1ab214a7d36a3abfa8d3"
+  },
+  "covers/bride-hazelwood-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "adb4467f07b4cf294cc62c52c00b881fc9fe2bf31dded4166f8af26666909c86"
+  },
+  "covers/bride-hazelwood-331.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 331,
+    "height": 500,
+    "sha256": "aad2e66fc1caf1295940ee12fd71f9b492d1774321afe74998f2c2568c642850"
+  },
+  "covers/six-crimson-cranes-lim-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "996a40f2617ea65abe54048bac4e44420276bf17e7ddbdd629b9d69c5859b212"
+  },
+  "covers/six-crimson-cranes-lim-331.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 331,
+    "height": 500,
+    "sha256": "18c100bd5bdfbdaf9c9ef43e329a3afb4eb79e01d18ded3b8f6f196115bab0d5"
+  },
+  "covers/a-breath-of-life-lispector-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 285,
+    "sha256": "5b414848271c1be41eaac15d600737cfe28a5b5ed58ec81e47b19c73c6c843b5"
+  },
+  "covers/a-breath-of-life-lispector-316.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 316,
+    "height": 500,
+    "sha256": "6ab7ac585458a9dfd828587924023313d470a1adf6ee53d4ec8406a45409ba0c"
+  },
+  "covers/alchemised-senlinyu-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 274,
+    "sha256": "0ff5d9cff221b56537cc8a2169c48674a73fcbabbf11cf0805afb6a6054b431b"
+  },
+  "covers/alchemised-senlinyu-329.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 329,
+    "height": 500,
+    "sha256": "7006e8efc39fe681981fc6056b5396081321870ab0a436a5794ad48ac191aedb"
+  },
+  "covers/the-picture-of-dorian-gray-wilde-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 278,
+    "sha256": "7d469c47c40d56e60688af9ea31ab9550762935c28191942095898276d4ba3c4"
+  },
+  "covers/the-picture-of-dorian-gray-wilde-291.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 291,
+    "height": 450,
+    "sha256": "78a9f449c21d0c042ca6cb9eacfa7c13b54ea7726b4330fa11d944daf0e32013"
+  },
+  "covers/the-waves-woolf-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 271,
+    "sha256": "9f385fbefe3619867438205a93a2ed6639e6d77328998e0fd0f2968e5b2effc7"
+  },
+  "covers/the-waves-woolf-332.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 332,
+    "height": 500,
+    "sha256": "b79c13e51b65ad279dec33d85b52345a1149c6c538af800618ed4dac41338876"
+  },
+  "covers/tuck-everlasting-babbitt-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 271,
+    "sha256": "8e11a6888728e5af0503600a7153ea9589edec352198b202a311ad126a917287"
+  },
+  "covers/tuck-everlasting-babbitt-332.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 332,
+    "height": 500,
+    "sha256": "1e75d8086e1533611b3247ef74c37bd944cee3d00ae34ba433f14d78d7b886af"
+  },
+  "covers/fahrenheit-451-bradbury-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "34fa0e65483fe2c12aaf4b065134b1f8e6c117c5bef9f8cfc8b7da64d21cf9d0"
+  },
+  "covers/fahrenheit-451-bradbury-331.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 331,
+    "height": 500,
+    "sha256": "745ded022a08104e55c34bcd6248a97b0613a38cdfd9d40acf293c8df7b19910"
+  },
+  "covers/the-beholder-bright-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 273,
+    "sha256": "7f461338161c1b5ead9c42cf23f83894857e908dda1e021a55316249e22c9874"
+  },
+  "covers/the-beholder-bright-330.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 330,
+    "height": 500,
+    "sha256": "83aca60d7daf095259b002b9b7a77a97554cca28840003a29a4498074f9d0045"
+  },
+  "covers/dangerous-alliance-an-austentacious-romance-a-regency-myster-144.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 144,
+    "height": 218,
+    "sha256": "6e14d482c1d7c383292293c3131e9cac5a6f69e9e603266e5fc2bcea83b03e1e"
+  },
+  "covers/when-a-scot-ties-the-knot-dare-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 270,
+    "sha256": "e9ffc147815d9c6e8868bef952b5e1c49e14c346ff06e973d2de0e87a224ce29"
+  },
+  "covers/when-a-scot-ties-the-knot-dare-333.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 333,
+    "height": 500,
+    "sha256": "f8ab3ea58fc5de1d90f47864d8a8db395a40d0ebfd1a521cd107a70c17ab9c7d"
+  },
+  "covers/do-you-want-to-start-a-scandal-dare-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 273,
+    "sha256": "bd02bbb615b000cf9e53aeeb03fe4bc1fd5b91de4e6ba77d99cc93bce718912f"
+  },
+  "covers/do-you-want-to-start-a-scandal-dare-330.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 330,
+    "height": 500,
+    "sha256": "94c475a7d545086453b4a264ed8b2c9c99b683391ca7e5d76af6e3bb57dc9afb"
+  },
+  "covers/the-duchess-deal-dare-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 285,
+    "sha256": "dae32714f215758347334fcb146cccb3fb58060dec0c8e21b6eb5a2c970fae66"
+  },
+  "covers/the-duchess-deal-dare-316.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 316,
+    "height": 500,
+    "sha256": "9a8cba1db14dbc23f2f00248726be8217c0b2f9a7c7b88200227be3967f2f9a1"
+  },
+  "covers/deep-blue-donnelly-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 271,
+    "sha256": "df698a7613f6d276fbafdb570b780b74035ccde2cb4bef239a705e3a709be49c"
+  },
+  "covers/deep-blue-donnelly-255.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 255,
+    "height": 384,
+    "sha256": "88177e7663b04716bc53aa3bd3430619bfe12ddd52e2c427403db88114182506"
+  },
+  "covers/punk-57-douglas-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 279,
+    "sha256": "5a5d8f6423698bd2be7cdbe50407a1fc16557c8f6f8ae9a0f9f8d7dd7065c991"
+  },
+  "covers/punk-57-douglas-323.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 323,
+    "height": 500,
+    "sha256": "ce9b0cd329249809d2563824618988f51ef7680460bbda6ae3bcdfc3aa5f1f9c"
+  },
+  "covers/bringing-down-the-duke-dunmore-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 270,
+    "sha256": "fbe465ccfd59473fff9ec0e55c8452f4fb2031fd7dd5bb8508ab1f8d56c2d98f"
+  },
+  "covers/bringing-down-the-duke-dunmore-333.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 333,
+    "height": 500,
+    "sha256": "320cbdc3d1ce39b254e571d2732efb11cb5981e7eb48eaf450e5e19b64edefc9"
+  },
+  "covers/the-great-gatsby-fitzgerald-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 295,
+    "sha256": "395fa1e00783eb173254f5dc74a9ff69cc3b5731f54161511cef7692ab2f3807"
+  },
+  "covers/the-great-gatsby-fitzgerald-305.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 305,
+    "height": 500,
+    "sha256": "28841a07d8d394c41d8761b626982a9641e1a431db8c73883ed2eee41f96350a"
+  },
+  "covers/until-friday-night-glines-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 283,
+    "sha256": "6760723503f11dbb285c085f9baf716985c69e21c2793fc17b5299cb0d6dfc42"
+  },
+  "covers/until-friday-night-glines-318.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 318,
+    "height": 500,
+    "sha256": "9ee4eb077000e8393c2ca14d744dedbf393c83cea70ec874923136d6f883c57b"
+  },
+  "covers/losing-the-field-glines-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "f57f080255e34efdda4e7056a74a84f2c9b64bd42b288ea68201c93401beb364"
+  },
+  "covers/losing-the-field-glines-331.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 331,
+    "height": 500,
+    "sha256": "4a403df3398bddc501f777f48459afee502a356442babf0380913cca614d2695"
+  },
+  "covers/lord-of-the-flies-golding-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "e412d7ebf0a69d2c0833c407c2bb356530e4a7e7bec105aa2780a88bca9cfffa"
+  },
+  "covers/lord-of-the-flies-golding-331.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 331,
+    "height": 500,
+    "sha256": "98cc46207065446c450294646231679b5659c80c113768fb7d6d690f3cb51d27"
+  },
+  "covers/i-who-have-never-known-men-harpman-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 275,
+    "sha256": "e73dbe771950e2eb9d856d31078c9832fed1bfbcdcc48cfe5b0fe1aeeb7de3f3"
+  },
+  "covers/i-who-have-never-known-men-harpman-262.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 262,
+    "height": 400,
+    "sha256": "68a8d4fd1ebc8588e6e4b862744eb5935cb8fbacfa2d33b4f4d92afae4dfdf7a"
+  },
+  "covers/the-love-hypothesis-hazelwood-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 274,
+    "sha256": "6aee03b82f9b8db82b5bdf59db40dd68ca5d7f3a1937900c0c9c220784cd7530"
+  },
+  "covers/the-love-hypothesis-hazelwood-329.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 329,
+    "height": 500,
+    "sha256": "f15d5441e9bb7caa0abcbc01ee2791e8ed54120eb46e5b873275f8986a3cbc91"
+  },
+  "covers/love-on-the-brain-hazelwood-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 296,
+    "sha256": "d238daf2b17cde9259264e4b5362e903a1d454aee7084d8cf5301a5f05451281"
+  },
+  "covers/love-on-the-brain-hazelwood-243.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 243,
+    "height": 400,
+    "sha256": "07715f9422cd2553220f666ecd7af52aa4ea7689c967ad18d7b6226cb47de5ac"
+  },
+  "covers/love-theoretically-hazelwood-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 276,
+    "sha256": "4fd030c217e8dfc1c5b1c7fad3d5888569447540b6249d005492c390b7cde462"
+  },
+  "covers/love-theoretically-hazelwood-261.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 261,
+    "height": 400,
+    "sha256": "7e513303fe1a649a319b26e6921be517ec20877d316c438d7b9b639b7d0f8f5c"
+  },
+  "covers/not-in-love-hazelwood-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 273,
+    "sha256": "c28a82c19212c2034357b0fb49ad9440d8610f251a04e5bdce9f00322d1b7f6e"
+  },
+  "covers/not-in-love-hazelwood-330.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 330,
+    "height": 500,
+    "sha256": "66d51a4b714f6edee4543eb73584b3d3b5427e9d8921986e86f131b43c7ccbe0"
+  },
+  "covers/two-can-play-hazelwood-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 270,
+    "sha256": "3691ee8280ae1c22b2f4f0b6b66c7d8d660cf1a33302d6cebba5fab4be938b28"
+  },
+  "covers/two-can-play-hazelwood-333.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 333,
+    "height": 500,
+    "sha256": "f6faa79e22cccefa599a1ad6395777c480fc30da4decb36a8ad4963754d282be"
+  },
+  "covers/deep-end-hazelwood-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 276,
+    "sha256": "ec7fd5792e9d0d1fe433ce3e82cd5c0d7b66ed84e20ab5e6842373723bc97151"
+  },
+  "covers/deep-end-hazelwood-326.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 326,
+    "height": 500,
+    "sha256": "e3bd44676df9133105914c7224eca5a4c0ab8e59f759e1d4af3b93486b40c199"
+  },
+  "covers/the-outsiders-hinton-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 288,
+    "sha256": "49d9926dfea63be44229342c74460fed7b226b75e26b7d0e40f185c26bea5726"
+  },
+  "covers/the-outsiders-hinton-312.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 312,
+    "height": 500,
+    "sha256": "978ee468de3bec53f9840c3d0c64000810ae949f1ff2b88a689728c8dc95ad88"
+  },
+  "covers/the-kiss-quotient-hoang-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 280,
+    "sha256": "1f3a078b5df0f9694fe7233388dcca14acc42dbb79836f9641c1ec0284d7265e"
+  },
+  "covers/the-kiss-quotient-hoang-321.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 321,
+    "height": 500,
+    "sha256": "5d383b38aff0539005f423b7f6258ab38acdd23d5251ce2ca887b6e2b839142d"
+  },
+  "covers/the-kite-runner-hosseini-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 299,
+    "sha256": "89d29a55671f82b5b7bb019f47a10d8196ef039c14f950ff89a1af56bd0e609a"
+  },
+  "covers/the-kite-runner-hosseini-301.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 301,
+    "height": 500,
+    "sha256": "5e50c1d10b18e74a455c7f5b0f5ec671d28c701e6edfd07e4cbd3ea27ff90150"
+  },
+  "covers/the-sun-and-her-flowers-kaur-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 297,
+    "sha256": "ca3ac78466b32ae445f2c19e8c347c792fac2ec98dc3cf223111e2e69147a6b5"
+  },
+  "covers/the-sun-and-her-flowers-kaur-303.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 303,
+    "height": 500,
+    "sha256": "517e2d022cb2f08467465baa94fac377f9b7589df77279475f1e1642423446d2"
+  },
+  "covers/if-cats-disappeared-from-the-world-kawamura-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 277,
+    "sha256": "6f98be425b2d5f128d39bf675a3ef7007c7f59852fe834f76c38e570ffb01f34"
+  },
+  "covers/if-cats-disappeared-from-the-world-kawamura-325.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 325,
+    "height": 500,
+    "sha256": "07c469f2ecbfe2eb7d19a5da040525ed17c5752d649778ca2571459f500a364a"
+  },
+  "covers/a-curse-so-dark-and-lonely-kemmerer-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "3f26ee6c494fcc7713483590313e22b6b14dfc110f401ea5f005e4737dd73cba"
+  },
+  "covers/a-curse-so-dark-and-lonely-kemmerer-331.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 331,
+    "height": 500,
+    "sha256": "463a77b628a1382f4d268a98e73cf42a6ecb13c9c0c29be1ac563738ae2ee2de"
+  },
+  "covers/the-deal-kennedy-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 270,
+    "sha256": "4a499805538f338c676772f7ff3adf2756e6877f233f5f54c9741b7cfe68b1a2"
+  },
+  "covers/the-deal-kennedy-333.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 333,
+    "height": 500,
+    "sha256": "436bc5466045f15050c9cf4c934ec1428276b4be14f47fe19667a13a124dcbe0"
+  },
+  "covers/the-mistake-kennedy-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 270,
+    "sha256": "7dad54cc9dfe108f6a27110bd1403f3b034fa351e73e18752a9f6b827f8ab9d8"
+  },
+  "covers/the-mistake-kennedy-333.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 333,
+    "height": 500,
+    "sha256": "2083dbe6966616c1b187308158abe40a7bd4aa5a2487602110dc1fadd35ad88a"
+  },
+  "covers/to-kill-a-mockingbird-lee-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 281,
+    "sha256": "c339c4a1d254034f87c96bf0250944a8e5fff775e38a53384cbc4f653ae1d63b"
+  },
+  "covers/to-kill-a-mockingbird-lee-320.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 320,
+    "height": 500,
+    "sha256": "5e46e8d4b9d4da6c14ac74fe13a09d5569e3a9da315c45aa5b7a1f0d4fdbbd74"
+  },
+  "covers/the-shadows-between-us-levenseller-144.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 144,
+    "height": 218,
+    "sha256": "717b72f0a78eee19eec7fba6c69c0ab7a4f11c118c5b20527e4f6071d7fa2c59"
+  },
+  "covers/spin-the-dawn-lim-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "dd2b57a6574aee9aa977ad1327c7edd15910cb61f761e6b0df89a7ca4f10a531"
+  },
+  "covers/spin-the-dawn-lim-330.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 330,
+    "height": 499,
+    "sha256": "097c3896ac4189510de21cd7378fb9c016ada9844518c8fc541fb15964fb122c"
+  },
+  "covers/five-feet-apart-lippincott-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 278,
+    "sha256": "0d93de0c929afe2e2295b0db5a6b138abddc7456faf93189f0122a333f06a9a0"
+  },
+  "covers/five-feet-apart-lippincott-324.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 324,
+    "height": 500,
+    "sha256": "09d5d2287d516e3661d4a888cb839eddc7073c9ad44c649e307f9eccf97f03b1"
+  },
+  "covers/the-princess-saves-herself-in-this-one-lovelace-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 270,
+    "sha256": "9943d3936b47920e4362b1fcf0c189f5d1cde36922b980befaded007b6317b59"
+  },
+  "covers/the-princess-saves-herself-in-this-one-lovelace-333.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 333,
+    "height": 500,
+    "sha256": "a89573be620b3b0ba201a94629d761bae7e6c06bf95b7baadb4d5fda9d3e1d74"
+  },
+  "covers/the-giver-lowry-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 278,
+    "sha256": "23a6bf8ad1c4c9d295be87301d56aae95f701c86aa53da1e98fec8297a62dede"
+  },
+  "covers/the-giver-lowry-324.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 324,
+    "height": 500,
+    "sha256": "51d56c70e9b18a3f90bcaeb5d58375accc3796be499aa37678ffdbd52a2bd16c"
+  },
+  "covers/shatter-me-mafi-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 270,
+    "sha256": "4078c2c0eb98526a5334f14aa1f66e1d4004826c8522d5d7d46851c5c6dd9ea1"
+  },
+  "covers/shatter-me-mafi-333.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 333,
+    "height": 500,
+    "sha256": "4b91a5eaee7a9c7c1c97e3f47666b92461dc00b0bc909b774cfe0f790f9386b5"
+  },
+  "covers/destroy-me-mafi-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 270,
+    "sha256": "0dcef102eb8ac7b478dce3b4383794c916267179c8724fd69819594f581b3e57"
+  },
+  "covers/destroy-me-mafi-317.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 317,
+    "height": 475,
+    "sha256": "1d1d5ee29db775e7e1c58d47d37ff42db2fec261ac479f158199b831429ab573"
+  },
+  "covers/unravel-me-mafi-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 274,
+    "sha256": "adb1e90165b6cc50752b41807b8bff040ab52a2eaebdec48c3932b625625b027"
+  },
+  "covers/unravel-me-mafi-329.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 329,
+    "height": 500,
+    "sha256": "d4a8eb9069dfd9d19f2b79c482a1477364c8d5aadddb13fd28cd4fc56e623a61"
+  },
+  "covers/ignite-me-mafi-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 274,
+    "sha256": "10a3ebbf0a643598a6aeb7a38891db9a9d3c1da96969e0d9841144a8873b5f75"
+  },
+  "covers/ignite-me-mafi-328.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 328,
+    "height": 500,
+    "sha256": "72fa20feb5e59a034a3dec9bf9a91ca923ca0710396d79bcddaa58dfd3aef145"
+  },
+  "covers/restore-me-mafi-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 276,
+    "sha256": "f628757db044c66707ab5b965466a5217d66edcc10bd51882b31b4bc34c4a960"
+  },
+  "covers/restore-me-mafi-181.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 181,
+    "height": 278,
+    "sha256": "2e23435635a7eb3f710da983b73f79a7c89a66f832cd951b14738414ab6b85c4"
+  },
+  "covers/defy-me-mafi-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "e9e2ee386d1a6ac6ba722d2f1943bbe2c96d428be112df17f361a1227b629b09"
+  },
+  "covers/defy-me-mafi-331.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 331,
+    "height": 500,
+    "sha256": "b1137ce4a9fe3d054f128df8266a4026570285dab10189ec51bb05a322dd1fcf"
+  },
+  "covers/imagine-me-mafi-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "6c57042b550a45f9840a44c9682d6f4b561530fd5a9941bdf5829db199d16066"
+  },
+  "covers/imagine-me-mafi-331.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 331,
+    "height": 500,
+    "sha256": "a54faa6317a48a990ddf33b9ef29748cd065f3e5484bec30314d465d035777d7"
+  },
+  "covers/serpent-dove-mahurin-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "d733bebdfc2817bd1a3bfd969563ea86945bbae416b4492cbe429d36c5665557"
+  },
+  "covers/serpent-dove-mahurin-331.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 331,
+    "height": 500,
+    "sha256": "a77eb939c2d771dc3d6b72fc139849789128271dd124e6380c76ca46ad188681"
+  },
+  "covers/beautiful-disaster-mcguire-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 281,
+    "sha256": "88c51b9efa3dfc7ccaade86fd408baba9bc3be286639bbb067348c7c7f3e4e80"
+  },
+  "covers/beautiful-disaster-mcguire-300.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 300,
+    "height": 468,
+    "sha256": "78568c091ec6bffe6260c623e53502f248f652029b59ebf7e0ad4b63b5f840a9"
+  },
+  "covers/cinder-meyer-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 271,
+    "sha256": "ec505c4b5048ebae4715ba77ea120451291b135c48f414426d12f9e474f1d423"
+  },
+  "covers/cinder-meyer-300.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 300,
+    "height": 452,
+    "sha256": "656a3a29bf953a8d2ff1f4ad3aea3012c30c475071aaaa3ece363fbc3a3944a3"
+  },
+  "covers/scarlet-meyer-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 273,
+    "sha256": "4f4bcbf2a4c1890f5ec44268741eb3b7c9e384e383b8dc1fa0c86d1c9437bf41"
+  },
+  "covers/scarlet-meyer-264.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 264,
+    "height": 400,
+    "sha256": "00e2ea6a889638dc16fbfe0e2efac55dd76cfee0e54f0e50ace71b7ec5f1841d"
+  },
+  "covers/cress-meyer-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "168672ed6b92478804fe23196ae2ac647ba9fb7ac4e66df41912cf3f2b2a6174"
+  },
+  "covers/cress-meyer-308.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 308,
+    "height": 466,
+    "sha256": "91d46dea82a188bd629c2c23e1be35d3ee794158ff475a127f529ba523769a4a"
+  },
+  "covers/the-crucible-miller-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 294,
+    "sha256": "21a4b74a2753915d574d87fb20854edd63e43973fc263bb966b607d6989490a8"
+  },
+  "covers/the-crucible-miller-306.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 306,
+    "height": 500,
+    "sha256": "a5431ed6e7f5a8f9f59946a44efb7932df3a3480003207712221b89d6576aefb"
+  },
+  "covers/all-the-bright-places-niven-128.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 128,
+    "height": 194,
+    "sha256": "857eeacf176459238eee76c32158b090f4a0d642b0a400801acb3f77d6dd7887"
+  },
+  "covers/island-of-the-blue-dolphins-o-dell-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 268,
+    "sha256": "07cfd64f136f5c33db30782968893224ab3c459f503c96a242ad39bcf88769de"
+  },
+  "covers/island-of-the-blue-dolphins-o-dell-290.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 290,
+    "height": 432,
+    "sha256": "1f9973e91805e95869a7ecbdb92ae2b2b5dbb335e7ab2bbf9c2165baf02af44f"
+  },
+  "covers/animal-farm-orwell-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 323,
+    "sha256": "a756a2aabe9d4fcbdc2adf40c62a5a75fba54c1667beaeac53fea18e7d87a1de"
+  },
+  "covers/animal-farm-orwell-279.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 279,
+    "height": 500,
+    "sha256": "b392bc79b17aa7987279a7f9d7302f14b7cc36c55117387e44ccdd43095073f1"
+  },
+  "covers/hatchet-paulsen-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 273,
+    "sha256": "899bea0b42259558f9489b395789dfb477c873167ccecf147adf4fdfb6917a1b"
+  },
+  "covers/hatchet-paulsen-330.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 330,
+    "height": 500,
+    "sha256": "efd88f2530bcc1b5e95cdcfb5f323e8ae29ea9d715b6bb4424398e92b5484ebd"
+  },
+  "covers/pillow-thoughts-peppernell-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 288,
+    "sha256": "cee315089b98762ac819b8903b638bdbdf4470c0920e7fb1a6a7fe115044044b"
+  },
+  "covers/pillow-thoughts-peppernell-313.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 313,
+    "height": 500,
+    "sha256": "bbcf510d32172bbe941be87d7be4500f11f47d223f4325497740c66662774b1e"
+  },
+  "covers/healing-the-heart-peppernell-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 282,
+    "sha256": "4cd985a0023e95c12242493a97b6367d2d9097059d2ae90e79a76fae42599072"
+  },
+  "covers/healing-the-heart-peppernell-319.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 319,
+    "height": 500,
+    "sha256": "e9475f9ffa5adb431feb6228e56b17a894d31cfd97de5c1c0155eda01fa4a0b9"
+  },
+  "covers/to-sir-phillip-with-love-quinn-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 291,
+    "sha256": "b7c92e931ad2ef44257e9c3a263255cb44118c12b4e3cfca1d4ef4d22d3ade6c"
+  },
+  "covers/to-sir-phillip-with-love-quinn-291.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 291,
+    "height": 470,
+    "sha256": "d57abea5d3ec326363efbd7e850e27345f89e477ad02d3a30f021c2f9a923366"
+  },
+  "covers/the-lightning-thief-riordan-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 266,
+    "sha256": "fbeb64a0aff93eed5adf08ba5546a0bbdf4cb0628392807cb26b618988ac5d74"
+  },
+  "covers/the-lightning-thief-riordan-338.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 338,
+    "height": 500,
+    "sha256": "44c8fb3726a479b0d8a9ca0e2f0efe074777f00da663684519e17c693da97bce"
+  },
+  "covers/the-sea-of-monsters-riordan-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 294,
+    "sha256": "3ccbc366d544849e7f07fe999b77eac360eb53986e4713029693ac253d5e4cf0"
+  },
+  "covers/the-sea-of-monsters-riordan-306.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 306,
+    "height": 500,
+    "sha256": "9ef621facc7c750a8f6d185414e2945f013c7710b9e6b88c6b64908b8d09669f"
+  },
+  "covers/the-titans-curse-riordan-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 273,
+    "sha256": "e10be9650c566e11520decdef7ecc79629d792b89fc18056b8e49b6b4fed2f75"
+  },
+  "covers/the-titans-curse-riordan-330.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 330,
+    "height": 500,
+    "sha256": "c146f1f06668ecc2659447b31de2e83a23f4dde9cc4df7ecda4e7d4bb05d2c35"
+  },
+  "covers/sorcery-of-thorns-rogerson-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 274,
+    "sha256": "a21840b233d07f99dae8bc7ddfb86ddda839da8ad592787ccfbfe05f9ea5c4c0"
+  },
+  "covers/sorcery-of-thorns-rogerson-328.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 328,
+    "height": 499,
+    "sha256": "82303b37526984a80da2743eaa65e32ecc601181e887b9bc032214992cf66e41"
+  },
+  "covers/normal-people-rooney-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 277,
+    "sha256": "1829b151294e76ef1688a85784dcabbf6c5469950f0bfcd76219784020f86b2f"
+  },
+  "covers/normal-people-rooney-325.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 325,
+    "height": 500,
+    "sha256": "2be7eb5b2d75fc66ab1770f444600c0a1ca0e9c6753bf785480d8ff05c1d2b20"
+  },
+  "covers/divine-rivals-ross-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 274,
+    "sha256": "7209d638bbc50a7bb6ada93482d8472b9558b95d0386b5a8730216624695ece2"
+  },
+  "covers/divine-rivals-ross-329.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 329,
+    "height": 500,
+    "sha256": "c7aa501dc00d0a78eb883afa8a2cd47b34a58835fa0fdbefec686180f4e8f9ea"
+  },
+  "covers/harry-potter-and-the-sorcerer-s-stone-rowling-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 272,
+    "sha256": "627c0c6eeabdde5c44466060ea5203ae229f41c2009dfa3735b9a84565d78c21"
+  },
+  "covers/harry-potter-and-the-sorcerer-s-stone-rowling-265.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 265,
+    "height": 400,
+    "sha256": "aa675f3aab10028678a70641d296e1218745ff40eab1690c6fe05ebd94a6116e"
+  },
+  "covers/ash-princess-sebastian-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 273,
+    "sha256": "9d4dfd64b8ccbec17679c0b5cd432c0c5a6a69fecaf801bc99c6f55e29ce9afd"
+  },
+  "covers/ash-princess-sebastian-330.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 330,
+    "height": 500,
+    "sha256": "1e3e3a624aef454e8829f61a7c7f68ff5bcb5b48d698f71b84eb3c4ec17050a4"
+  },
+  "covers/manacled-senlinyu-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 296,
+    "sha256": "24f54f44f380fe09d24f984f694db533b646659bef67f2d5f7db03ba06100952"
+  },
+  "covers/manacled-senlinyu-304.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 304,
+    "height": 500,
+    "sha256": "9184201c8fa77f5b7f77a0e5c29ff3f9be63fa0d57e0c2e6ed330ac2c3d9d1c3"
+  },
+  "covers/julius-caesar-shakespeare-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 224,
+    "sha256": "be378d497483cde5d3dc0d0fcb89bf43136327f1b018cf317bcb0c6c9c816758"
+  },
+  "covers/julius-caesar-shakespeare-360.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 360,
+    "height": 448,
+    "sha256": "cc0fa495065aeeea295cd3b8ec3def0c3f869c3cb4b442e225144bec43e4f74e"
+  },
+  "covers/the-wall-of-winnipeg-and-me-zapata-180.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 180,
+    "height": 278,
+    "sha256": "d69303ea706a900051923619c0fb27f716b1b138e4643709af8211ff38f71743"
+  },
+  "covers/the-wall-of-winnipeg-and-me-zapata-324.webp": {
+    "asset": "book-covers",
+    "kind": "cover",
+    "width": 324,
+    "height": 500,
+    "sha256": "a58526edb3a5c7fcc30c9ef71b06340405342413a3d7f24fc5f10d0518aada07"
   }
 }
