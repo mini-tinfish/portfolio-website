@@ -37,7 +37,6 @@ JOBS = {
     "ornaments/botanical-flower2.png":   ([300, 600], 86, True),      # burgundy roses (for Contact)
     "portraits/hero-portrait.jpg":       ([640, 1000], 84, False),
     "ornaments/frame-gilt.png":          ([700, 1100], 86, False),
-    "brand/emblem-tinfish.png":          ([160, 480], 88, True),
     "vignettes/vignette-medieval.png":   ([400, 800], 86, True),
     "vignettes/vignette-2.png":          ([300, 600], 86, True),   # rabbit with trumpet
     "vignettes/vignette-3.png":          ([300, 600], 86, True),   # fox carrying a goose
@@ -220,23 +219,39 @@ def run() -> None:
         tile.save(dest, "WEBP", quality=82, method=6)
         report(dest, tile)
 
-    # Favicons from the emblem (square canvas, fish centred)
-    fish = crop_to_content(clean_copy(Image.open(MASTERS / "brand/emblem-tinfish.png")), pad=0)
+    # Favicons: a plain typographic "EMT" monogram (Almendra Bold, brass on walnut)
+    monogram_icons()
 
-    def square(size: int, bg=None, scale: float = 0.92) -> Image.Image:
-        canvas = Image.new("RGBA", (size, size), bg or (0, 0, 0, 0))
-        fw = round(size * scale)
-        fh = round(fish.height * fw / fish.width)
-        canvas.alpha_composite(fish.resize((fw, fh), Image.LANCZOS),
-                               ((size - fw) // 2, (size - fh) // 2))
-        return canvas
 
-    square(256).save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
-    square(180, bg=(44, 33, 27, 255), scale=0.8).convert("RGB").save(PUBLIC / "apple-touch-icon.png")
-    print("favicon.ico, apple-touch-icon.png -> public/")
+def monogram_icons() -> None:
+    """favicon.ico and apple-touch-icon.png: "EMT" in Almendra Bold, brass on walnut."""
+    from PIL import ImageDraw, ImageFont
+    font_path = ROOT / "src" / "assets" / "fonts" / "almendra-bold-latin.woff2"
+
+    def tile(size: int, border: bool) -> Image.Image:
+        im = Image.new("RGBA", (size, size), (44, 33, 27, 255))
+        draw = ImageDraw.Draw(im)
+        if border:                           # a single brass rule, only where it stays crisp
+            inset = round(size * 0.07)
+            draw.rectangle((inset, inset, size - 1 - inset, size - 1 - inset), outline=(184, 155, 101, 255), width=max(1, size // 40))
+        target = size * (0.74 if border else 0.94)
+        font_size = size
+        font = ImageFont.truetype(str(font_path), font_size)
+        while font.getbbox("EMT")[2] - font.getbbox("EMT")[0] > target:
+            font_size -= 1
+            font = ImageFont.truetype(str(font_path), font_size)
+        l, t, r, b = font.getbbox("EMT")
+        draw.text(((size - (r - l)) / 2 - l, (size - (b - t)) / 2 - t), "EMT", font=font, fill=(212, 188, 138, 255))
+        return im
+
+    big = tile(256, border=False)
+    big.save(PUBLIC / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    tile(180, border=True).convert("RGB").save(PUBLIC / "apple-touch-icon.png")
+    print("favicon.ico, apple-touch-icon.png -> public/ (EMT monogram)")
 
 
 PHOTO_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
+PROTECTED_ALBUM = "originals"   # masters/photos/originals/: kept for the record, never published
 PHOTO_WIDTHS = [600, 1200]
 
 
@@ -269,6 +284,9 @@ def personal_photos() -> None:
     if not root.exists():
         return
     for src in sorted(root.rglob("*")):
+        # Protected originals (e.g. the unredacted NCAE photo) are never processed.
+        if PROTECTED_ALBUM in src.relative_to(root).parts:
+            continue
         if src.suffix.lower() == ".heic":
             print(f"skip (export as JPEG first): {src.relative_to(ROOT)}")
             continue

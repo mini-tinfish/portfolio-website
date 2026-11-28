@@ -14,7 +14,7 @@ export const pages = [
     chapter: 'The Study',
     title: 'Ericka Mae Tyndall — Information Technology & Cybersecurity',
     description:
-      'Ericka Mae Tyndall (mini tinfish), Information Technology student at Augusta University pursuing cybersecurity, governance, risk and compliance.',
+      'Ericka Mae Tyndall, Information Technology student at Augusta University working in cybersecurity, governance, risk and compliance.',
   },
   {
     id: 'about',
@@ -23,7 +23,7 @@ export const pages = [
     chapter: 'Behind the Folio',
     numeral: 'I',
     title: 'About — Ericka Mae Tyndall',
-    description: 'About Ericka Mae Tyndall: education, interests and the story behind the name mini tinfish.',
+    description: 'About Ericka Mae Tyndall: education, honours, coursework, technical skills, and leadership and involvement.',
   },
   {
     id: 'experience',
@@ -32,7 +32,7 @@ export const pages = [
     chapter: 'The Professional Chronicle',
     numeral: 'II',
     title: 'Experience — Ericka Mae Tyndall',
-    description: 'Professional experience, leadership and distinctions of Ericka Mae Tyndall.',
+    description: 'Professional experience, leadership, and competition results of Ericka Mae Tyndall: GRC cyber defense, internships and awards.',
   },
   {
     id: 'projects',

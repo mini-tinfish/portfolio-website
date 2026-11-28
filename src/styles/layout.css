@@ -81,10 +81,10 @@
   position: absolute;
   left: 13%;
   right: 13%;
-  top: 8.6cqw;
+  top: 9.2cqw;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 7.6cqw;
+  font-size: 7.75cqw;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
@@ -93,39 +93,21 @@
 .nameplate__home { color: inherit; text-decoration: none; }
 .nameplate__home:hover { color: var(--ink-red); }
 
-.identity__byline {                  /* signed beneath the name, inside the panel */
+.identity__byline {                  /* the subtitle, beneath the name inside the panel */
   position: absolute;
   left: 13%;
   right: 13%;
-  top: 17cqw;
+  top: 17.7cqw;
   display: flex;
-  align-items: baseline;
   justify-content: center;
-  gap: 2.2cqw;
   white-space: nowrap;
 }
-.identity__alias {
-  font-family: var(--font-script);
-  font-size: 4.3cqw;
-  line-height: 1;
-  color: var(--ink-red);
-}
 .identity__field {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: max(2.35cqw, 0.875rem);
+  font-family: var(--font-display);
+  font-size: max(2.6cqw, 0.9rem);
   line-height: 1.2;
-  color: var(--ink-muted);
-}
-/* The fish swims in from the painting toward the plate */
-.identity__emblem {
-  position: absolute;
-  z-index: 1;
-  right: 93%;
-  bottom: 14%;
-  width: clamp(5.5rem, 3rem + 4vw, 8rem);
-  height: auto;
-  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.55));
+  letter-spacing: 0.02em;
+  color: var(--ink-red);
 }
 
 @media (max-width: 47.99em) {
@@ -137,18 +119,9 @@
   .masthead__scene img { object-position: 18% 30%; }
   .identity { width: 100%; margin: 0; }
   .nameplate__name { left: 12%; right: 12%; font-size: 8.4cqw; top: 11.4cqw; }
-  /* Too small to sign inside the plate: the byline sits beneath it instead */
-  .identity__byline {
-    position: static;
-    flex-wrap: wrap;
-    gap: 0 var(--space-s);
-    margin-top: 0.35rem;
-    white-space: normal;
-    text-align: center;
-  }
-  .identity__alias { font-size: 1.9rem; color: var(--gold); }
-  .identity__field { font-size: 0.95rem; color: var(--ivory-muted); }
-  .identity__emblem { right: 0.25rem; bottom: auto; top: -3.6rem; width: 5.75rem; }
+  /* Too small for two lines inside the plate: the subtitle sits beneath it */
+  .identity__byline { position: static; margin-top: 0.35rem; white-space: normal; text-align: center; }
+  .identity__field { font-size: 1rem; color: var(--ivory-muted); }
 }
 
 /* ---- Navigation: leather book labels on a walnut rail ----------------------
@@ -293,9 +266,18 @@
   line-height: 1.1;
   color: var(--ink);
 }
-.bookplate__emblem { width: 5.25rem; height: auto; margin-block: 0.1rem; }
+.bookplate__monogram {             /* a plain typographic monogram between fine ink rules */
+  margin-block: 0.2rem 0.15rem;
+  padding: 0.05rem 0.9rem 0;
+  border-block: 1px solid rgb(43 31 22 / 0.45);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  color: var(--ink-red);
+}
 .bookplate__name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1.2; color: var(--ink); }
-.bookplate__alias { font-family: var(--font-script); font-size: 1.3rem; line-height: 1.1; color: var(--ink-red); }
 
 .colophon__links {
   display: flex;

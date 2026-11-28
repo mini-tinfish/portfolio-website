@@ -1,0 +1,163 @@
+/* ==========================================================================
+   EXPERIENCE — "The Professional Chronicle": an antique record of work,
+   arranged for scanning. Dates run down a restrained timeline column.
+   ========================================================================== */
+
+.xp-opening {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-l) var(--space-xl);
+  padding: var(--space-xl) var(--page-pad) var(--space-xl);
+}
+.xp-opening__intro { max-width: 62ch; font-size: calc(var(--size-body) * 1.05); }
+.xp-opening .journal-index { margin-top: 0; }
+
+.xp-section { position: relative; padding: var(--space-2xl) var(--page-pad); }
+
+/* ---- Timeline: dates in a column, entries beside a thin brass rule -------- */
+.timeline { --when-w: 9.5rem; position: relative; display: grid; gap: var(--space-xl); }
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0;
+  left: calc(var(--when-w) + var(--space-m) / 2);
+  width: 1px;
+  background: linear-gradient(180deg, var(--rule), var(--rule-faint));
+}
+.record {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--when-w) minmax(0, 1fr);
+  gap: var(--space-m) var(--space-m);
+  align-items: start;
+}
+.record__when {
+  position: relative;
+  padding-top: 0.2rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  line-height: 1.35;
+  color: var(--brass);
+}
+.record__when:empty { min-height: 1rem; }   /* dates not yet confirmed: the mark only */
+.record__when::after {                /* a small brass mark on the rule */
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  right: calc(-1 * var(--space-m) / 2 - 4px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 0 3px var(--surface-page);
+}
+.record__body { position: relative; max-width: 54rem; }
+.record__kind { font-family: var(--font-display); font-size: var(--size-small); color: var(--ivory-muted); }
+.record__title { font-size: var(--size-h3); line-height: 1.25; }
+.record__rank { font-family: var(--font-display); color: var(--gold); }
+.record__org { font-size: var(--size-small); color: var(--color-text-muted); }
+.record__summary { margin-top: var(--space-2xs); max-width: 64ch; }
+.record__duties { margin-top: var(--space-xs); padding-left: 1.1rem; max-width: 66ch; }
+.record__duties li { padding-block: 0.15rem; }
+.record__duties li::marker { color: var(--brass); }
+.record__award { font-family: var(--font-display); font-weight: 700; color: var(--gold); }
+.record__award-detail { font-weight: 400; color: var(--color-text-muted); }
+
+/* The featured GRC role: a ruled ledger sheet with its figures */
+.record--feature { margin-bottom: var(--space-l); }
+.record__sheet {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-m) var(--space-l) var(--space-m) calc(var(--space-l) + 1.5rem);
+  border-top: 3px double rgb(150 52 60 / 0.55);
+}
+.record__sheet::before {              /* twin red margin rules, as in the ledger */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.5rem;
+  width: 5px;
+  border-inline: 1px solid rgb(150 52 60 / 0.55);
+}
+.record__sheet .record__kind,
+.record__sheet .record__org { color: var(--ink-muted); }
+.record__sheet .record__rank { color: var(--ink-red); }
+.record__sheet .record__duties li::marker { color: var(--ink-red); }
+.record__columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 14rem); gap: var(--space-l); align-items: start; }
+.record__tallies { margin: var(--space-xs) 0 0; padding-left: var(--space-m); border-left: 1px solid rgb(92 70 50 / 0.3); }
+.record__tallies div { display: flex; flex-direction: column-reverse; padding-block: 0.45rem; }
+.record__tallies div + div { border-top: 1px solid rgb(92 70 50 / 0.25); }
+.record__tallies dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--ink); }
+.record__tallies dt { font-size: var(--size-caption); line-height: 1.35; color: var(--ink-muted); }
+.record__ribbon {                     /* tucked into the sheet, hanging below its right side */
+  z-index: 0;
+  right: 7%;
+  top: calc(100% - 7rem);
+  width: 2.2rem;
+  filter: drop-shadow(3px 6px 6px rgb(0 0 0 / 0.6));
+}
+
+/* Leadership */
+.record--lead .record__title { font-size: var(--size-h2); }
+.record__sheet--clipped { padding-top: var(--space-l); max-width: 46rem; }
+.record__clip { z-index: 2; top: -1.4rem; right: 2.5rem; width: 4.25rem; transform: rotate(4deg); filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.55)); }
+.record__strengths { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; margin-top: var(--space-xs); }
+.record__strengths li {
+  padding: 0.05rem 0.55rem;
+  font-size: var(--size-caption);
+  color: var(--ink);
+  border: 1px solid rgb(43 31 22 / 0.4);
+}
+.xp-memberships__title { margin: var(--space-xl) 0 var(--space-xs); font-size: var(--size-h3); }
+.xp-memberships { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-s) var(--space-xl); }
+.xp-memberships li { padding-top: var(--space-2xs); border-top: 1px solid var(--rule-faint); }
+.xp-memberships__name { font-family: var(--font-display); font-weight: 700; color: var(--ivory); }
+.xp-memberships__detail { font-weight: 400; color: var(--color-text-muted); }
+.xp-memberships__role { font-size: var(--size-small); color: var(--gold); }
+.xp-memberships__summary { margin-top: 0.15rem; font-size: var(--size-small); color: var(--color-text-muted); }
+
+/* Additional experience: condensed ledger rows */
+.ledger-rows { display: grid; gap: 0; max-width: 64rem; }
+.ledger-rows__row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: var(--space-m);
+  padding-block: var(--space-s);
+  border-bottom: 1px solid var(--rule-faint);
+}
+.ledger-rows__row .record__when::after { display: none; }
+.ledger-rows__title { font-size: 1.15rem; line-height: 1.35; color: var(--ivory); }
+.ledger-rows__org { font-family: var(--font-body); font-weight: 400; font-size: var(--size-small); color: var(--color-text-muted); }
+.ledger-rows__summary { margin-top: 0.15rem; font-size: var(--size-small); color: var(--color-text-muted); max-width: 70ch; }
+
+/* Competitions */
+.xp-competitions__herald { right: var(--page-pad); top: 1.75rem; width: clamp(5.5rem, 4.5rem + 2.5vw, 7.5rem); }
+
+/* ---- Narrow screens ---------------------------------------------------------- */
+@media (max-width: 63.99em) {
+  .record__columns { grid-template-columns: minmax(0, 1fr); }
+  .record__tallies { display: flex; flex-wrap: wrap; gap: 0 var(--space-l); padding-left: 0; border-left: 0; border-top: 1px solid rgb(92 70 50 / 0.3); }
+  .record__tallies div + div { border-top: 0; }
+  .record__tallies div { flex: 1 1 9rem; }
+}
+@media (max-width: 47.99em) {
+  .xp-opening { grid-template-columns: minmax(0, 1fr); }
+  .timeline::before { display: none; }
+  .record, .ledger-rows__row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .record__when { text-align: left; }
+  .record__when::after { display: none; }
+  .record__sheet { padding: var(--space-s) var(--space-s) var(--space-s) calc(var(--space-s) + 1.3rem); }
+  .record__sheet::before { left: 1rem; }
+  /* Give the clip and the rabbit their own space above the text */
+  .record__sheet--clipped { margin-top: 1.4rem; padding-top: 1.6rem; }
+  .record__clip { width: 3.4rem; top: -1.3rem; right: 1rem; }
+  .record__sheet--clipped .record__title { padding-right: 3.2rem; }
+  .xp-competitions { padding-top: calc(var(--space-2xl) + 4rem); }
+  .xp-competitions__herald { top: 1rem; }
+}

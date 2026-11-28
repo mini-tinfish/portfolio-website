@@ -206,29 +206,33 @@
 .toolbook__row dt { font-family: var(--font-display); font-size: var(--size-small); color: var(--ink-red); }
 .toolbook__row dd { margin: 0; }
 
-/* ---- Personal: the mini tinfish story, the fish in the margin -------------- */
-.about-story {
+/* ---- Personal: interests away from the desk, signed, with a pressed flower - */
+.about-personal {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(11rem, 17rem);
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem);
   align-items: start;
   gap: var(--space-xl) clamp(2rem, 1rem + 5vw, 6rem);
   padding: var(--space-2xl) var(--page-pad);
 }
-.about-story__subhead { max-width: 60ch; margin-top: calc(-1 * var(--space-s)); margin-bottom: var(--space-m); font-style: italic; color: var(--color-text-muted); }
-.about-story__paragraph { max-width: 64ch; }
-.about-story__paragraph + .about-story__paragraph { margin-top: var(--space-s); }
-.about-story__margin {               /* stays beside the story while it is read */
-  position: sticky;
-  top: 6rem;
-  display: grid;
-  justify-items: center;
-  gap: 0.4rem;
-  padding-top: var(--space-2xl);
-  text-align: center;
-}
-.about-story__fish { width: min(100%, 11rem); height: auto; transform: rotate(-6deg); filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.55)); }
-.about-story__signature { font-size: 2.4rem; }
-.about-story__quote { font-size: 1.75rem; color: var(--ivory-muted); transform: rotate(-3deg); }
+.pastimes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 var(--space-xl); }
+.pastime { padding-block: 0.7rem; border-bottom: 1px solid var(--rule-faint); }
+.pastime__label { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ivory); }
+.pastime__note { font-size: var(--size-small); color: var(--color-text-muted); }
+.about-personal__more { margin-top: var(--space-s); }
+.about-personal__margin { position: relative; display: grid; justify-items: center; padding-top: var(--space-l); }
+.about-personal__flower { position: static; width: min(100%, 9rem); transform: rotate(-8deg); }
+.about-personal__signature { margin-top: -0.5rem; font-size: 2.5rem; transform: rotate(-4deg); }
+
+/* Leadership & involvement overview */
+.involvement__heading { margin: var(--space-s) 0 var(--space-3xs); font-size: var(--size-h3); }
+.involvement__heading:first-child { margin-top: 0; }
+.society__dates { color: var(--color-text-muted); }
+.memberships li { display: flex; flex-wrap: wrap; gap: 0 var(--space-s); padding-block: 0.45rem; border-bottom: 1px solid var(--rule-faint); }
+.memberships li:last-child { border-bottom: 0; }
+.memberships__name { font-family: var(--font-display); font-weight: 700; color: var(--ivory); }
+.memberships__role { font-size: var(--size-small); color: var(--color-text-muted); }
+.transcript__term { display: inline-block; min-width: 7.5rem; font-family: var(--font-display); color: var(--ink-muted); }
+.about-opening__text-para { max-width: 60ch; margin-top: var(--space-s); }
 
 /* ---- Community: societies, and a photograph resting on lace ---------------- */
 .about-community { padding: var(--space-2xl) var(--page-pad) var(--space-l); }
@@ -263,10 +267,10 @@
   .about-opening,
   .about-academic__grid,
   .about-technical__grid,
-  .about-story,
+  .about-personal,
   .about-community__grid { grid-template-columns: minmax(0, 1fr); }
   .about-opening__keepsake { width: min(78%, 17rem); margin-top: var(--space-s); }
-  .about-story__margin { padding-top: 0; }
+  .about-personal__margin { padding-top: 0; }
   .toolbook { padding-left: calc(var(--space-xs) + 1.6rem); padding-right: var(--space-xs); }
   .toolbook::before { left: 0.95rem; }
   .toolbook__row { grid-template-columns: minmax(0, 1fr); }

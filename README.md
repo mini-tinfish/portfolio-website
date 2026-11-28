@@ -1,6 +1,6 @@
 # portfolio-website
 
-"The Study": the portfolio of Ericka Mae Tyndall (mini tinfish), built with React and Vite and
+"The Study": the portfolio of Ericka Mae Tyndall built with React and Vite and
 pre-rendered to static pages for GitHub Pages.
 
 ```

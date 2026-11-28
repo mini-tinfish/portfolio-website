@@ -2,36 +2,35 @@ import { pages } from '../data/pages.js';
 import { profile } from '../data/profile.js';
 import { courseAreas, coursework, education, skills } from '../data/education.js';
 import { leadership, memberships } from '../data/experience.js';
-import { nameOrigin } from '../data/curiosities.js';
+import { curiosities } from '../data/curiosities.js';
 import { photos } from '../data/photos.js';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
-import { DraftNote } from '../components/content/Text.jsx';
+import { DateRange } from '../components/content/Text.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
 import { MountedPhoto } from '../components/ornament/Ornaments.jsx';
-import emblem160 from '../assets/img/brand/emblem-tinfish-160.webp';
-import emblem480 from '../assets/img/brand/emblem-tinfish-480.webp';
 
 /* The journal's entries, in order (also the "In this chapter" index) */
 const ENTRIES = [
   { id: 'education', label: 'Education' },
   { id: 'interests', label: 'Interests and tools' },
-  { id: 'name-story', label: 'Why “mini tinfish”?' },
-  { id: 'societies', label: 'Societies' },
+  { id: 'personal', label: 'Personal interests' },
+  { id: 'involvement', label: 'Leadership & involvement' },
 ];
 
 /**
- * Behind the Folio: a personal journal, in five entries on alternating
- * materials so academic, technical, personal and community matters read as
- * distinct pages of the same book.
+ * Behind the Folio: a personal journal in five entries on alternating
+ * materials, so academic, technical, personal and community matters read
+ * as distinct pages of the same book.
  *
- *   opening    introduction, an index of the chapter, and a mounted photograph
- *              with a manuscript tucked behind and a fern laid across it  (leather)
- *   academic   the degree on a transcript leaf, the intended MS clipped on a
- *              torn note, and the coursework in an expandable list        (green cloth)
- *   technical  interests, and tools by category on a ruled leaf          (leather)
- *   personal   the whole mini tinfish story, with the fish in the margin  (dark leather)
- *   community  societies and offices, with a photograph resting on lace   (green cloth)
+ *   opening      introduction, an index of the chapter, a mounted photograph
+ *                with a manuscript tucked behind and a fern laid across it   (leather)
+ *   academic     the degree and honours on a transcript leaf, the intended MS
+ *                on a clipped note, coursework in an expandable list          (green cloth)
+ *   technical    interests, and tools by category on a ruled leaf            (leather)
+ *   personal     interests outside technology, signed, with a pressed flower (dark leather)
+ *   involvement  a short overview of leadership and memberships, with a
+ *                photograph resting on lace (details on the Experience page)  (green cloth)
  */
 export default function About() {
   const page = pages.find((entry) => entry.id === 'about');
@@ -40,14 +39,6 @@ export default function About() {
   const courseGroups = courseAreas
     .map((area) => ({ area, courses: coursework.filter((course) => course.area === area) }))
     .filter((group) => group.courses.length > 0);
-  const societies = [
-    ...leadership.map((office) => ({ name: office.organisation, role: office.title })),
-    ...memberships.map((society) => ({
-      name: society.name,
-      role: society.since ? `Member since ${society.since}` : null,
-      note: society.summary,
-    })),
-  ];
 
   return (
     <div className="about">
@@ -55,7 +46,11 @@ export default function About() {
       <div className="about-opening surface-leather">
         <div className="about-opening__text">
           <ChapterHead page={page} />
-          <p className="about-opening__lede drop-cap">{profile.about[0]}</p>
+          {profile.about.map((paragraph, index) => (
+            <p className={index === 0 ? 'about-opening__lede drop-cap' : 'about-opening__text-para'} key={paragraph}>
+              {paragraph}
+            </p>
+          ))}
           <nav className="journal-index paper-sheet" aria-label="In this chapter">
             <p className="journal-index__title">In this chapter</p>
             <ol className="journal-index__list" role="list">
@@ -85,21 +80,22 @@ export default function About() {
             <p className="transcript__minor">Minor in {degree.minor}</p>
             <dl className="transcript__facts">
               <div>
+                <dt>GPA</dt>
+                <dd>{degree.gpa}</dd>
+              </div>
+              <div>
                 <dt>Expected graduation</dt>
                 <dd>{degree.expected}</dd>
               </div>
             </dl>
-            {degree.honours?.length > 0 && (
-              <>
-                <h4 className="transcript__subhead">Honours</h4>
-                <ul className="transcript__honours" role="list">
-                  {degree.honours.map((honour) => (
-                    <li key={honour}>{honour}</li>
-                  ))}
-                </ul>
-                {!degree.honoursConfirmed && <DraftNote>Honours from the previous site, awaiting confirmation.</DraftNote>}
-              </>
-            )}
+            <h4 className="transcript__subhead">Academic honours</h4>
+            <ul className="transcript__honours" role="list">
+              {degree.honours.map((honour) => (
+                <li key={honour.term}>
+                  <span className="transcript__term">{honour.term}</span> {honour.title}
+                </li>
+              ))}
+            </ul>
           </article>
 
           <aside className="looking-ahead" aria-labelledby="ahead-title">
@@ -107,8 +103,8 @@ export default function About() {
             <div className="looking-ahead__note paper">
               <h3 className="looking-ahead__label" id="ahead-title">Looking ahead</h3>
               <p className="looking-ahead__degree">{masters.degree}</p>
-              <p className="looking-ahead__status">{masters.institution} · intended future degree</p>
-              <p className="looking-ahead__words">{profile.about[1]}</p>
+              <p className="looking-ahead__status">{masters.institution}</p>
+              <p className="looking-ahead__words">An intended future degree, to follow the B.S. in Information Technology.</p>
             </div>
           </aside>
         </div>
@@ -130,11 +126,6 @@ export default function About() {
                     <li className="course" key={course.code}>
                       <span className="course__code">{course.code}</span>
                       <span className="course__title">{course.title}</span>
-                      {course.inProgress && (
-                        <span className="course__status">
-                          in progress{course.statusConfirmed === false && ' (status awaiting confirmation)'}
-                        </span>
-                      )}
                     </li>
                   ))}
                 </ul>
@@ -157,9 +148,9 @@ export default function About() {
             </ul>
           </div>
           <div className="toolbook paper-sheet">
-            <h3 className="toolbook__title">Tools</h3>
+            <h3 className="toolbook__title">Tools and technologies</h3>
             <dl className="toolbook__list">
-              {skills.groups.map((group) => (
+              {[...skills.groups, { id: 'practice', ...skills.practice }].map((group) => (
                 <div className="toolbook__row" key={group.id}>
                   <dt>{group.label}</dt>
                   <dd>{group.items.join(' · ')}</dd>
@@ -171,43 +162,64 @@ export default function About() {
       </section>
 
       {/* ------------------------------------------------------ personal */}
-      <section id="name-story" className="about-story surface-leather surface-leather--deep" aria-labelledby="story-title">
-        <div className="about-story__text">
-          <SectionHeader id="story-title" kicker="Personal" title={nameOrigin.title} />
-          <p className="about-story__subhead">{nameOrigin.subhead}</p>
-          {nameOrigin.paragraphs.map((paragraph) => (
-            <p className="about-story__paragraph" key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-        <div className="about-story__margin" aria-hidden="true">
-          <img
-            className="about-story__fish"
-            src={emblem480}
-            srcSet={`${emblem160} 160w, ${emblem480} 480w`}
-            sizes="11rem"
-            width="480"
-            height="224"
-            alt=""
-            loading="lazy"
-          />
-          <p className="handwritten about-story__signature">{profile.alias}</p>
-          <p className="handwritten about-story__quote">…and it felt right to keep it.</p>
-        </div>
-      </section>
-
-      {/* ----------------------------------------------------- community */}
-      <section id="societies" className="about-community surface-cloth" aria-labelledby="societies-title">
-        <SectionHeader id="societies-title" kicker="Community" title="Societies" />
-        <div className="about-community__grid">
-          <ul className="societies" role="list">
-            {societies.map((society) => (
-              <li className="society" key={society.name}>
-                <p className="society__name">{society.name}</p>
-                {society.role && <p className="society__role">{society.role}</p>}
-                {society.note && <p className="society__note">{society.note}</p>}
+      <section id="personal" className="about-personal surface-leather surface-leather--deep" aria-labelledby="personal-title">
+        <div className="about-personal__text">
+          <SectionHeader id="personal-title" kicker="Personal" title="Away from the Desk" />
+          <ul className="pastimes" role="list">
+            {curiosities.map((curio) => (
+              <li className="pastime" key={curio.id}>
+                <p className="pastime__label">{curio.label}</p>
+                <p className="pastime__note">{curio.note}</p>
               </li>
             ))}
           </ul>
+          <p className="about-personal__more">
+            <ChapterLink to="/beyond/">More in the Cabinet of Curiosities</ChapterLink>
+          </p>
+        </div>
+        <div className="about-personal__margin" aria-hidden="true">
+          <Marginalia art="flower" sizes="10rem" className="about-personal__flower" />
+          <p className="handwritten about-personal__signature">{profile.signature}</p>
+        </div>
+      </section>
+
+      {/* --------------------------------------------------- involvement */}
+      <section id="involvement" className="about-community surface-cloth" aria-labelledby="involvement-title">
+        <SectionHeader
+          id="involvement-title"
+          kicker="Community"
+          title="Leadership & Involvement"
+          link={{ to: '/experience/#leadership', label: 'Full details in the Chronicle' }}
+        />
+        <div className="about-community__grid">
+          <div>
+            <h3 className="involvement__heading">Leadership and operational roles</h3>
+            <ul className="societies" role="list">
+              {leadership.map((role) => (
+                <li className="society" key={role.id}>
+                  <p className="society__name">{role.organisation}</p>
+                  <p className="society__role">
+                    {role.title}
+                    {role.start && (
+                      <span className="society__dates"> · <DateRange start={role.start} end={role.end} /></span>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <h3 className="involvement__heading">Memberships</h3>
+            <ul className="memberships" role="list">
+              {memberships.map((membership) => (
+                <li key={membership.id}>
+                  <span className="memberships__name">{membership.name}</span>
+                  <span className="memberships__role">
+                    {membership.role}
+                    {membership.start && <> · since {membership.start.label}</>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="about-community__keepsake">
             <Marginalia art="lace" sizes="24rem" className="about-community__lace" />
             <MountedPhoto photo={photos['gwc-board']} sizes="(max-width: 47.99em) 90vw, 22rem" />

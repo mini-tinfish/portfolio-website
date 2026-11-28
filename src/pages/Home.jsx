@@ -95,7 +95,7 @@ export default function Home() {
             <p className="letter__text" key={paragraph}>{paragraph}</p>
           ))}
           <p className="letter__signoff">
-            <span className="handwritten letter__signature">{profile.alias}</span>
+            <span className="handwritten letter__signature">{profile.signature}</span>
             <Marginalia art="seal" sizes="3.5rem" className="letter__seal" />
           </p>
 

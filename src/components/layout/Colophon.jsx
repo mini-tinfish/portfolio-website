@@ -3,8 +3,6 @@ import { profile } from '../../data/profile.js';
 import { links, resume } from '../../data/links.js';
 import { COPYRIGHT_YEAR, publicUrl } from '../../lib/site.js';
 import { ExternalLink } from '../content/Text.jsx';
-import emblem160 from '../../assets/img/brand/emblem-tinfish-160.webp';
-import emblem480 from '../../assets/img/brand/emblem-tinfish-480.webp';
 
 /** The back of the book: an ex libris bookplate pasted in, and the imprint. */
 export default function Colophon() {
@@ -14,18 +12,8 @@ export default function Colophon() {
       <div className="bookplate paper-sheet">
         <div className="bookplate__inner">
           <p className="bookplate__ex" aria-hidden="true">Ex Libris</p>
-          <img
-            className="bookplate__emblem"
-            src={emblem160}
-            srcSet={`${emblem160} 160w, ${emblem480} 480w`}
-            sizes="6.5rem"
-            width="160"
-            height="75"
-            alt=""
-            loading="lazy"
-          />
+          <p className="bookplate__monogram" aria-hidden="true">{profile.monogram}</p>
           <p className="bookplate__name">{profile.name}</p>
-          <p className="bookplate__alias">{profile.alias}</p>
         </div>
       </div>
 

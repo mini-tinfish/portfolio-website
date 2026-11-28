@@ -12,7 +12,7 @@ import { pageForPath } from '../../data/pages.js';
  * full-width frieze, the navigation labels, the page and the colophon.
  */
 export default function FolioLayout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const page = pageForPath(pathname);
   const mainRef = useRef(null);
   const previousPath = useRef(pathname);
@@ -26,9 +26,11 @@ export default function FolioLayout() {
   useEffect(() => {
     if (previousPath.current === pathname) return;
     previousPath.current = pathname;
-    window.scrollTo(0, 0);
     mainRef.current?.focus({ preventScroll: true });
-  }, [pathname]);
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (target) target.scrollIntoView();   // e.g. /experience/#leadership
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   return (
     <>

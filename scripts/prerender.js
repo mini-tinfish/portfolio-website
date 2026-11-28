@@ -72,3 +72,25 @@ for (const { page, url, file } of targets) {
 
 // The Node bundle is only needed during the build.
 await fs.rm(ssrDir, { recursive: true, force: true });
+
+// Safety check: fail the build if any file listed in scripts/blocked-assets.json
+// (for example the unredacted NCAE photograph) has found its way into dist/.
+const { createHash } = await import('node:crypto');
+const blocked = new Set(JSON.parse(await fs.readFile(path.join(root, 'scripts', 'blocked-assets.json'), 'utf8')).sha256);
+async function walk(dir) {
+  const files = [];
+  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...(await walk(full)));
+    else files.push(full);
+  }
+  return files;
+}
+for (const file of await walk(dist)) {
+  const digest = createHash('sha256').update(await fs.readFile(file)).digest('hex');
+  if (blocked.has(digest)) {
+    console.error(`BLOCKED: ${path.relative(root, file)} must never be published.`);
+    process.exit(1);
+  }
+}
+console.log('checked dist/ against blocked assets: none found');

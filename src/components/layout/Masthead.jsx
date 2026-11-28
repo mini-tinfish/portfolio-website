@@ -5,15 +5,12 @@ import banner1400 from '../../assets/img/banners/banner-illustration-1400.webp';
 import banner1800 from '../../assets/img/banners/banner-illustration-1800.webp';
 import plate800 from '../../assets/img/ornaments/frame-nameplate-800.webp';
 import plate1109 from '../../assets/img/ornaments/frame-nameplate-1109.webp';
-import emblem160 from '../../assets/img/brand/emblem-tinfish-160.webp';
-import emblem480 from '../../assets/img/brand/emblem-tinfish-480.webp';
 
 /**
- * An illustrated scrapbook cover: Ericka's landscape painting with her name
- * set in the cream interior of the gilded nameplate, the alias signed and the
- * subtitle beneath it, and the fish swimming in from the painting. The
- * nameplate keeps its own proportions; the text is sized relative to it
- * (container query units), so it always sits inside the cream panel.
+ * An illustrated scrapbook cover: the landscape painting with Ericka's name
+ * set in the cream interior of the gilded nameplate and her professional
+ * subtitle beneath it. The nameplate keeps its own proportions; text inside
+ * it is sized in container units so it always sits within the cream panel.
  * On the homepage the name is the page's <h1>; elsewhere it links home.
  */
 export default function Masthead({ isHome }) {
@@ -34,15 +31,6 @@ export default function Masthead({ isHome }) {
       </div>
 
       <div className="identity">
-        <img
-          className="identity__emblem"
-          src={emblem480}
-          srcSet={`${emblem160} 160w, ${emblem480} 480w`}
-          sizes="8rem"
-          width="480"
-          height="224"
-          alt=""
-        />
         <div className="nameplate">
           <img
             className="nameplate__frame"
@@ -65,7 +53,6 @@ export default function Masthead({ isHome }) {
           </Name>
         </div>
         <p className="identity__byline">
-          <span className="identity__alias">{profile.alias}</span>
           <span className="identity__field">{profile.field}</span>
         </p>
       </div>

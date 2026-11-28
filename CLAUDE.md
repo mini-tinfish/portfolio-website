@@ -1,6 +1,6 @@
 # Portfolio Website — "The Study"
 
-Personal portfolio of Ericka Mae Tyndall (alias **mini tinfish**), an Information Technology
+Personal portfolio of **Ericka Mae Tyndall**, an Information Technology
 student pursuing cybersecurity. Hosted on GitHub Pages at
 https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-website`).
 
@@ -36,8 +36,17 @@ https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-
 - Never expose confidential workplace information: no internal GRC data, findings, employee
   information, internal system names or workplace screenshots.
 - Present the MS in Information Security Management only as an **intended** future degree.
-- Preserve existing professional content that has not yet been reviewed. Keep the mini tinfish
-  origin story and the hobby details.
+- **Branding (November 2026):** the site identifies Ericka by her full name only. The former
+  alias, fish emblem and name-origin story are retired from the website (kept for the record in
+  `drafts/` and the git tags). Account names, the repository and the base path are unchanged, so
+  links to GitHub and Instagram stay functional; show labels, not handles. Favicon and bookplate
+  use a typographic "EMT" monogram; handwritten sign-offs read "Ericka Mae".
+- **Source of truth:** Ericka's résumé (last edited 10 November 2026; private, never committed or
+  published) plus her written corrections. Keep legitimate portfolio-only projects and activities.
+- **Publishable data only in `src/data/`:** everything there reaches the pre-rendered HTML and the
+  JS bundle. Unconfirmed items, private drafts (e.g. the provisional 2027 internship, Security+
+  status, course statuses, open dates) and review notes live in `drafts/private-content.js`
+  (git-ignored, never imported). Show unconfirmed dates as nothing rather than "to come".
 - Email: add a working `mailto:` only after Ericka confirms the public address.
 
 ## Approved facts (as supplied, November 2026)
@@ -75,7 +84,7 @@ and thoughtful composition, not from generated ornament.
   Pinyon and subtitle beneath, inside the panel on wider screens, below the plate on phones). The
   plate keeps its proportions; text inside it is sized in container units (`cqw`) so it stays in
   the measured clear area (middle 70% of the width, 25–67% of the height). The plate overlaps
-  the frieze slightly. The fish swims in from the painting. About 230px tall on desktop.
+  the frieze slightly. Name and the subtitle only (no alias, no emblem). About 230px tall on desktop.
 - **Navigation:** small leather book labels with one gilt tooling line on a walnut rail; the
   current page is a cream index label inked in oxblood; Résumé an oxblood leather label. Sticky
   from 48em up; static (wrapping) on phones.
@@ -104,9 +113,17 @@ and thoughtful composition, not from generated ornament.
   manuscript behind and a fern across it); Academic on cloth (degree on a transcript leaf, the
   intended MS on a clipped torn note, coursework in a native `<details>` list grouped by area);
   Technical on leather (interests; tools by category on a ruled leaf); Personal on dark leather
-  (the complete mini tinfish story, with the fish, signature and a Pinyon line from her own words
-  in a sticky margin); Community on cloth (offices and memberships; the Girls Who Code board
-  photograph resting on lace), ending with a link to Chapter II.
+  ("Away from the Desk": pastimes with her notes, signed "Ericka Mae" beside a pressed flower);
+  Leadership & Involvement on cloth (a short overview of roles and memberships, linking to the
+  Experience page; the Girls Who Code board photograph resting on lace).
+- **Experience ("The Professional Chronicle"):** opening and index; Cybersecurity & Technical
+  Experience on cloth (the GRC role as a ruled ledger sheet with duties, its three figures and the
+  ribbon and key; the internship as a plain entry); Additional Experience as condensed rows on
+  leather; Leadership & Operational Experience on cloth (Girls Who Code first, the recruitment
+  logistics role as a clipped working sheet, then memberships); Competitions & Distinctions on
+  dark leather (rabbit herald). Dates run in a restrained timeline column. Never imply
+  independent ownership of enterprise security or compliance programmes; competition work was in
+  simulated environments.
 - **Photographs:** use only clean copies in `src/assets/img/photos/`. Personal photographs go in
   `masters/photos/<album>/` (e.g. `study-abroad/`; git-ignored, back them up like other masters);
   `tools/optimize_images.py` writes `src/assets/img/photos/<album>/<name>-600|1200.webp`, upright,
@@ -158,7 +175,7 @@ and thoughtful composition, not from generated ornament.
     welcome heading (36–48px), section headings (26–32px), ledger figures.
   - **Almendra** (400): navigation (18px), small labels, buttons.
   - **Alegreya**: all reading text (17–19px, line height 1.7) and professional detail (16–17px).
-  - **Pinyon Script**: the alias and handwritten notes. Never professional facts.
+  - **Pinyon Script**: handwritten notes and the "Ericka Mae" sign-off. Never professional facts.
   - **UnifrakturMaguntia**: "Ex Libris" only.
   - Avoid small caps, wide letter-spacing, long italic passages and centred paragraphs.
   - Retired: Almendra Display (too thin; tag `scrapbook-v1`); IM Fell English and EB Garamond
@@ -226,9 +243,16 @@ and `homepage-approved` (the approved homepage, before the About page).
 
 ## Deployment (not yet changed — needs Ericka's approval)
 
-**Blocker before any deployment of this branch:** `public/images/ncae2026_postComp.jpg` (used by
-`public/legacy.html`) is copied into `dist/` and would republish the credentials. Replace it with
-the redacted copy or remove it (and the legacy carousel slide) first, as Ericka decides.
+**Before any deployment of this branch:**
+- NCAE photograph: done on this branch. `public/images/ncae2026_postComp.jpg` is now the redacted
+  copy; the original is only in `masters/photos/originals/` (git-ignored, excluded from the photo
+  pipeline) and the external backup. `scripts/prerender.js` fails the build if any file whose
+  SHA-256 is listed in `scripts/blocked-assets.json` reaches `dist/`. The already-public original
+  (live site, `main`, history) still needs Ericka's decision.
+- `public/resume_ericka.pdf` is outdated and contains a phone number: replace with the approved
+  public-safe résumé.
+- The preserved old site (`public/legacy.html`, `archive.html`, `styles.css`, `main.js`,
+  `images/`) still carries the retired branding: decide whether to drop it before publishing.
 
 GitHub Pages currently serves `main` as plain files. The React site must be **built**, so going
 live will need either a GitHub Actions workflow that builds and deploys `dist/` (recommended;

@@ -1,0 +1,4 @@
+{
+  "note": "SHA-256 fingerprints of files that must never be published (e.g. the unredacted NCAE photo). The build fails if any appears in dist/.",
+  "sha256": ["4b4f48f497594de05d860d73b76a8d187e90fe0c6ebef9e3c0fea8a390aa37c1"]
+}

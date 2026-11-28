@@ -9,7 +9,7 @@ export default function Contact() {
       <ul className="chapter__list" role="list">
         {links.map((link) => (
           <li key={link.id}>
-            <strong>{link.label}</strong> · <ExternalLink href={link.href}>{link.handle}</ExternalLink>
+            <ExternalLink href={link.href}>{link.label}</ExternalLink>
           </li>
         ))}
       </ul>
