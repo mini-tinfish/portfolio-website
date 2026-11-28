@@ -32,6 +32,37 @@ export function Corners({ className }) {
 }
 
 /**
+ * A personal photograph in a brass-cornered mount, with its caption beneath
+ * (the caption is never tilted with the mount). `photo` is an entry from
+ * src/data/photos.js; `sizes` is the rendered width of the mount.
+ */
+export function MountedPhoto({ photo, sizes = '20rem', className }) {
+  return (
+    <figure className={cx('photo', `photo--${photo.shape}`, className)}>
+      <div className="mount">
+        <div className="mount__photo">
+          <img
+            src={photo.files[0][0]}
+            srcSet={photo.files.map(([file, w]) => `${file} ${w}w`).join(', ')}
+            sizes={sizes}
+            width={photo.width}
+            height={photo.height}
+            alt={photo.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <figcaption className="photo__caption">
+        <span className="photo__title">{photo.title}</span>
+        {photo.date && <span className="photo__date"> · {photo.date}</span>}
+        {photo.caption && <span className="photo__text">{photo.caption}</span>}
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
  * A photograph mounted on dark board with the supplied brass photo corners.
  * Until a real image exists, a plain placeholder says what belongs there.
  */

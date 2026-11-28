@@ -26,8 +26,8 @@ const WORK_DECORATIONS = {
  *             old manuscript, the résumé / GitHub / LinkedIn links; the
  *             welcome letter, signed and sealed; the accomplishments ledger
  *             with the dragon on top and the ribbon and key hanging below
- *   wall      Selected Works: photographs in brass-cornered mounts on the
- *             wallpapered wall, one resting on lace, one under a fern
+ *   cloth     Selected Works: photographs in brass-cornered mounts on dark
+ *             green book cloth, one resting on lace, one under a fern
  *   leather   Awards (heralded by the rabbit) and Curiosities (specimen
  *             labels, with the fox walking along the frieze)
  */
@@ -119,8 +119,8 @@ export default function Home() {
       </div>
 
       {/* -------------------------------------------------------- works */}
-      <section className="works surface-wall" aria-labelledby="works-title">
-        <SectionHeader id="works-title" kicker="Chapter III" title="Selected Works" />
+      <section className="works surface-cloth" aria-labelledby="works-title">
+        <SectionHeader id="works-title" title="Selected Works" />
         <ol className="works__list" role="list">
           {featuredProjects.map((project, index) => (
             <WorkEntry key={project.id} project={project} index={index} decoration={WORK_DECORATIONS[index]} />
@@ -135,7 +135,7 @@ export default function Home() {
       <div className="pair surface-leather surface-leather--deep">
         <section className="awards" aria-labelledby="awards-title">
           <Marginalia art="rabbit" sizes="8rem" className="awards__herald" />
-          <SectionHeader id="awards-title" kicker="Chapter II" title="Awards" />
+          <SectionHeader id="awards-title" title="Awards" />
           <ul className="awards__list" role="list">
             {distinctions.map((distinction) => (
               <AwardEntry key={distinction.id} distinction={distinction} />
@@ -146,7 +146,6 @@ export default function Home() {
         <section className="curios" aria-labelledby="curios-title">
           <SectionHeader
             id="curios-title"
-            kicker="Chapter IV"
             title="Curiosities"
             link={{ to: '/beyond/', label: 'Beyond the Desk' }}
           />

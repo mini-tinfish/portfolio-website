@@ -34,8 +34,22 @@ export const coursework = [
   { code: 'QUAN 3600', title: 'Fundamentals of Analytics for Business', area: 'Data', summary: 'Applied analytics using data to support business decision-making — statistical methods, visualization, and interpretation.' },
 ];
 
-/* Skills and interests, as listed on the previous site (awaiting review). */
+/* Order in which coursework areas are listed */
+export const courseAreas = ['Security', 'Systems', 'Development', 'Web', 'Data', 'Business', 'Policy'];
+
+/*
+ * Skills and interests. Every tool comes from the previous site's "tech stack",
+ * except Excel, VBA and PowerPoint, which come from the approved description of
+ * the GRC role (reporting automation). The grouping is editorial only.
+ */
 export const skills = {
-  stack: ['Python', 'C#', 'Rust', 'HTML/CSS', 'JavaScript', 'Bash', 'PowerShell', 'Kali Linux', 'Ubuntu', 'Wireshark', 'Nmap', 'Splunk', 'Git', 'VS Code'],
   interests: ['Governance, Risk & Compliance', 'Network Security', 'Threat Analysis', 'Security Operations', 'Automation', 'Web Development', 'CTF Challenges'],
+  groups: [
+    { id: 'programming', label: 'Programming and the web', items: ['Python', 'C#', 'Rust', 'JavaScript', 'HTML/CSS'] },
+    { id: 'scripting', label: 'Scripting and shells', items: ['Bash', 'PowerShell'] },
+    { id: 'systems', label: 'Operating systems', items: ['Kali Linux', 'Ubuntu'] },
+    { id: 'security', label: 'Security and monitoring', items: ['Wireshark', 'Nmap', 'Splunk'] },
+    { id: 'reporting', label: 'Reporting and automation', items: ['Excel', 'VBA', 'PowerPoint'] },
+    { id: 'tools', label: 'Development tools', items: ['Git', 'VS Code'] },
+  ],
 };

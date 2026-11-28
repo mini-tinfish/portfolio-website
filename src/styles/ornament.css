@@ -59,12 +59,13 @@
 }
 .paper--small { --paper-edge: 9px; }
 
-/* ---- Paper sheet: clean-cut paper (the centre of the same parchment, with
-   no torn edge), for ledger leaves, labels and the bookplate. Used so the
-   torn scrap is not repeated on every surface.                            */
+/* ---- Paper sheet: clean-cut paper (the centre of the same parchment,
+   mirrored into a seamless tile), for ledger leaves, labels and the
+   bookplate, at any size or shape. Used so the torn scrap is not repeated
+   on every surface.                                                        */
 .paper-sheet {
   color: var(--ink);
-  background: var(--paper) var(--img-paper) center / max(200%, 640px) auto no-repeat;
+  background: var(--paper) var(--img-paper-tile) center / 520px auto repeat;
   box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 14px 22px -12px rgb(0 0 0 / 0.8);
 }
 .paper-sheet :where(h1, h2, h3, h4) { color: var(--ink); }
@@ -197,6 +198,17 @@
 .link-arrow:hover { text-decoration: underline; text-decoration-color: var(--rule); }
 .link-arrow__mark { display: inline-block; transition: transform var(--dur-medium) var(--ease-out); }
 .link-arrow:hover .link-arrow__mark { transform: translateX(3px); }
+
+/* ---- Drop cap: a plain two-line initial in Almendra ------------------------ */
+.drop-cap::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.5em;
+  line-height: 0.82;
+  color: var(--gold);
+}
 
 /* ---- Handwritten note (Pinyon Script): never for facts -------------------- */
 .handwritten {

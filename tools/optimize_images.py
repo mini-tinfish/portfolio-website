@@ -14,7 +14,7 @@ Re-run it whenever you replace or add a master image.
 """
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps, ImageStat
 
 ROOT = Path(__file__).resolve().parent.parent
 MASTERS = ROOT / "masters"
@@ -52,6 +52,15 @@ JOBS = {
 # Deckle-edged parchment, trimmed flush to its torn edge so CSS border-image
 # can slice the edges off and stretch only the paper in between.
 PAPER = "textures/paper-scrap.png"
+
+# Photographs from the previous site (public/images/, already published) that
+# the new pages use. Clean copies, metadata stripped, go to src/assets/img/photos/.
+# Not used: ncae2026_postComp.jpg (a whiteboard in it shows credentials).
+LEGACY = ROOT / "public" / "images"
+PHOTOS = {
+    "band2025_performance.jpg": ("wind-ensemble", [600, 1000], 82),
+    "gwc2025_execBoard.jpg":    ("gwc-board", [600, 1000], 82),
+}
 
 # The botanical wallpaper repeats every ~722.4 x 430.3 px (measured by
 # self-similarity). One repeat is cut out so CSS can tile it without seams.
@@ -124,6 +133,21 @@ def run() -> None:
         out.save(dest, "WEBP", quality=82, method=6)
         report(dest, out)
 
+        # Clean-cut paper of any shape: the centre of the same sheet (no torn
+        # edge), mirrored 2×2 so it repeats without seams.
+        W, H = paper.size
+        middle = paper.crop((int(W * 0.2), int(H * 0.2), int(W * 0.8), int(H * 0.8))).convert("RGB")
+        mw, mh = middle.size
+        tile = Image.new("RGB", (mw * 2, mh * 2))
+        tile.paste(middle, (0, 0))
+        tile.paste(ImageOps.mirror(middle), (mw, 0))
+        tile.paste(ImageOps.flip(middle), (0, mh))
+        tile.paste(ImageOps.flip(ImageOps.mirror(middle)), (mw, mh))
+        tile = tile.resize((800, round(tile.height * 800 / tile.width)), Image.LANCZOS)
+        dest = dest_for(PAPER, "paper-sheet-tile.webp")
+        tile.save(dest, "WEBP", quality=80, method=6)
+        report(dest, tile)
+
     # Frieze tile from the ornament rule: trimmed tight to the artwork so that
     # repeated copies join edge to edge.
     rel = "ornaments/ornament-rule.png"
@@ -134,6 +158,41 @@ def run() -> None:
         dest = dest_for(rel, "ornament-rule-tile.webp")
         rule.save(dest, "WEBP", lossless=True, method=6)
         report(dest, rule)
+
+        # The centrepiece alone, for the small ornament beneath section headings:
+        # the two mirrored scrolls where they meet, cut at the sparsest columns of
+        # the engraving (so no flourish is sliced through), at a larger scale.
+        art = alpha_mask(crop_to_content(clean_copy(Image.open(MASTERS / rel)), pad=0))
+        a = art.getchannel("A")
+        w, h = art.size
+        col = [ImageStat.Stat(a.crop((x, 0, x + 1, h))).sum[0] for x in range(w)]
+
+        def sparsest(lo, hi):
+            return min(range(int(w * lo), int(w * hi)), key=lambda x: col[x])
+
+        left, right = sparsest(0.22, 0.30), sparsest(0.70, 0.78)
+        centre = crop_to_content(art.crop((left, 0, right, h)), pad=2)
+        out_h = 120
+        centre = centre.resize((round(centre.width * out_h / centre.height), out_h), Image.LANCZOS)
+        dest = dest_for(rel, "ornament-rule-centre.webp")
+        centre.save(dest, "WEBP", lossless=True, method=6)
+        report(dest, centre)
+
+    # Photographs from the previous site
+    for name, (slug, widths, quality) in PHOTOS.items():
+        src = LEGACY / name
+        if not src.exists():
+            print(f"skip (missing): {name}")
+            continue
+        print(f"public/images/{name}")
+        photo = clean_copy(ImageOps.exif_transpose(Image.open(src)))
+        for w in widths:
+            w = min(w, photo.width)
+            out = photo.resize((w, round(photo.height * w / photo.width)), Image.LANCZOS)
+            dest = OUT / "photos" / f"{slug}-{w}.webp"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            out.save(dest, "WEBP", quality=quality, method=6)
+            report(dest, out)
 
     # Corner ornament: black line art -> alpha-only mask, trimmed flush to the
     # artwork so it sits exactly in a corner. Drawn as a bottom-left corner;

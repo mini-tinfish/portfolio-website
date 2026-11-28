@@ -57,8 +57,24 @@ because they contain Canva export metadata. Verified backups are kept outside th
 | `vignettes/vignette-2.png` | Rabbit blowing a trumpet (manuscript drollery) | Heralding the awards | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
 | `vignettes/vignette-3.png` | Fox carrying a goose (manuscript drollery) | Lower margin, by the curiosities | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
 
-The photographs in `public/images/` come from the previous site and will be reviewed and
-optimised in the Beyond the Desk phase.
+Two further derivatives are cut from supplied masters: `ornament-rule-centre.webp` (the
+centrepiece of the engraved divider, used beneath headings) and `paper-sheet-tile.webp` (the clean
+centre of the parchment, mirrored into a seamless tile for clean-cut paper). They share their
+master's licence.
+
+### Photographs from the previous site
+
+The photographs in `public/images/` come from Ericka's previous site (already published). None
+contains location data. Clean, metadata-free copies of those used on the new pages are made into
+`src/assets/img/photos/` by `tools/optimize_images.py`.
+
+| Photograph | Used on | Rights |
+|---|---|---|
+| `band2025_performance.jpg` (Wind Ensemble performance, Fall 2025) | About | **⚠ To confirm:** photographer credit; other people appear, so confirm they are happy to be shown. |
+| `gwc2025_execBoard.jpg` (Girls Who Code executive board, Fall 2025) | About | **⚠ To confirm:** photographer credit; consent of the other board members. |
+| `ncae2026_postComp.jpg` | **Not used:** the whiteboard behind the team shows credentials. It is still published on the live site through the old gallery and should be removed or cropped there. | — |
+
+The remaining photographs will be reviewed and optimised in the Beyond the Desk phase.
 
 ## Software
 

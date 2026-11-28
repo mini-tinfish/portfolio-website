@@ -79,22 +79,38 @@ and thoughtful composition, not from generated ornament.
 - **Navigation:** small leather book labels with one gilt tooling line on a walnut rail; the
   current page is a cream index label inked in oxblood; Résumé an oxblood leather label. Sticky
   from 48em up; static (wrapping) on phones.
-- **Section headings:** an optional "Chapter III" kicker, the Almendra Bold title, and one piece
-  of the supplied engraved divider beneath (not a plain rule). Section links sit in the heading
-  row or at the end of a section.
-- **Materials** vary by section rather than repeating one surface: leather (album board, at
-  cover size; it is not a seamless tile), the darkened botanical wallpaper as a wall behind
-  photographs, walnut for the frame and rails, and several papers. The torn parchment
-  (`.paper`, border-image) is used **once** on the homepage (the at-a-glance note); elsewhere use
-  clean-cut paper (`.paper-sheet`: the parchment's centre) for ledger leaves, labels and plates.
-- **Home ("The Study"):** an opening spread on leather. Left: portrait in the oval frame with a
-  pressed flower behind; the at-a-glance note held by the brass clip over the tucked-in
-  manuscript; Résumé/GitHub/LinkedIn. Right: the welcome letter (signed and sealed) and the
-  accomplishments ledger leaf, with the dragon on top and the ribbon and key hanging below its
-  right side. Then Selected Works on the wallpapered wall: mounts with brass photo corners, one
-  resting on lace, one under the fern. Then, on leather, Awards (the rabbit) beside Curiosities
-  (specimen labels, the fox walking along the frieze). Interests, tools, societies, the full name
-  story and hobby anecdotes live on their own pages.
+- **Section headings:** an optional kicker, the Almendra Bold title, and the centrepiece of the
+  supplied engraved divider beneath (`--img-frieze-centre`, about 1.65rem tall so its detail
+  survives; never the full strip squeezed small). No chapter numbers on the homepage; inner pages
+  may use "Chapter II" kickers or category kickers (Academic, Technical, Personal, Community).
+  Section links sit in the heading row or at the end of a section.
+- **Materials** vary by section rather than repeating one surface: softened leather (album board,
+  at cover size; it is not a seamless tile), dark green book cloth (`.surface-cloth`: green over a
+  faint leather grain), walnut for the frame and rails, and several papers. The botanical
+  wallpaper stays outside the folio. The torn parchment (`.paper`, border-image) is used at most
+  once per page; elsewhere use clean-cut paper (`.paper-sheet`: a seamless tile mirrored from the
+  parchment's centre) for ledger leaves, labels, index cards and plates.
+- **Home ("The Study") — approved, November 2026 (tag `homepage-approved`):** an opening
+  spread on leather. Left: portrait in the oval frame with a pressed flower behind; the
+  at-a-glance note held by the brass clip over the tucked-in manuscript; Résumé/GitHub/LinkedIn.
+  Right: the welcome letter (signed and sealed) and the accomplishments ledger leaf, with the
+  dragon on top and the ribbon and key hanging below its right side. Then Selected Works on green
+  cloth: mounts with brass photo corners, one resting on lace, one under the fern (screenshot
+  placeholders until Ericka supplies them). Then, on leather, Awards (the rabbit) beside
+  Curiosities (specimen labels, the fox walking along the frieze). Only small refinements from
+  here on.
+- **About ("Behind the Folio"):** a personal journal in five entries on alternating materials:
+  opening (introduction, an "In this chapter" index card, the Wind Ensemble photograph with a
+  manuscript behind and a fern across it); Academic on cloth (degree on a transcript leaf, the
+  intended MS on a clipped torn note, coursework in a native `<details>` list grouped by area);
+  Technical on leather (interests; tools by category on a ruled leaf); Personal on dark leather
+  (the complete mini tinfish story, with the fish, signature and a Pinyon line from her own words
+  in a sticky margin); Community on cloth (offices and memberships; the Girls Who Code board
+  photograph resting on lace), ending with a link to Chapter II.
+- **Photographs:** use only clean copies in `src/assets/img/photos/` (made by the script from
+  `public/images/` or `masters/`). Never use `ncae2026_postComp.jpg` as it stands (a whiteboard
+  shows credentials). Captions and alt text come from the data, never guessed; do not identify
+  people in group photographs.
 - **Layering rules:** decorative layers (artwork, ribbon, clip, lace, botanicals) may overlap
   mounts, papers and section edges, but must never cover essential text or links at any width.
   Check with a browser probe (elementsFromPoint over text-line rectangles, full-page viewport)
@@ -163,9 +179,10 @@ src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia 
                            ribbon, clip, lace, manuscript)
 src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader), Ledger,
                            Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text
-src/pages/                 Home (complete), ChapterStub + About/Experience/Projects/Beyond/Contact
-                           (in preparation), NotFound
-src/styles/                tokens · base · ornament · layout · home · pages (index.css imports all)
+src/pages/                 Home and About (complete), ChapterStub + Experience/Projects/Beyond/
+                           Contact (in preparation), NotFound
+src/data/photos.js         photographs in use (clean derivatives + captions from the gallery data)
+src/styles/                tokens · base · ornament · layout · home · about · pages (index.css imports all)
 src/assets/fonts/          woff2 + OFL licences
 src/assets/img/<group>/    metadata-free derivatives (banners, brand, ornaments, portraits,
                            textures, vignettes)
@@ -176,8 +193,9 @@ tools/specimen/            local typography specimen (not published)
 ```
 
 Git checkpoints (local tags): `phase1-static-prototype` (plain HTML prototype),
-`react-folio-v1` (first React homepage, with the retired fonts and generated ornaments) and
-`scrapbook-v1` (first scrapbook homepage, with Almendra Display and the torn-paper masthead label).
+`react-folio-v1` (first React homepage, with the retired fonts and generated ornaments),
+`scrapbook-v1` (first scrapbook homepage, with Almendra Display and the torn-paper masthead label)
+and `homepage-approved` (the approved homepage, before the About page).
 
 ## Technical requirements
 

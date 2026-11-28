@@ -214,7 +214,7 @@
 
 .tabs__item .tabs__tab[aria-current="page"] {   /* a cream index label, inked */
   color: var(--ink);
-  background: var(--paper) var(--img-paper) center / 600px auto no-repeat;
+  background: var(--paper) var(--img-paper-tile) center / 520px auto repeat;
   border-color: rgb(43 31 22 / 0.6);
 }
 .tabs__tab[aria-current="page"]::after { border-color: rgb(107 42 49 / 0.55); }
@@ -249,15 +249,15 @@
   line-height: 1.15;
   color: var(--gold);
 }
-.chapter-head::after {               /* a piece of the supplied engraved divider */
+.chapter-head::after {               /* the centrepiece of the supplied engraved divider */
   content: "";
   display: block;
-  width: min(100%, 15rem);
-  height: 1.2rem;
+  width: calc(1.9rem * 621 / 120);
+  height: 1.9rem;
   margin-top: var(--space-xs);
   background-color: var(--brass);
-  -webkit-mask: var(--img-frieze) left center / auto 100% no-repeat;
-          mask: var(--img-frieze) left center / auto 100% no-repeat;
+  -webkit-mask: var(--img-frieze-centre) center / 100% 100% no-repeat;
+          mask: var(--img-frieze-centre) center / 100% 100% no-repeat;
 }
 
 /* ---- Colophon: an ex libris bookplate and the imprint ------------------------ */
@@ -266,36 +266,36 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-m) var(--space-xl);
-  padding: var(--space-l) clamp(2.5rem, -0.5rem + 8vw, 9rem) clamp(2.25rem, 1rem + 3vw, 3.5rem);
+  gap: var(--space-s) var(--space-xl);
+  padding: var(--space-m) clamp(2.5rem, -0.5rem + 8vw, 9rem) clamp(1.75rem, 1rem + 2vw, 2.5rem);
   background-color: var(--ebony-deep);
   background-image: linear-gradient(rgb(18 15 12 / 0.88), rgb(18 15 12 / 0.94)), var(--img-walnut);
   background-size: auto, 700px;
   color: var(--ivory-muted);
 }
 .bookplate {                         /* a printed bookplate, pasted in */
-  width: 14rem;
-  padding: 0.55rem;
+  width: 12rem;
+  padding: 0.45rem;
   text-align: center;
   transform: rotate(-1deg);
 }
 .bookplate__inner {                  /* the printed border, in ink */
   display: grid;
   justify-items: center;
-  padding: 0.6rem 0.75rem 0.55rem;
+  padding: 0.45rem 0.6rem 0.4rem;
   border: 1px solid rgb(43 31 22 / 0.6);
   outline: 1px solid rgb(43 31 22 / 0.35);
   outline-offset: -4px;
 }
 .bookplate__ex {
   font-family: var(--font-blackletter);
-  font-size: 1.85rem;
+  font-size: 1.6rem;
   line-height: 1.1;
   color: var(--ink);
 }
-.bookplate__emblem { width: 6.5rem; height: auto; margin-block: 0.15rem 0.2rem; }
-.bookplate__name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1.2; color: var(--ink); }
-.bookplate__alias { font-family: var(--font-script); font-size: 1.45rem; line-height: 1.15; color: var(--ink-red); }
+.bookplate__emblem { width: 5.25rem; height: auto; margin-block: 0.1rem; }
+.bookplate__name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; line-height: 1.2; color: var(--ink); }
+.bookplate__alias { font-family: var(--font-script); font-size: 1.3rem; line-height: 1.1; color: var(--ink-red); }
 
 .colophon__links {
   display: flex;
