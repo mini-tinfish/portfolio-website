@@ -192,6 +192,14 @@ and thoughtful composition, not from generated ornament.
   `scripts/approved-assets.json` (currently preview; publishers' artwork, rights to confirm).
   Natural-language search and visitor recommendations are not built: see
   `docs/future-integrations.md`.
+- **Correspondence (Contact)** (`src/pages/Contact.jsx`, data in `src/data/correspondence.js`): a
+  writing desk on dark walnut. Left: the title, then Ericka's letter on the torn parchment
+  (Alegreya; "Ericka Mae" in Pinyon with the wax seal; a manuscript tucked behind; the burgundy
+  roses across its lower corner). Right: a small green cloth address book: "Where to Reach Me" on
+  a ruled leaf under the brass clip (LinkedIn first, GitHub), "Open to Connecting" (topics, not an
+  availability notice), and the Instagram accounts apart under "Elsewhere". Email appears only when
+  `profile.email` is set; the résumé only when `resume.publicSafe` is true. No contact form (see
+  `docs/future-integrations.md`).
 - **Layering rules:** decorative layers (artwork, ribbon, clip, lace, botanicals) may overlap
   mounts, papers and section edges, but must never cover essential text or links at any width.
   Check with a browser probe (elementsFromPoint over text-line rectangles, full-page viewport)
@@ -264,10 +272,11 @@ src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader),
                            Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text,
                            Works (ScreenshotMount, Materials, ProjectLinks), Catalogue,
                            Album (PhotoAlbum: mounted photos + <dialog> viewer)
-src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond, Library (complete);
-                           ChapterStub + Contact (in preparation); NotFound
+src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond, Library, Contact;
+                           ChapterStub (unused placeholder); NotFound
 src/styles/                tokens · base · ornament · layout · home · about · experience · works ·
-                           cabinet · library (+ generated library-books) · pages (index.css imports all)
+                           cabinet · library (+ generated library-books) · correspondence · pages
+                           (index.css imports all)
 src/assets/fonts/          woff2 + OFL licences
 src/assets/img/<group>/    metadata-free derivatives (banners, ornaments, portraits, photos,
                            projects, textures, vignettes)
@@ -309,7 +318,9 @@ and `homepage-approved` (the approved homepage, before the About page).
   SHA-256 is listed in `scripts/blocked-assets.json` reaches `dist/`. The already-public original
   (live site, `main`, history) still needs Ericka's decision.
 - `public/resume_ericka.pdf` is outdated and contains a phone number: replace with the approved
-  public-safe résumé.
+  public-safe résumé, then set `resume.publicSafe` in `src/data/links.js`. (The navigation, the
+  homepage and the colophon still link the current file.)
+- Public email address: none until Ericka approves one (`profile.email`).
 - The preserved old site (`public/legacy.html`, `archive.html`, `styles.css`, `main.js`,
   `images/`) still carries the retired branding: decide whether to drop it before publishing.
 - Book covers ("book-covers", Open Library) are `preview`: confirm the artwork rights first.

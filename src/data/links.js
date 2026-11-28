@@ -10,5 +10,8 @@ export const links = [
 export const resume = {
   file: 'resume_ericka.pdf', // in public/, so its URL stays the same as before
   label: 'Résumé',
+  // false until the public-safe résumé replaces the current file (which contains a phone
+  // number). The Contact page lists the résumé only when this is true.
+  publicSafe: false,
 };
 
