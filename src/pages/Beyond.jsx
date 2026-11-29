@@ -3,12 +3,13 @@ import { profile } from '../data/profile.js';
 import { cabinetContents, cabinetIntro, campus, littleCuriosities, music, pursuits, reading, travels } from '../data/cabinet.js';
 import { albumById, albumPhotos, albums, photos } from '../data/photos.js';
 import { caseStudyPath, projects } from '../data/projects.js';
-import { books as libraryBooks } from '../data/library.js';
+import { books as libraryBooks, ledger as libraryLedger, readingNow } from '../data/library.js';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
 import { AlbumSet, PhotoAlbum } from '../components/content/Album.jsx';
 import { MountedPhoto } from '../components/ornament/Ornaments.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
+import { Ambience } from '../components/ornament/Ambience.jsx';
 
 const ENTRIES = cabinetContents;
 
@@ -24,10 +25,12 @@ const ENTRIES = cabinetContents;
  *              a manuscript tucked behind and a fern pressed between; the
  *              study-abroad album beneath, once photographs are cleared
  *   reading    a reading record (ruled paper, the ribbon and key as its
- *              bookmark) set beside
+ *              bookmark) and a catalogue card inviting you into the Personal
+ *              Library, with a few real covers from the reading table;
+ *              set beside
  *   music      the Wind Ensemble photograph and a short musical journal
  *   pursuits   three notes of different kinds: a recipe card with a pressed
- *              flower, a note resting on lace, a plain paragraph
+ *              flower, a small note trimmed with lace, a plain paragraph
  *   hackathons three albums laid differently: VandyHacks XII at staggered
  *              heights, SwampHacks XII on lace, the Girls Who Code mini
  *              hackathon as a single photograph; each links
@@ -47,6 +50,8 @@ export default function Beyond() {
   const projectFor = (album) => projects.find((project) => project.id === album.project);
   const campusPhotos = campus.albums.flatMap(albumPhotos).filter((photo) => !campus.exclude.includes(photo.id));
   const musicPhoto = photos[music.photo];
+  // a few real covers from the reading table for the library's card (cleared covers only)
+  const tableCovers = readingNow.filter((book) => book.coverImage).slice(0, 5);
   const bookList = (title, books) =>
     books.length > 0 && (
       <div className="reading__list">
@@ -64,7 +69,8 @@ export default function Beyond() {
     );
 
   return (
-    <div className="cabinet surface-leather surface-leather--deep">
+    <div className="cabinet surface-leather surface-leather--deep ambient-host">
+      <Ambience dust="cabinet" light="window" />
       {/* ------------------------------------------------------- opening */}
       <div className="cabinet__opening">
         <div className="cabinet__title">
@@ -137,7 +143,10 @@ export default function Beyond() {
           photos={travelPhotos}
           className="album-set--travel"
           sizes={(index) => (index === 0 ? '(max-width: 47.99em) 92vw, 40rem' : '(max-width: 47.99em) 90vw, 18rem')}
-          decorations={{ 0: <Marginalia art="flower" sizes="8rem" className="album__flower" /> }}
+          decorations={{
+            0: <Marginalia art="flower" sizes="8rem" className="album__flower" />,
+            6: <Marginalia art="fern" sizes="7rem" className="album__fern" />,
+          }}
         />
       </section>
 
@@ -176,10 +185,35 @@ export default function Beyond() {
           </div>
             <Marginalia art="ribbon" className="reading__ribbon drollery--breeze drollery--breeze-late" />
           </div>
-          <p className="reading__invite">
-            <ChapterLink to="/beyond/library/">Step into the Personal Library</ChapterLink>
-            <span className="reading__invite-note">{libraryBooks.length} volumes on the shelf, from my Goodreads library</span>
-          </p>
+          {/* A catalogue card: the way into the Personal Library */}
+          <aside className="library-card paper-sheet" aria-labelledby="library-card-title">
+            <p className="library-card__kicker">From the shelves</p>
+            <h3 className="library-card__title" id="library-card-title">The Personal Library</h3>
+            <p className="library-card__counts">
+              {libraryBooks.length} volumes · {libraryLedger.read} read · {libraryLedger.reading} in progress
+            </p>
+            {tableCovers.length > 0 && (
+              <div className="library-card__covers" aria-hidden="true">
+                {tableCovers.map((book) => (
+                  <img
+                    key={book.id}
+                    src={book.coverImage.files[0][0]}
+                    srcSet={book.coverImage.files.map(([file, w]) => `${file} ${w}w`).join(', ')}
+                    sizes="4.5rem"
+                    width={book.coverImage.width}
+                    height={book.coverImage.height}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            )}
+            <p className="library-card__link">
+              <ChapterLink to="/beyond/library/">Step into the Personal Library</ChapterLink>
+            </p>
+            <p className="library-card__source">Brought over from my Goodreads library</p>
+          </aside>
         </section>
 
         <section id="music" className="cabinet__entry music" aria-labelledby="music-title">
@@ -204,7 +238,7 @@ export default function Beyond() {
           {pursuits.map((pursuit) => (
             <article className={`pursuit pursuit--${pursuit.id}`} key={pursuit.id} aria-labelledby={`${pursuit.id}-title`}>
               {pursuit.id === 'baking' && <Marginalia art="flower" sizes="7rem" className="pursuit__flower" />}
-              <div className={`pursuit__body${pursuit.id === 'baking' ? ' paper-sheet' : ''}`}>
+              <div className={`pursuit__body${pursuit.id === 'design' ? '' : ' paper-sheet'}`}>
                 <h3 className="pursuit__title" id={`${pursuit.id}-title`}>{pursuit.title}</h3>
                 <p>{pursuit.text}</p>
                 {pursuit.id === 'design' && (
@@ -253,6 +287,7 @@ export default function Beyond() {
           photos={campusPhotos}
           label="Photographs from campus"
           className="album--campus"
+          sizes="(max-width: 47.99em) 90vw, 17rem"
           decorations={{ 1: <Marginalia art="dragon" sizes="8rem" className="campus__dragon" /> }}
         />
         <AlbumSet
@@ -261,7 +296,7 @@ export default function Beyond() {
           photos={albumPhotos('zeta-tau-alpha')}
           groups={albumById('zeta-tau-alpha').groups}
           className="album-set--zta"
-          sizes="(max-width: 47.99em) 90vw, 32rem"
+          sizes="(max-width: 47.99em) 90vw, 24rem"
         />
       </section>
 

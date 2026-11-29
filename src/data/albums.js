@@ -168,7 +168,7 @@ export const photoDetails = {
   },
   vandyhacks3: {
     album: 'vandyhacks',
-    title: 'At work',
+    title: 'Working on Uvie',
     caption: 'An informal moment while working on the project.',
     alt: 'A selfie of four students around a table of laptops and water bottles, smiling and making peace signs; the laptop screens are covered.',
   },
@@ -194,7 +194,7 @@ export const photoDetails = {
   },
   swamphacks3: {
     album: 'swamphacks',
-    title: 'Outside',
+    title: 'Outdoors at SwampHacks XII',
     date: 'October 2026',
     alt: 'Three students smiling outdoors under trees hung with Spanish moss, each holding up a small silver packet, other participants behind them.',
   },

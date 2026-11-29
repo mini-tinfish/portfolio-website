@@ -43,6 +43,37 @@
 .album-set--travel .album__item:nth-child(4) { margin-top: 2.25rem; }
 .album-set--travel .album__item:nth-child(6) { margin-top: 1.5rem; }
 .album-set--travel .album__item:nth-child(7) { margin-top: 2.75rem; }
+.album-set--travel .album__item:nth-child(6) { grid-column: span 2; }   /* the last row filled */
+.album-set--travel .album__item:nth-child(6) .album__photo { width: 86%; }
+
+/* ---- Mount variations: not every photograph in brass corners ----------------------
+   print   an old print with its own cream border and a deeper lower margin
+   backed  mounted in corners on a parchment sheet laid askew behind it        */
+:is(.album-set--travel .album__item:nth-child(2), .album-set--travel .album__item:nth-child(7),
+    .album--campus .album__item:nth-child(3), .album-set--swamphacks .album__item:nth-child(3),
+    .album-group--recruitment .album__item:nth-child(2)) .album__link {
+  padding: 0.6rem 0.6rem 1.5rem;
+  background: #EADFC6 var(--img-paper-tile) center / 520px auto;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 16px 26px -16px rgb(0 0 0 / 0.9);
+}
+:is(.album-set--travel .album__item:nth-child(2), .album-set--travel .album__item:nth-child(7),
+    .album--campus .album__item:nth-child(3), .album-set--swamphacks .album__item:nth-child(3),
+    .album-group--recruitment .album__item:nth-child(2)) .album__link::after { display: none; }
+:is(.album-set--travel .album__item:nth-child(2), .album-set--travel .album__item:nth-child(7),
+    .album--campus .album__item:nth-child(3), .album-set--swamphacks .album__item:nth-child(3),
+    .album-group--recruitment .album__item:nth-child(2)) .mount__photo { outline: 1px solid rgb(43 31 22 / 0.35); }
+:is(.album-set--travel .album__item:nth-child(4), .album-set--gwc-mini-hackathon .album__item:first-child,
+    .album--campus .album__item:nth-child(1), .album-group--family .album__item:first-child) .album__mount::before {
+  content: "";
+  position: absolute;
+  inset: -0.85rem -0.8rem -0.95rem -0.75rem;
+  z-index: 0;
+  background: var(--paper) var(--img-paper-tile) center / 520px auto;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 18px 26px -16px rgb(0 0 0 / 0.85);
+  transform: rotate(-2.2deg);
+}
+:is(.album-set--travel .album__item:nth-child(4), .album-set--gwc-mini-hackathon .album__item:first-child,
+    .album--campus .album__item:nth-child(1), .album-group--family .album__item:first-child) .album__caption { margin-top: calc(var(--space-s) + 0.8rem); }
 
 /* ---- Hackathon albums: three sets, each laid differently ---------------------- */
 .hackathons__shelf {
@@ -52,15 +83,21 @@
   align-items: start;
 }
 .hackathons .album-set { margin-top: var(--space-xl); }
+/* VandyHacks: the team large, two moments beside it, the wider group beneath them */
 .album-set--vandyhacks { grid-column: 1 / -1; }
 .album-set--vandyhacks .album { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.album-set--vandyhacks .album__item:nth-child(2) { margin-top: 2.5rem; }
-.album-set--vandyhacks .album__item:nth-child(3) { margin-top: 1rem; }
-.album-set--vandyhacks .album__item:nth-child(4) { margin-top: 3.25rem; }
-.album-set--swamphacks .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.album-set--swamphacks .album__item:nth-child(even) { margin-top: 2.25rem; }
+.album-set--vandyhacks .album__item:nth-child(1) { grid-column: 1 / span 2; grid-row: 1 / span 2; align-self: center; }
+.album-set--vandyhacks .album__item:nth-child(3) { margin-top: 0.75rem; }
+.album-set--vandyhacks .album__item:nth-child(4) { grid-column: 3 / span 2; }
+.album-set--vandyhacks .album__item:nth-child(4) .album__photo { width: 58%; margin-left: 12%; }
+/* SwampHacks: the team on lace across the album, three smaller beneath */
+.album-set--swamphacks .album { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.album-set--swamphacks .album__item:first-child { grid-column: 1 / -1; }
+.album-set--swamphacks .album__item:first-child .album__photo { width: 82%; }
+.album-set--swamphacks .album__item:nth-child(3) { margin-top: 1.75rem; }
+.album-set--swamphacks .album__item:nth-child(4) { margin-top: 0.75rem; }
 /* The lace is 0.095 times its width tall (112% of the mount): the caption clears it */
-.album-set--swamphacks .album__item:first-child .album__caption { margin-top: calc(10.7% + 0.4rem); }
+.album-set--swamphacks .album__item:first-child .album__caption { margin-top: calc(8.8% + 0.4rem); }
 .album-set--gwc-mini-hackathon { margin-top: calc(var(--space-xl) + 3rem); }
 .album-set--gwc-mini-hackathon .album { grid-template-columns: minmax(0, 24rem); }
 .album-set--gwc-mini-hackathon .album__item .album__link { transform: rotate(1.3deg); }
@@ -74,7 +111,17 @@
 .album-group--recruitment .album { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .album-group--recruitment .album__item:nth-child(2) { margin-top: 2rem; }
 .album-group--recruitment .album__item:nth-child(3) { margin-top: 0.75rem; }
-.album-group--family { max-width: 30rem; margin-inline-start: auto; }   /* set apart, to the right */
+.album-set--zta {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: "title title" "phil fam" "rec rec";
+  column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: start;
+}
+.album-set--zta > .album-set__title { grid-area: title; }
+.album-group--philanthropy { grid-area: phil; }
+.album-group--family { grid-area: fam; margin-top: calc(var(--space-xl) + 2.5rem); }
+.album-group--recruitment { grid-area: rec; }
 
 /* A short handwritten annotation under a caption */
 .album__note { display: block; margin-top: 0.35rem; font-size: 1.55rem; line-height: 1.25; color: var(--gold); }
@@ -168,7 +215,12 @@
   .album-set--travel .album__item:nth-child(odd):not(:first-child) { margin-top: 2rem; }
   .album-group--recruitment .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .album-group .album__item:nth-child(n) { margin-top: 0; }
-  .album-group--family { margin-inline-start: 0; }
+  .album-set--zta { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "phil" "rec" "fam"; }
+  .album-group--family { margin-top: var(--space-xl); max-width: 26rem; }
+  .album-set--vandyhacks .album__item:nth-child(n) { grid-column: auto; grid-row: auto; }
+  .album-set--vandyhacks .album__item:nth-child(1) { grid-column: 1 / -1; }
+  .album-set--vandyhacks .album__item:nth-child(4) { grid-column: 1 / -1; }
+  .album-set--vandyhacks .album__item:nth-child(4) .album__photo { width: 70%; margin-left: 0; }
   .record__pair { grid-template-columns: minmax(0, 1fr); }
   .record__photo { margin-top: 0; max-width: 20rem; }
   .outreach, .outreach--operations { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
@@ -184,6 +236,9 @@
   .album-set--swamphacks .album,
   .album--team,
   .album--outreach { grid-template-columns: minmax(0, 1fr); }
+  .album-set--travel .album__item:nth-child(6) { grid-column: auto; }
+  .album-set--travel .album__item:nth-child(6) .album__photo { width: 100%; }
+  .album-set--swamphacks .album__item:first-child .album__photo { width: 100%; }
   .album-set .album__item:nth-child(n),
   .album--team .album__item:nth-child(n),
   .album--outreach .album__item:nth-child(n) { margin-top: 0; }
