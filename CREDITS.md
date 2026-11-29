@@ -93,6 +93,18 @@ work's default rather than the exact edition. The covers are downloaded once by
 the "book-covers" entry of `scripts/approved-assets.json`. **⚠ To confirm:** use of the cover
 artwork before a public release.
 
+## Project media (team work)
+
+- **Uvie demonstration video** (`uvie-demo`): made by the Uvie team (VandyHacks XII) with Canva;
+  published as a metadata-free, redacted web copy (a personal email address in the phone's keyboard
+  bar is covered). **⚠ To confirm:** the team's consent and rights.
+- **Outfit Darling presentation slides** (`outfit-darling-closet`, `-style`, `-week`, `-lookbook`):
+  made by the Outfit Darling team (Ericka Mae Tyndall, Jade Huynh, Elisa Owens; SwampHacks XII)
+  with Canva; shown unaltered as metadata-free WebP copies. **⚠ To confirm:** the team's consent
+  and rights.
+
+Both are `preview` in `scripts/approved-assets.json` until Ericka approves them.
+
 ## Software
 
 Built with [React](https://react.dev/) and React DOM (MIT), [React Router](https://reactrouter.com/)

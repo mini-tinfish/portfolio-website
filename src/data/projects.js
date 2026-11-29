@@ -15,10 +15,17 @@
  *   summary        the fuller overview for the plate and the case study
  *   categories     ids from `categories` below (a project may have several)
  *   context        how and where it was made
- *   features       what the application does
+ *   event, team    hackathon and track; team members (shown in the case study's record)
+ *   motivation     inspiration (a string or several paragraphs)
  *   contributions  Ericka's own part, where documented
+ *   features       what the application does (featuresIntro says whose work it is)
  *   implementation stages of how it works: [{ stage, tools, detail }]
- *   screenshots    [{ file, alt, caption }] from masters/projects/ (see screenshots.js)
+ *   lessons        challenges and lessons; next: planned work
+ *   screenshots    [{ file, title?, alt, caption?, materials? }] cleared in
+ *                  scripts/approved-assets.json (see media.js); several make a carousel
+ *   video          { file, title, silent?, caption, description: [...] } a cleared
+ *                  demonstration video; shown instead of screenshots
+ *   links          verified links only: [{ label, href }]
  *   notice         a short privacy note shown with the project
  */
 
@@ -98,7 +105,7 @@ export const projects = [
     kind: 'Full-stack web application',
     dates: null, // proposed March – April 2026, awaiting confirmation
     categories: ['full-stack', 'web', 'ai'],
-    materials: ['Python', 'Flask', 'JavaScript', 'HTML/CSS', 'SQLAlchemy', 'SQLite', 'Gemini API', 'Progressive Web App'],
+    materials: ['Python', 'Flask', 'JavaScript', 'HTML/CSS', 'SQLAlchemy', 'SQLite', 'Gemini 2.5 Flash', 'Open-Meteo', 'Progressive Web App', 'Web Notifications API'],
     brief:
       'A full-stack UV health companion that turns real-time UV index data into personalized sun protection recommendations, begun at VandyHacks XII and developed since.',
     summary:
@@ -111,9 +118,37 @@ export const projects = [
       'AI-driven UV protection recommendations.',
       'Data-driven modelling using the Fitzpatrick scale.',
     ],
+    // Features and plans as shown in the team's demonstration video.
+    featuresIntro: 'Our team’s application, as shown in the demonstration:',
+    features: [
+      'Account sign-up and log-in.',
+      'A short onboarding: skin type on the Fitzpatrick scale, time spent outdoors, a note on how SPF works, and a wake-up time for a morning UV briefing.',
+      'Location and notification permissions for real-time UV data and reminders.',
+      'A dashboard with the current UV index, a high-UV warning, an hourly UV forecast, the next time to reapply, an estimated burn time and a count of the day’s reapplications.',
+      'A weekly UV exposure log.',
+      'A chat with Uvie that turns plans for the day, such as an afternoon jog, into personalized sun protection advice.',
+      'Sunscreen picks filtered by skin tone, sensitivity and budget.',
+      'A profile for location, wake-up time, reminders and skin type.',
+    ],
+    nextIntro: 'Planned next, from our team’s presentation:',
+    next: ['Apple Watch integration.', 'Apple Health sync.', 'An SPF ingredient scanner.', 'Web Notifications API.'],
     distinction: 'vandyhacks',
-    screenshots: [{ file: 'uvie', alt: null, caption: null }],
-    links: [],
+    video: {
+      file: 'uvie-demo',
+      title: 'Uvie in use',
+      silent: true,
+      caption: 'A walkthrough on an iPhone, framed by our presentation slide: sign-up, onboarding, the UV dashboard, the chat, sunscreen picks and the profile.',
+      description: [
+        'The frame is a presentation slide. On the left, “Demo: See It In Action” and “Our Stack”: Python, JavaScript, HTML/CSS, Flask, SQLAlchemy, Gemini 2.5 Flash, Open-Meteo, SQLite, PWA and the Web Notifications API. On the right, a pixel-art sun in sunglasses and “What’s Next for Uvie”: Apple Watch integration, Apple Health sync, an SPF ingredient scanner and the Web Notifications API. In the middle, a screen recording on an iPhone.',
+        'Uvie is opened from the phone’s home screen. A new account is created with the username “sunny” and then used to log in.',
+        'Onboarding: “Hey, I’m Uvie!”; skin type on the Fitzpatrick scale (Fair is chosen); time spent outdoors; “About your SPF”, which compares SPF 30 and SPF 50 and advises reapplying every two hours; a wake-up time for the morning UV briefing (6:30 AM); and permission for location and notifications.',
+        'The dashboard shows a current UV index of 6 (High) with the warning “High UV — burns in 15 min. Apply SPF 50+ now”, an hourly forecast, the next time to reapply, a burn time of 15 minutes and a reapply interval of 90 minutes. Tapping “I reapplied” raises the day’s count from 1 to 2. A weekly UV exposure log sits below.',
+        'In the chat, the message “i am jogging in the afternoon” brings back advice for fair skin at a high UV index: a broad-spectrum SPF 50+ sunscreen before the jog, light long-sleeved clothing, and reapplying every two hours.',
+        'The Sunscreen tab lists picks such as Anthelios Ultra-Light SPF 60 and Sport Mineral SPF 50, with prices and tags, filtered by skin tone, sensitivity and budget. An ingredient scanner is marked “Coming soon”.',
+        'The profile shows the location (Nashville), the wake-up time, switches for the morning briefing and reapply reminders, Apple Watch and Apple Health integrations, and the skin type. The settings are saved.',
+      ],
+    },
+    links: [{ label: 'View on Devpost', href: 'https://devpost.com/software/uvie' }],
   },
   {
     id: 'outfit-darling',
@@ -121,21 +156,79 @@ export const projects = [
     plate: 4,
     kind: 'Wardrobe-planning web application',
     dates: { label: 'October 2026' },
-    categories: ['web', 'full-stack'],
-    materials: ['React', 'Vite', 'Express', 'IndexedDB', 'Progressive Web App'],
+    event: 'SwampHacks XII · Entertainment & Creative Tech',
+    team: ['Ericka Mae Tyndall', 'Jade Huynh', 'Elisa Owens'],
+    categories: ['web', 'full-stack', 'ai'],
+    materials: ['React 19', 'Vite', 'JavaScript', 'CSS', 'Node.js', 'Express 5', 'IndexedDB', 'Google Gemini', 'remove.bg API', 'Open-Meteo', 'Progressive Web App', 'Railway'],
     brief:
-      'A wardrobe and outfit-planning web application with a digital closet, outfit styling, weekly planning and a personal lookbook.',
+      'A nostalgic digital wardrobe for planning outfits from the clothes you already own: a closet, a retro dressing room with AI styling suggestions, a weekly planner and a lookbook.',
     summary:
-      'A wardrobe and outfit-planning web application: a digital closet for managing clothing, tools for styling and planning outfits, a weekly outfit plan, and a personal lookbook.',
-    context: 'Developed during SwampHacks XII in October 2026.',
-    features: [
-      'Digital closet management.',
-      'Outfit styling and planning.',
-      'Weekly outfit organization.',
-      'A personal lookbook.',
+      'A digital wardrobe and outfit planner with a nostalgic, scrapbook-inspired design: a personal closet, a retro dressing room with AI-assisted styling suggestions drawn from the clothes you already own, a weekly outfit planner and a lookbook of favourite outfits.',
+    context: 'Developed by our team of three at SwampHacks XII in October 2026, in the Entertainment & Creative Tech track.',
+    motivation: [
+      'Outfit Darling drew on Cher’s virtual closet in Clueless, 1990s fashion magazines, scrapbooks and traditional dress-up games.',
+      'We wanted a digital wardrobe that feels nostalgic but is genuinely practical, and that encourages people to make better use of the clothes they already own.',
     ],
-    screenshots: [{ file: 'outfit-darling', alt: null, caption: null }],
-    links: [],
+    featuresIntro: 'Built together by our team:',
+    features: [
+      'My Closet: a personal digital wardrobe for adding, organizing, searching and browsing clothing.',
+      'Style Me: an interactive, retro-inspired dressing room for putting outfits together.',
+      'AI-powered outfit suggestions drawn only from clothing already in the closet.',
+      'Weather-informed styling based on the forecast.',
+      'Background removal for photographs of clothing.',
+      'My Week: a weekly planner for deciding outfits ahead of time.',
+      'Lookbook: a scrapbook-inspired collection of saved favourite outfits.',
+      'The wardrobe and outfits saved locally on the device.',
+      'Installable as a Progressive Web App.',
+    ],
+    implementation: [
+      { stage: 'The interface', tools: 'React 19 · Vite · JavaScript · CSS', detail: 'My Closet, Style Me, My Week and Lookbook form one React application built with Vite, installable as a Progressive Web App.' },
+      { stage: 'Saved on the device', tools: 'IndexedDB', detail: 'The wardrobe, planned outfits and saved looks are kept in the browser’s IndexedDB storage: a wardrobe database that belongs to its user.' },
+      { stage: 'Server and outside services', tools: 'Node.js · Express 5 · Google Gemini · remove.bg · Open-Meteo', detail: 'A Node.js and Express back end works with the outside services: Google Gemini for styling suggestions, remove.bg to take the background out of clothing photographs, and Open-Meteo forecasts for weather-informed styling. The core features keep working when one of them is unavailable.' },
+      { stage: 'Hosting', tools: 'Railway', detail: 'The application was deployed on Railway.' },
+    ],
+    lessonsIntro: 'What we worked through:',
+    lessons: [
+      'Integrating several external APIs (Google Gemini, remove.bg and Open-Meteo) in one application.',
+      'Connecting the React front end with the Express back end.',
+      'Keeping AI styling recommendations to clothing the user already owns.',
+      'Bringing weather conditions into outfit recommendations.',
+      'Keeping the core features working when an external API is unavailable.',
+      'Balancing technical functionality with intentional visual design.',
+    ],
+    mediaLabel: 'presentation slides',
+    // The four judging slides, in this order (approved-assets.json: outfit-darling-*).
+    screenshots: [
+      {
+        file: 'outfit-darling-closet',
+        title: 'My Closet',
+        alt: 'Presentation slide titled “My Closet: the user-owned wardrobe database”. A desktop browser window and a phone show Outfit Darling’s pink and pale green striped interface: a wardrobe panel with a search box, category filters (All, Tops, Bottoms, Dresses, Shoes), an Add Clothing button, and cards for Puma flats, slacks and a Melville blouse.',
+        caption: 'A personal digital wardrobe for adding, organizing, searching and browsing clothing.',
+        materials: ['React 19', 'IndexedDB', 'remove.bg API', 'Express 5'],
+      },
+      {
+        file: 'outfit-darling-style',
+        title: 'Style Me',
+        alt: 'Presentation slide titled “Style Me: an interactive retro dressing room”. On the desktop, a blouse, slacks and flats are stacked with round buttons to flip through each piece, beside an “Ask Darling” panel for describing the occasion, choosing a date and using the forecast. On the phone, buttons to style the outfit, save the look or plan it.',
+        caption: 'An interactive, retro-inspired dressing room for assembling outfits and asking for AI-assisted styling suggestions.',
+        materials: ['React 19', 'Node.js', 'Express', 'Google Gemini'],
+      },
+      {
+        file: 'outfit-darling-week',
+        title: 'My Week',
+        alt: 'Presentation slide titled “My Week: a way to plan outfits ahead of time”. A seven-day strip from Saturday 17 to Friday 23 October, with an outfit pinned for Sunday’s brunch on the desktop and one for a picnic in the park on the phone; the other days read “Nothing planned yet”.',
+        caption: 'A weekly outfit planner for organizing what to wear ahead of time.',
+        materials: ['React 19', 'JavaScript', 'IndexedDB'],
+      },
+      {
+        file: 'outfit-darling-lookbook',
+        title: 'Lookbook',
+        alt: 'Presentation slide titled “Lookbook: save your favorite outfits”. Saved outfits appear as taped instant photographs in an open scrapbook, among them “Tuesday Brunch”, “Date Outfit” and “First Day of School Fit”.',
+        caption: 'A scrapbook-inspired collection for saving and revisiting favourite outfits.',
+        materials: ['React 19', 'IndexedDB', 'JavaScript', 'CSS'],
+      },
+    ],
+    links: [{ label: 'View on Devpost', href: 'https://devpost.com/software/fitting-room-q0sbrl' }],
   },
 
   // ---- The rest of the catalogue --------------------------------------------

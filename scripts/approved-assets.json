@@ -149,6 +149,70 @@
       "approved": null,
       "rights": "to-confirm",
       "notes": "Book cover artwork for the Personal Library, from the Open Library Covers API (covers.openlibrary.org): publishers’ artwork, external catalogue material, not Ericka’s photographs. Only covers of books in src/data/library.json are processed. Rights to confirm before a public release."
+    },
+    "uvie-demo": {
+      "kind": "video",
+      "source": "masters/videos/VandyHacks26.mp4",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Uvie demonstration (1920x1080, 60 fps, H.264/AAC, 2 min 57 s; the audio track is silent). The master carries Canva XMP metadata (team name, template ID, Facebook attribution IDs) and is never published. Reviewed 28 November 2026, every scene change: the iOS keyboard's suggestion bar shows Ericka's personal email address (about 6.7-8.2 s) and then an iCloud 'Suggested User Name' (about 8.2-8.3 s) while the username is typed at sign-up; both are covered by the solid patches below (frame numbers, 60 fps). Passwords are masked and iOS hides the keyboard from the recording during password entry. Also visible, not redacted, for Ericka to decide: the opening frame (the preview) is her iPhone home screen with personal apps (USAA, Life360, Wallet, Outlook, Discord, Pinterest, TikTok, Kindle) and a GitHub contribution widget; the profile screen shows the location 'Nashville'. Team video: rights and teammates' consent to confirm.",
+      "redact": [
+        { "frames": [404, 404], "box": [790, 1046, 300, 50] },
+        { "frames": [405, 405], "box": [790, 980, 300, 50] },
+        { "frames": [406, 406], "box": [790, 919, 300, 50] },
+        { "frames": [407, 407], "box": [790, 871, 300, 50] },
+        { "frames": [408, 408], "box": [790, 823, 300, 50] },
+        { "frames": [409, 409], "box": [790, 789, 300, 50] },
+        { "frames": [410, 410], "box": [790, 762, 300, 50] },
+        { "frames": [411, 411], "box": [790, 743, 300, 50] },
+        { "frames": [412, 412], "box": [790, 728, 300, 50] },
+        { "frames": [413, 413], "box": [790, 716, 300, 50] },
+        { "frames": [414, 414], "box": [790, 708, 300, 50] },
+        { "frames": [415, 415], "box": [790, 702, 300, 50] },
+        { "frames": [416, 416], "box": [790, 698, 300, 50] },
+        { "frames": [417, 417], "box": [790, 694, 300, 50] },
+        { "frames": [418, 418], "box": [790, 691, 300, 50] },
+        { "frames": [419, 419], "box": [790, 690, 300, 50] },
+        { "frames": [420, 420], "box": [790, 688, 300, 50] },
+        { "frames": [421, 421], "box": [790, 687, 300, 50] },
+        { "frames": [422, 423], "box": [790, 686, 300, 50] },
+        { "frames": [424, 424], "box": [790, 685, 300, 50] },
+        { "frames": [425, 500], "box": [790, 684, 300, 50] }
+      ],
+      "redactColor": "#D8D6D2"
+    },
+    "outfit-darling-closet": {
+      "kind": "screenshot",
+      "source": "masters/projects/SwampHacks_Judging.jpg",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Outfit Darling presentation slide 1, My Closet (SwampHacks XII; 1920x1080 with Canva XMP metadata, stripped from the web copies). Reviewed 28 November 2026: application interface and sample clothing only; nothing personal. Team slide: rights to confirm."
+    },
+    "outfit-darling-style": {
+      "kind": "screenshot",
+      "source": "masters/projects/SwampHacks_Judging (1).jpg",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Outfit Darling presentation slide 2, Style Me. Reviewed 28 November 2026: interface only; nothing personal. Team slide: rights to confirm."
+    },
+    "outfit-darling-week": {
+      "kind": "screenshot",
+      "source": "masters/projects/SwampHacks_Judging (2).jpg",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Outfit Darling presentation slide 3, My Week. Reviewed 28 November 2026: interface and sample plans ('Brunch', 'Park', 17-23 October); nothing personal. Team slide: rights to confirm."
+    },
+    "outfit-darling-lookbook": {
+      "kind": "screenshot",
+      "source": "masters/projects/SwampHacks_Judging (3).jpg",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Outfit Darling presentation slide 4, Lookbook. Reviewed 28 November 2026: interface and sample looks; nothing personal. Team slide: rights to confirm."
     }
   }
 }

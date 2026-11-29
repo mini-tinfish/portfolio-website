@@ -228,8 +228,56 @@ MANIFEST = ROOT / "scripts" / "approved-assets.json"
 BLOCKED = ROOT / "scripts" / "blocked-assets.json"
 REGISTER = OUT / "published.json"
 PUBLISHABLE = {"approved", "preview"}
-WIDTHS = {"photo": [600, 1200], "screenshot": [800, 1600], "cover": [180, 360]}
+WIDTHS = {"photo": [600, 1200], "screenshot": [800, 1600, 1920], "cover": [180, 360]}
 QUALITY = {"photo": 82, "screenshot": 88, "cover": 80}
+VIDEO_EXTENSIONS = {".mp4", ".mov", ".m4v", ".webm"}
+
+# How a video derivative is made. Without redaction the original streams are
+# copied untouched (no quality loss); with redaction the picture must be
+# re-encoded, at a quality that keeps interface text crisp. Either way the
+# metadata is dropped and the index moved to the front ("fast start") so a
+# browser can show the first frame and start playing before the whole file
+# has arrived. A keyframe every 10 s (plus x264's own at scene cuts) keeps the
+# size of mostly still screen recordings down at a quality (CRF 20) that keeps
+# interface text crisp. Change "version" whenever these settings change.
+VIDEO_RECIPE = {
+    "version": 2,
+    "encode": ["-c:v", "libx264", "-preset", "slow", "-crf", "20", "-tune", "animation",
+               "-profile:v", "high", "-level:v", "4.2", "-pix_fmt", "yuv420p", "-g", "600",
+               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"],
+    "copy": ["-c:v", "copy"],
+    "common": ["-c:a", "copy", "-map_metadata", "-1", "-map_chapters", "-1",
+               "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact",
+               "-movflags", "+faststart"],
+}
+
+
+def make_video(src: Path, dest: Path, entry: dict) -> dict:
+    """Write a web copy of a video (see VIDEO_RECIPE) and return its size,
+    dimensions and duration. Redaction patches are solid boxes, never blur:
+    "redact": [{"frames": [first, last], "box": [x, y, w, h]}, ...] with
+    0-based frame numbers, painted in "redactColor"."""
+    import subprocess
+    import imageio_ffmpeg   # pip install imageio-ffmpeg (tooling venv only)
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    patches = entry.get("redact", [])
+    colour = entry.get("redactColor", "#000000").lstrip("#")
+    cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-map", "0:v:0", "-map", "0:a:0?"]
+    if patches:
+        boxes = ",".join(
+            f"drawbox=x={x}:y={y}:w={w}:h={h}:color=0x{colour}:t=fill:enable='between(n,{a},{b})'"
+            for p in patches for (a, b), (x, y, w, h) in [(p["frames"], p["box"])]
+        )
+        cmd += ["-vf", boxes, *VIDEO_RECIPE["encode"]]
+    else:
+        cmd += VIDEO_RECIPE["copy"]
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([*cmd, *VIDEO_RECIPE["common"], str(dest)], check=True)
+    reader = imageio_ffmpeg.read_frames(str(dest))
+    meta = next(reader)
+    reader.close()
+    return {"width": meta["size"][0], "height": meta["size"][1], "duration": round(meta["duration"], 2),
+            "bytes": dest.stat().st_size}
 
 
 def to_srgb(im: Image.Image) -> Image.Image:
@@ -270,7 +318,10 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
     2. Each publishable photo/screenshot is made into metadata-free WebP
        (upright, sRGB, never upscaled, aspect ratio kept):
          photo       src/assets/img/photos/<album>/<id>-600|1200.webp
-         screenshot  src/assets/img/projects/<id>-800|1600.webp
+         screenshot  src/assets/img/projects/<id>-800|1600|1920.webp
+       and each publishable video into one fast-start MP4 without metadata,
+       redacted where its entry lists patches (see make_video):
+         video       src/assets/img/videos/<id>.mp4
     3. src/assets/img/published.json records each derivative's asset id,
        size and SHA-256; scripts/prerender.js checks dist/ against it.
     4. Files in masters/photos/ and masters/projects/ without a publishable
@@ -279,12 +330,35 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
     import hashlib, json, shutil
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))["assets"]
     blocked = set(json.loads(BLOCKED.read_text(encoding="utf-8"))["sha256"])
+    previous = json.loads(REGISTER.read_text(encoding="utf-8")) if REGISTER.exists() else {}
 
     for folder in ("photos", "projects", "covers"):
         if (OUT / folder).exists():
             shutil.rmtree(OUT / folder)
     register = {}
     used_sources = set()
+
+    def publish_video(asset_id, entry, src):
+        """Videos take minutes to encode, so an existing copy is kept when the
+        source, the redaction and the recipe are unchanged and the file still
+        matches its fingerprint. Anything else in videos/ is deleted below."""
+        dest = OUT / "videos" / f"{asset_id}.mp4"
+        rel = dest.relative_to(OUT).as_posix()
+        recipe = hashlib.sha256(json.dumps({
+            "source": hashlib.sha256(src.read_bytes()).hexdigest(),
+            "redact": entry.get("redact", []), "colour": entry.get("redactColor"),
+            "recipe": VIDEO_RECIPE,
+        }, sort_keys=True).encode()).hexdigest()
+        old = previous.get(rel)
+        if old and old.get("recipe") == recipe and dest.exists() \
+                and hashlib.sha256(dest.read_bytes()).hexdigest() == old["sha256"]:
+            register[rel] = old
+            print(f"  unchanged: {rel}")
+            return
+        info = make_video(src, dest, entry)
+        register[rel] = {"asset": asset_id, "kind": "video", **info, "recipe": recipe,
+                         "sha256": hashlib.sha256(dest.read_bytes()).hexdigest()}
+        print(f"  {rel}: {info['width']}x{info['height']}, {info['duration']} s, {info['bytes'] / 1e6:.1f} MB")
 
     def write_copies(im, kind, folder, name, asset_id):
         folder.mkdir(parents=True, exist_ok=True)
@@ -301,7 +375,7 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
 
     for asset_id, entry in manifest.items():
         kind, status = entry.get("kind"), entry.get("status", "private")
-        if kind not in WIDTHS or status not in PUBLISHABLE or entry.get("legacyOnly"):
+        if (kind not in WIDTHS and kind != "video") or status not in PUBLISHABLE or entry.get("legacyOnly"):
             continue
         if entry.get("collection"):
             # A collection (book covers): only the files named in its list are made.
@@ -322,9 +396,13 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
         if not src.exists():
             print(f"skip (missing source): {asset_id} -> {rel}")
             continue
-        if hashlib.sha256(src.read_bytes()).hexdigest() in blocked:
+        if hashlib.sha256(src.read_bytes()).hexdigest() in blocked and not entry.get("redact"):
+            # A blocked original may only be the source of a redacted copy.
             raise SystemExit(f"refused: {rel} is listed in scripts/blocked-assets.json")
         print(f"{asset_id} ({status}) <- {rel}")
+        if kind == "video":
+            publish_video(asset_id, entry, src)
+            continue
         im = Image.open(src)
         if 0x8825 in im.getexif():
             print("  note: the original contains GPS location data (removed from the web copies)")
@@ -343,13 +421,19 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
                 "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
             }
 
+    # Withdrawn or replaced videos: nothing stale may stay where the site bundles it.
+    for f in sorted((OUT / "videos").rglob("*")) if (OUT / "videos").exists() else []:
+        if f.is_file() and f.relative_to(OUT).as_posix() not in register:
+            f.unlink()
+            print(f"  removed: {f.relative_to(OUT).as_posix()}")
+
     REGISTER.write_text(json.dumps(register, indent=2) + "\n", encoding="utf-8")
     print(f"published.json: {len(register)} derivative(s)")
 
     # Anything supplied but not cleared stays private: say so.
-    for root in (MASTERS / "photos", MASTERS / "projects"):
+    for root in (MASTERS / "photos", MASTERS / "projects", MASTERS / "videos"):
         for f in sorted(root.rglob("*")) if root.exists() else []:
-            if f.is_file() and f.suffix.lower() in PHOTO_EXTENSIONS | {".heic"}:
+            if f.is_file() and f.suffix.lower() in PHOTO_EXTENSIONS | VIDEO_EXTENSIONS | {".heic"}:
                 rel = f.relative_to(ROOT).as_posix()
                 if rel not in used_sources:
                     print(f"private (not in the approved list): {rel}")

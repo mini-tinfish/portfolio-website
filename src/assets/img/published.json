@@ -1083,5 +1083,99 @@
     "width": 324,
     "height": 500,
     "sha256": "a58526edb3a5c7fcc30c9ef71b06340405342413a3d7f24fc5f10d0518aada07"
+  },
+  "videos/uvie-demo.mp4": {
+    "asset": "uvie-demo",
+    "kind": "video",
+    "width": 1920,
+    "height": 1080,
+    "duration": 177.35,
+    "bytes": 16053093,
+    "recipe": "c6e5746467d5affbcb02cd9a028aaacbbb4a76245696ac7b85cbd26e19e87901",
+    "sha256": "eb2e4cdcaaa1a04905acd6085812ac486965d9390cfc4f661bd5e54686700bd3"
+  },
+  "projects/outfit-darling-closet-800.webp": {
+    "asset": "outfit-darling-closet",
+    "kind": "screenshot",
+    "width": 800,
+    "height": 450,
+    "sha256": "8676910e5d245a298731843799e056a69baecfa673b594deb50a64b7aa304117"
+  },
+  "projects/outfit-darling-closet-1600.webp": {
+    "asset": "outfit-darling-closet",
+    "kind": "screenshot",
+    "width": 1600,
+    "height": 900,
+    "sha256": "c1a2b6db8ab5ff9d2b2dc1d6bc760bcb4738d0851ce270011ccae1e94dfb7bf0"
+  },
+  "projects/outfit-darling-closet-1920.webp": {
+    "asset": "outfit-darling-closet",
+    "kind": "screenshot",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "75bba6ec3cd384b18214abfdab25103c5c2f865270971b8a23e78ae964cc7363"
+  },
+  "projects/outfit-darling-style-800.webp": {
+    "asset": "outfit-darling-style",
+    "kind": "screenshot",
+    "width": 800,
+    "height": 450,
+    "sha256": "1e7366029a42443c8989ea026ea9c18032beef8fa63751d58f9747320524c36b"
+  },
+  "projects/outfit-darling-style-1600.webp": {
+    "asset": "outfit-darling-style",
+    "kind": "screenshot",
+    "width": 1600,
+    "height": 900,
+    "sha256": "43cde1a4ab453868f2721a1c95687ddc32bfc7bf93a4956d913f7edef9e44b2a"
+  },
+  "projects/outfit-darling-style-1920.webp": {
+    "asset": "outfit-darling-style",
+    "kind": "screenshot",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "6ca20e0d6f3041860bd9bb19051b978d73902bf989272921efda8fdfcf833231"
+  },
+  "projects/outfit-darling-week-800.webp": {
+    "asset": "outfit-darling-week",
+    "kind": "screenshot",
+    "width": 800,
+    "height": 450,
+    "sha256": "e1162ea6484fbff691b0f3c8de4bd033d6c50eb6e907d0dd1f7b75613f876b6d"
+  },
+  "projects/outfit-darling-week-1600.webp": {
+    "asset": "outfit-darling-week",
+    "kind": "screenshot",
+    "width": 1600,
+    "height": 900,
+    "sha256": "0859ae459264c3db54412665c3259c12e24f4ad0092a448361b749504ed0e1e4"
+  },
+  "projects/outfit-darling-week-1920.webp": {
+    "asset": "outfit-darling-week",
+    "kind": "screenshot",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "4f15ce876aff28fd3e9e0ff9228f9359f5aa63cb33396046bbaf7c5b8f52b658"
+  },
+  "projects/outfit-darling-lookbook-800.webp": {
+    "asset": "outfit-darling-lookbook",
+    "kind": "screenshot",
+    "width": 800,
+    "height": 450,
+    "sha256": "ad199ba01506d7948cc87b92688780eaf91dcc413647af60e8ab9d10530cd0b6"
+  },
+  "projects/outfit-darling-lookbook-1600.webp": {
+    "asset": "outfit-darling-lookbook",
+    "kind": "screenshot",
+    "width": 1600,
+    "height": 900,
+    "sha256": "10ab3639b97a8c6345b96d4a74af30e09625ad8f6e3803afabe91627fef454d8"
+  },
+  "projects/outfit-darling-lookbook-1920.webp": {
+    "asset": "outfit-darling-lookbook",
+    "kind": "screenshot",
+    "width": 1920,
+    "height": 1080,
+    "sha256": "f1c358dc5e2231d0151f1438df7960d39dae9f322b051635875ca4523e15e6ee"
   }
 }

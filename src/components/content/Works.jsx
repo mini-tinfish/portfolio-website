@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
 import { distinctions } from '../../data/distinctions.js';
 import { caseStudyPath } from '../../data/projects.js';
-import { screenshotsFor } from '../../data/screenshots.js';
+import { mediaFor } from '../../data/media.js';
+import { Carousel, VideoMount } from './Media.jsx';
 import { ExternalLink } from './Text.jsx';
 
 const cx = (...names) => names.filter(Boolean).join(' ');
@@ -49,9 +50,43 @@ export function ScreenshotMount({ shot, sizes = '40rem', decoration = null, clas
   );
 }
 
-/** The project's first screenshot (or its placeholder). */
-export function ProjectMount({ project, ...props }) {
-  return <ScreenshotMount shot={screenshotsFor(project)[0]} {...props} />;
+/**
+ * A project's principal media, chosen from what its data provides and what
+ * has been cleared (see mediaFor in src/data/media.js): its demonstration
+ * video, a carousel of its slides or screenshots, a single screenshot, or the
+ * placeholder board. Every page that shows a project uses this, so a project
+ * gains a video or a carousel by its data alone.
+ *
+ * `describe` (the case study) shows a video's description in words;
+ * elsewhere the caption links to it.
+ */
+export function ProjectMount({ project, sizes, decoration, className, note, describe = false, id }) {
+  const media = mediaFor(project);
+  if (media.type === 'video') {
+    return (
+      <VideoMount
+        video={media.video}
+        decoration={decoration}
+        className={className}
+        note={note}
+        describe={describe}
+        describedAt={project.plate ? `${caseStudyPath(project)}#demonstration` : undefined}
+        id={id}
+      />
+    );
+  }
+  if (media.type === 'carousel') {
+    return (
+      <Carousel
+        shots={media.shots}
+        label={`${project.title}: ${project.mediaLabel ?? 'screenshots'}`}
+        sizes={sizes}
+        decoration={decoration}
+        className={className}
+      />
+    );
+  }
+  return <ScreenshotMount shot={media.shot} sizes={sizes} decoration={decoration} className={className} note={note} />;
 }
 
 /** Technologies as a quiet inline list. */

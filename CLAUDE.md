@@ -14,7 +14,7 @@ https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-
   the next phase until it is approved.
 - Show any installation commands before running them. Keep dependencies minimal; commit
   `package-lock.json`. No Tailwind, UI component libraries, backend or analytics. Image tooling
-  (Pillow) runs in an isolated venv and is never shipped.
+  (Pillow; imageio-ffmpeg for video) runs in an isolated venv and is never shipped.
 - **Masters.** Supplied images live in `masters/<group>/`, which is git-ignored because every
   supplied file carries Canva metadata (user and document IDs, team name, author name). Never
   commit, publish, delete or overwrite them. Only the metadata-free derivatives in
@@ -64,8 +64,12 @@ https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-
 - Featured projects (Selected Works plates I–IV): GRC Reporting Automation Dashboard (Excel, VBA,
   PowerPoint; never imply an enterprise product; no workplace data), StudySync AI (Girls Who Code
   mini hackathon, November 2026; React, Vite, Tailwind CSS, Node.js, Express), Uvie (VandyHacks XII
-  origin, Best Design in the Health Tech Track, developed further since; dates unconfirmed),
-  Outfit Darling (SwampHacks XII, October 2026; React, Vite, Express, IndexedDB, PWA; no award).
+  origin, Best Design in the Health Tech Track, developed further since; dates unconfirmed; Devpost
+  devpost.com/software/uvie; the team's demonstration video), Outfit Darling (SwampHacks XII,
+  October 2026, Entertainment & Creative Tech track; team Ericka Mae Tyndall, Jade Huynh, Elisa
+  Owens; React 19, Vite, Express 5, IndexedDB, Gemini, remove.bg, Open-Meteo, PWA, Railway; no
+  award; Devpost devpost.com/software/fitting-room-q0sbrl; the live Railway app was down on
+  28 November 2026, so no live link; Ericka's individual part not yet stated).
   The homepage shows the first three. The catalogue also holds Car Rental Database System, this
   portfolio, File Sorting Automation Script and the previous site's personal programs.
 
@@ -109,8 +113,9 @@ and thoughtful composition, not from generated ornament.
   at-a-glance note held by the brass clip over the tucked-in manuscript; Résumé/GitHub/LinkedIn.
   Right: the welcome letter (signed and sealed) and the accomplishments ledger leaf, with the
   dragon on top and the ribbon and key hanging below its right side. Then Selected Works on green
-  cloth: mounts with brass photo corners, one resting on lace, one under the fern (screenshot
-  placeholders until Ericka supplies them). Then, on leather, Awards (the rabbit) beside
+  cloth: mounts with brass photo corners, one resting on lace, one under the fern (Uvie's
+  demonstration video, the fern tucked behind it; screenshot placeholders for the other two until
+  Ericka supplies them). Then, on leather, Awards (the rabbit) beside
   Curiosities (specimen labels, the fox walking along the frieze). Only small refinements from
   here on.
 - **About ("Behind the Folio"):** a personal journal in five entries on alternating materials:
@@ -132,29 +137,49 @@ and thoughtful composition, not from generated ornament.
 - **Projects ("Selected Works"):** an illustrated catalogue. Opening on leather (introduction; an
   index card of the plates over a manuscript scrap). Featured Works on cloth: four numbered plates,
   each composed differently — I (GRC) the largest mount beside a clipped paper catalogue label, its
-  contributions ruled beneath; II (StudySync) a mount with a fern tucked behind; III (Uvie) resting
-  on lace, its award under the title, set lower as a facing pair with II; IV (Outfit Darling) the
-  label to the left of a smaller mount with a pressed flower. The Complete Catalogue on dark
+  contributions ruled beneath; II (StudySync) a mount with a fern tucked behind; III (Uvie) its
+  demonstration video resting on lace, its award under the title, set lower as a facing pair with
+  II; IV (Outfit Darling) the label to the left of a carousel of its four presentation slides with
+  a pressed flower. The Complete Catalogue on dark
   leather: numbered index entries filed by subject (`categories` in `projects.js`, several per
   project), with a subject filter and search that appear only with JavaScript (every entry is in
   the pre-rendered HTML).
 - **Case studies** (`/projects/<id>/`, `src/pages/CaseStudy.jsx`, pre-rendered for each plate via
   `caseStudyPages` in `pages.js`): breadcrumb, plate number and title (h1), overview, an index of
-  the parts present, the principal screenshot; then on cloth only the parts with content (context,
-  motivation, contributions, features, how it works, screenshots, challenges & lessons, outcomes)
-  beside a paper "catalogue record"; then links to the neighbouring plates. All from `projects.js`.
-- **Photographs and screenshots are private by default.** Nothing reaches the site because it is
+  the parts present, the principal media; then on cloth only the parts with content (context,
+  inspiration & motivation, contributions, features, how it works, screenshots, challenges &
+  lessons, outcomes, what's next) beside a paper "catalogue record" (kind, dates, event, team,
+  recognition, technologies, links); then links to the neighbouring plates. All from `projects.js`.
+  Team work and Ericka's own part are kept apart: "My Contributions" is hers only; `featuresIntro`
+  says when features are the team's.
+- **Project media** (`ProjectMount` in `Works.jsx`, `mediaFor` in `src/data/media.js`): every page
+  showing a project uses the same component, which chooses from the project's data and what is
+  cleared: a demonstration `video` (native <video> in a wide-board mount so the brass corners never
+  cover its controls, kept upright; nothing fetched until it nears the viewport, then only the
+  index and opening frame; one video plays at a time; a direct-link note if it fails; the case
+  study shows its description in words, a silent video's text alternative, and other pages link
+  to it), a carousel of several `screenshots` (each slide a mounted plate with its own catalogue
+  caption; Previous/Next, brass lozenge indicators, "01 / 04", arrow keys/Home/End, swipe, Enlarge
+  into the shared `ImageViewer` from `Album.jsx`; never advances by itself; without JavaScript all
+  slides are shown, each linked to its full-size copy), a single screenshot, or the placeholder.
+  Decorations must not cover the video, the visible slide or the controls (probe at 320–1440px;
+  over a video the homepage fern is tucked behind the mount).
+- **Photographs, screenshots and videos are private by default.** Nothing reaches the site because it is
   in `masters/`, has a filename, or has alt text: only an entry in `scripts/approved-assets.json`
   with status `approved` (Ericka cleared it) or `preview` (development/preview builds only)
   publishes it. Never set `approved` without Ericka's explicit word. See "Publishing a photograph
   or screenshot" below. Check every photograph for sensitive content (screens, whiteboards,
   papers, badges) before proposing it; captions and alt text come from the data, never guessed; do
   not identify people in group photographs. Masters: `masters/photos/<album>/` (study-abroad,
-  university, hackathons, leadership, personal) and `masters/projects/`; HEIC must be exported as
+  university, hackathons, leadership, personal), `masters/projects/` and `masters/videos/`; HEIC must be exported as
   JPEG first. Screenshots are never cropped or rotated more than slightly (GRC: fictional data only).
 - **Redaction:** `tools/redact_photos.py` paints solid patches (never blur) over listed regions and
   writes redacted copies to `masters/photos/redacted/`. `ncae2026_postComp.jpg` must never be used
-  unredacted (its whiteboard shows credentials); redacted copies exist.
+  unredacted (its whiteboard shows credentials); redacted copies exist. Videos are redacted in the
+  pipeline instead: solid patches listed by frame number in the asset's `redact` entry. The Uvie
+  master (`masters/videos/VandyHacks26.mp4`) shows Ericka's personal email in the iOS keyboard bar
+  (6.7-8.3 s): it is blocked by fingerprint and only its redacted web copy may be published.
+  Review a video at every scene change (keyboard suggestion bars, notifications, home screens).
 - **Unconfirmed content** is kept out of the site and listed in `drafts/private-content.js`
   (course statuses, open dates, project details: `projectChecklist`; personal details and
   photographs still to supply: `cabinetChecklist`).
@@ -261,8 +286,9 @@ src/entry-server.jsx       build-time entry used by the pre-renderer
 src/App.jsx                routes (mirror src/data/pages.js)
 src/data/                  ALL content: pages, profile, links, education (+ coursework, skills),
                            experience (+ leadership, memberships), distinctions, projects
-                           (+ categories; feeds Home, Projects and case studies), screenshots
-                           and photos (resolve cleared derivatives via published.json), albums
+                           (+ categories; feeds Home, Projects and case studies), media
+                           (screenshots, slides and videos) and photos (resolve cleared
+                           derivatives via published.json), albums
                            (photo captions/alt), cabinet (Beyond the Desk), curiosities (pastimes)
 src/components/layout/     FolioLayout, Masthead, OrnamentalNav, Colophon
 src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia (every supplied
@@ -270,8 +296,9 @@ src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia 
                            ribbon, clip, lace, manuscript)
 src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader), Ledger,
                            Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text,
-                           Works (ScreenshotMount, Materials, ProjectLinks), Catalogue,
-                           Album (PhotoAlbum: mounted photos + <dialog> viewer)
+                           Works (ProjectMount: the media chooser, ScreenshotMount, Materials,
+                           ProjectLinks), Media (VideoMount, Carousel), Catalogue,
+                           Album (PhotoAlbum: mounted photos; ImageViewer: the shared <dialog>)
 src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond, Library, Contact;
                            ChapterStub (unused placeholder); NotFound
 src/styles/                tokens · base · ornament · layout · home · about · experience · works ·
@@ -279,10 +306,10 @@ src/styles/                tokens · base · ornament · layout · home · about
                            (index.css imports all)
 src/assets/fonts/          woff2 + OFL licences
 src/assets/img/<group>/    metadata-free derivatives (banners, ornaments, portraits, photos,
-                           projects, textures, vignettes)
+                           projects, covers, videos, textures, vignettes)
 public/                    published verbatim: résumé PDF, favicons, the legacy site
 masters/                   supplied originals (git-ignored, never published)
-tools/optimize_images.py   regenerates derivatives and favicons from masters/
+tools/optimize_images.py   regenerates derivatives, favicons and video web copies from masters/
 tools/specimen/            local typography specimen (not published)
 ```
 
@@ -324,6 +351,10 @@ and `homepage-approved` (the approved homepage, before the About page).
 - The preserved old site (`public/legacy.html`, `archive.html`, `styles.css`, `main.js`,
   `images/`) still carries the retired branding: decide whether to drop it before publishing.
 - Book covers ("book-covers", Open Library) are `preview`: confirm the artwork rights first.
+- Uvie video ("uvie-demo") and Outfit Darling slides ("outfit-darling-*") are `preview`: Ericka to
+  confirm the email redaction, the home-screen opening frame (the preview), teammates' consent and
+  rights. Devpost text for both case studies is still to be supplied (the site refused automated
+  reading).
 - Every photograph and public image is still `preview` in `scripts/approved-assets.json`: a
   release build (`PUBLISH_MODE=release`) fails until Ericka approves them and confirms rights.
 - Artwork licences (CREDITS.md), photography permissions, public contact details and final
@@ -345,26 +376,32 @@ npm run build        # dist/: client build + pre-rendered pages
 npm run preview      # http://localhost:4173/portfolio-website/ (serves dist/ as published)
 ```
 To regenerate images after adding or replacing a master in `masters/`:
-`python tools/optimize_images.py` (needs Pillow, in a venv).
+`python tools/optimize_images.py` (needs Pillow, and imageio-ffmpeg for videos, in a venv).
 
-### Publishing a photograph or screenshot
+### Publishing a photograph, screenshot or video
 
 1. Put the original in `masters/photos/<album>/` or `masters/projects/` (git-ignored; back it up).
    It is private: re-running the image script lists it as "private" and makes nothing from it.
 2. Review it at full size: screens, whiteboards, papers, badges, other people, location data.
 3. Add an entry to `scripts/approved-assets.json` under `assets`, keyed by a short id:
-   `{ "kind": "photo" | "screenshot", "album": "<album>" (photos), "source": "masters/…",
+   `{ "kind": "photo" | "screenshot" | "video", "album": "<album>" (photos), "source": "masters/…",
    "status": "approved", "approved": "<date>", "rights": "own-work" | "confirmed" | "to-confirm",
    "notes": "…" }`. Only Ericka decides `approved`; use `preview` for local review.
 4. Run `python tools/optimize_images.py`. It deletes every previous photo/screenshot derivative,
    then writes clean WebP copies (no metadata) for publishable entries only and records them in
-   `src/assets/img/published.json`.
+   `src/assets/img/published.json`. A video becomes one fast-start MP4 without metadata in
+   `src/assets/img/videos/<id>.mp4`: the streams are copied untouched, or, when the entry lists
+   `redact` patches (`{ "frames": [first, last], "box": [x, y, w, h] }`, 0-based frames, painted in
+   `redactColor`), re-encoded (H.264 CRF 20, a keyframe every 10 s, AAC copied). It is re-made only
+   when the source, the patches or `VIDEO_RECIPE` change.
 5. Describe it: a photo in `src/data/albums.js` (`photoDetails[id]`: album, title, alt, optional
    date, location, credit, caption); a screenshot in its project's `screenshots` in
-   `projects.js` (`file: id`, alt, caption). Nothing shows without alt text.
-6. `npm run build`. The build fails if any image in `dist/` is not design artwork, a recorded
+   `projects.js` (`file: id`, title, alt, caption, materials; several make a carousel); a video as
+   the project's `video` (`file: id`, title, silent, caption, description). Nothing shows without
+   alt text (a title for a video).
+6. `npm run build`. The build fails if any image or video in `dist/` is not design artwork, a recorded
    derivative of a cleared asset, or a cleared `public/` file; if a derivative was placed or
-   changed by hand; or if a blocked file (the original NCAE photo) appears.
+   changed by hand; or if a blocked file (the original NCAE photo, the unredacted Uvie video) appears.
    `PUBLISH_MODE=release` (PowerShell: `$env:PUBLISH_MODE='release'; npm.cmd run build`) also
    rejects `preview` assets and unconfirmed rights: use it before any deployment.
 

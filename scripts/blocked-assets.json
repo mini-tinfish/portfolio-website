@@ -1,4 +1,7 @@
 {
-  "note": "SHA-256 fingerprints of files that must never be published (e.g. the unredacted NCAE photo). The build fails if any appears in dist/.",
-  "sha256": ["4b4f48f497594de05d860d73b76a8d187e90fe0c6ebef9e3c0fea8a390aa37c1"]
+  "note": "SHA-256 fingerprints of files that must never be published: the unredacted NCAE photo and the unredacted Uvie demonstration video (it shows a personal email address). The build fails if any appears in dist/.",
+  "sha256": [
+    "4b4f48f497594de05d860d73b76a8d187e90fe0c6ebef9e3c0fea8a390aa37c1",
+    "1ff4b724da548cd20557d78b11fbbe07c1e0e4a3b14694b32ad2166e9f2b407f"
+  ]
 }

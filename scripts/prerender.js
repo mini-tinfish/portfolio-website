@@ -95,10 +95,10 @@ for (const file of await walk(dist)) {
 }
 console.log('checked dist/ against blocked assets: none found');
 
-// Publication check: every image in dist/ must be one of
-//   - design artwork (src/assets/img/ outside photos/ and projects/),
+// Publication check: every image and video in dist/ must be one of
+//   - design artwork (src/assets/img/ outside photos/, projects/, covers/ and videos/),
 //   - a photo/screenshot derivative recorded in src/assets/img/published.json
-//     whose asset is cleared in scripts/approved-assets.json and whose file
+//     (or video derivative) whose asset is cleared in scripts/approved-assets.json and whose file
 //     still matches its recorded fingerprint, or
 //   - a public/ file listed and cleared in scripts/approved-assets.json.
 // A release build (PUBLISH_MODE=release) accepts only "approved" assets with
@@ -115,15 +115,16 @@ const cleared = (id) => {
 
 const allowed = new Map();   // sha256 -> why it may be published
 const img = path.join(root, 'src', 'assets', 'img');
+const managed = ['photos', 'projects', 'covers', 'videos'];   // made only by tools/optimize_images.py
 for (const file of await walk(img)) {
   const rel = path.relative(img, file).replaceAll('\\', '/');
-  if (['photos/', 'projects/', 'covers/'].some((folder) => rel.startsWith(folder)) ||!/\.(webp|png|jpe?g|svg|avif|gif)$/i.test(rel)) continue;
+  if (managed.some((folder) => rel.startsWith(`${folder}/`)) || !/\.(webp|png|jpe?g|svg|avif|gif)$/i.test(rel)) continue;
   allowed.set(await sha(file), `design artwork ${rel}`);
 }
-// Every file in photos/, projects/ and covers/ must have been made by the pipeline
-// (an entry in published.json); a file placed there by hand is rejected even
-// if it duplicates an approved image.
-for (const folder of ['photos', 'projects', 'covers']) {
+// Every file in photos/, projects/, covers/ and videos/ must have been made by
+// the pipeline (an entry in published.json); a file placed there by hand is
+// rejected even if it duplicates an approved image or video.
+for (const folder of managed) {
   const dir = path.join(img, folder);
   const present = await fs.stat(dir).then(() => true, () => false);
   for (const file of present ? await walk(dir) : []) {
@@ -150,19 +151,20 @@ for (const [id, entry] of Object.entries(manifest)) {
   }
 }
 
-const imageFile = /\.(webp|png|jpe?g|gif|avif|svg|ico|bmp|tiff?|heic)$/i;
+// Images and videos alike: a video in dist/ must be a cleared derivative too.
+const mediaFile = /\.(webp|png|jpe?g|gif|avif|svg|ico|bmp|tiff?|heic|mp4|m4v|mov|webm|ogv|mkv|avi)$/i;
 const rejected = [];
 const preview = new Set();
 for (const file of await walk(dist)) {
-  if (!imageFile.test(file)) continue;
+  if (!mediaFile.test(file)) continue;
   const why = allowed.get(await sha(file));
   if (!why) rejected.push(path.relative(root, file));
   else if (why.endsWith('(preview)')) preview.add(why.replace(' (preview)', ''));
 }
 if (rejected.length) {
-  console.error(`UNAPPROVED images in dist/ (not cleared in scripts/approved-assets.json${release ? ' for release' : ''}):`);
+  console.error(`UNAPPROVED images or videos in dist/ (not cleared in scripts/approved-assets.json${release ? ' for release' : ''}):`);
   for (const file of rejected) console.error(`  ${file}`);
   process.exit(1);
 }
-console.log(`checked dist/ images against scripts/approved-assets.json: all cleared${release ? ' for release' : ''}`);
+console.log(`checked dist/ images and videos against scripts/approved-assets.json: all cleared${release ? ' for release' : ''}`);
 if (preview.size) console.log(`  preview only, not yet cleared for release: ${[...preview].sort().join(', ')}`);

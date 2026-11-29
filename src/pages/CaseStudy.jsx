@@ -1,8 +1,8 @@
 import { Link, useParams } from 'react-router';
 import { featuredProjects, plateNumeral, caseStudyPath } from '../data/projects.js';
-import { screenshotsFor } from '../data/screenshots.js';
+import { mediaFor, screenshotsFor } from '../data/media.js';
 import { SectionHeader } from '../components/content/Headings.jsx';
-import { awardFor, Materials, ProjectLinks, ScreenshotMount, projectMeta } from '../components/content/Works.jsx';
+import { awardFor, Materials, ProjectLinks, ProjectMount, ScreenshotMount } from '../components/content/Works.jsx';
 import NotFound from './NotFound.jsx';
 
 /*
@@ -13,9 +13,19 @@ import NotFound from './NotFound.jsx';
  */
 const PARTS = [
   { id: 'context', title: 'Development Context', has: (p) => p.context, body: (p) => <p>{p.context}</p> },
-  { id: 'motivation', title: 'Problem & Motivation', has: (p) => p.motivation, body: (p) => <p>{p.motivation}</p> },
+  { id: 'motivation', title: 'Inspiration & Motivation', has: (p) => p.motivation, body: (p) => <Paragraphs text={p.motivation} /> },
   { id: 'contributions', title: 'My Contributions', has: (p) => p.contributions?.length, body: (p) => <Items items={p.contributions} /> },
-  { id: 'features', title: 'Features', has: (p) => p.features?.length, body: (p) => <Items items={p.features} /> },
+  {
+    id: 'features',
+    title: 'Features',
+    has: (p) => p.features?.length,
+    body: (p) => (
+      <>
+        {p.featuresIntro && <p className="case-part__intro">{p.featuresIntro}</p>}
+        <Items items={p.features} />
+      </>
+    ),
+  },
   {
     id: 'implementation',
     title: 'How It Works',
@@ -38,16 +48,26 @@ const PARTS = [
   {
     id: 'screenshots',
     title: 'Screenshots',
-    has: (p) => screenshotsFor(p).length > 1,
+    has: (p) => extraScreenshots(p).length > 0,
     body: (p) => (
       <div className="case-gallery">
-        {screenshotsFor(p).slice(1).map((shot) => (
+        {extraScreenshots(p).map((shot) => (
           <ScreenshotMount key={shot.file} shot={shot} sizes="(max-width: 63.99em) 92vw, 30rem" />
         ))}
       </div>
     ),
   },
-  { id: 'lessons', title: 'Challenges & Lessons', has: (p) => p.lessons?.length, body: (p) => <Items items={p.lessons} /> },
+  {
+    id: 'lessons',
+    title: 'Challenges & Lessons',
+    has: (p) => p.lessons?.length,
+    body: (p) => (
+      <>
+        {p.lessonsIntro && <p className="case-part__intro">{p.lessonsIntro}</p>}
+        <Items items={p.lessons} />
+      </>
+    ),
+  },
   {
     id: 'outcomes',
     title: 'Outcomes & Recognition',
@@ -68,7 +88,22 @@ const PARTS = [
       );
     },
   },
+  { id: 'next', title: 'What’s Next', has: (p) => p.next?.length, body: (p) => (
+    <>
+      {p.nextIntro && <p className="case-part__intro">{p.nextIntro}</p>}
+      <Items items={p.next} />
+    </>
+  ) },
 ];
+
+/* Screenshots not already shown as the principal media (a carousel shows them all). */
+function extraScreenshots(project) {
+  return mediaFor(project).type === 'video' ? screenshotsFor(project) : [];
+}
+
+function Paragraphs({ text }) {
+  return [].concat(text).map((paragraph) => <p key={paragraph}>{paragraph}</p>);
+}
 
 function Items({ items }) {
   return (
@@ -84,7 +119,8 @@ function Items({ items }) {
  * A project case study (/projects/<id>/), built entirely from projects.js.
  *
  *   opening  breadcrumb, plate number, title (<h1>), overview, an index card
- *            of the parts below, and the principal screenshot      (leather)
+ *            of the parts below, and the principal media: video,
+ *            carousel or screenshot                               (leather)
  *   body     the parts that have content, beside a catalogue record of
  *            kind, dates, technologies, recognition and links    (green cloth)
  *   turn     the neighbouring plates                             (dark leather)
@@ -135,11 +171,13 @@ export default function CaseStudy() {
             </nav>
           )}
         </div>
-        <ScreenshotMount
-          shot={screenshotsFor(project)[0]}
+        <ProjectMount
+          project={project}
           sizes="(max-width: 63.99em) 92vw, 36rem"
           className="case-opening__figure"
           note={project.notice}
+          describe
+          id="demonstration"
         />
       </div>
 
@@ -164,6 +202,18 @@ export default function CaseStudy() {
               <div>
                 <dt>Developed</dt>
                 <dd>{project.dates.label}</dd>
+              </div>
+            )}
+            {project.event && (
+              <div>
+                <dt>Event</dt>
+                <dd>{project.event}</dd>
+              </div>
+            )}
+            {project.team?.length > 0 && (
+              <div>
+                <dt>Team</dt>
+                <dd>{project.team.join(', ')}</dd>
               </div>
             )}
             {award && (

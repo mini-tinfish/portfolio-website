@@ -227,6 +227,9 @@
   transform: rotate(24deg);
   filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.55));
 }
+/* Over a video it would cover the picture and its controls: tucked behind the
+   mount instead, peeking out from the corner */
+.shot--video .work__fern { z-index: 0; right: -15%; top: -24%; }
 .work__number {
   margin-top: var(--space-m);
   font-family: var(--font-display);
