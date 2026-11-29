@@ -243,12 +243,14 @@ VIDEO_EXTENSIONS = {".mp4", ".mov", ".m4v", ".webm"}
 # size of mostly still screen recordings down at a quality (CRF 20) that keeps
 # interface text crisp. Change "version" whenever these settings change.
 VIDEO_RECIPE = {
-    "version": 2,
+    "version": 3,
     "encode": ["-c:v", "libx264", "-preset", "slow", "-crf", "20", "-tune", "animation",
                "-profile:v", "high", "-level:v", "4.2", "-pix_fmt", "yuv420p", "-g", "600",
                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"],
     "copy": ["-c:v", "copy"],
-    "common": ["-c:a", "copy", "-map_metadata", "-1", "-map_chapters", "-1",
+    "audio_copy": ["-c:a", "copy"],
+    "audio_trimmed": ["-c:a", "aac", "-b:a", "96k"],      # a trimmed track must be re-encoded
+    "common": ["-map_metadata", "-1", "-map_chapters", "-1",
                "-fflags", "+bitexact", "-flags:v", "+bitexact", "-flags:a", "+bitexact",
                "-movflags", "+faststart"],
 }
@@ -258,19 +260,30 @@ def make_video(src: Path, dest: Path, entry: dict) -> dict:
     """Write a web copy of a video (see VIDEO_RECIPE) and return its size,
     dimensions and duration. Redaction patches are solid boxes, never blur:
     "redact": [{"frames": [first, last], "box": [x, y, w, h]}, ...] with
-    0-based frame numbers, painted in "redactColor"."""
+    0-based frame numbers of the ORIGINAL, painted in "redactColor".
+    "trimStart": a frame number: the copy starts there (the patches are
+    painted before the trim, so their numbers never change)."""
     import subprocess
     import imageio_ffmpeg   # pip install imageio-ffmpeg (tooling venv only)
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     patches = entry.get("redact", [])
     colour = entry.get("redactColor", "#000000").lstrip("#")
+    start = entry.get("trimStart", 0)
     cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-map", "0:v:0", "-map", "0:a:0?"]
-    if patches:
-        boxes = ",".join(
-            f"drawbox=x={x}:y={y}:w={w}:h={h}:color=0x{colour}:t=fill:enable='between(n,{a},{b})'"
-            for p in patches for (a, b), (x, y, w, h) in [(p["frames"], p["box"])]
-        )
-        cmd += ["-vf", boxes, *VIDEO_RECIPE["encode"]]
+    filters = [
+        f"drawbox=x={x}:y={y}:w={w}:h={h}:color=0x{colour}:t=fill:enable='between(n,{a},{b})'"
+        for p in patches for (a, b), (x, y, w, h) in [(p["frames"], p["box"])]
+    ]
+    if start:
+        filters.append(f"trim=start_frame={start},setpts=PTS-STARTPTS")
+        probe = imageio_ffmpeg.read_frames(str(src))
+        fps = next(probe)["fps"]
+        probe.close()
+        cmd += ["-af", f"atrim=start={start / fps:.6f},asetpts=PTS-STARTPTS", *VIDEO_RECIPE["audio_trimmed"]]
+    else:
+        cmd += VIDEO_RECIPE["audio_copy"]
+    if filters:
+        cmd += ["-vf", ",".join(filters), *VIDEO_RECIPE["encode"]]
     else:
         cmd += VIDEO_RECIPE["copy"]
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -348,7 +361,7 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
         rel = dest.relative_to(OUT).as_posix()
         recipe = hashlib.sha256(json.dumps({
             "source": hashlib.sha256(src.read_bytes()).hexdigest(),
-            "redact": entry.get("redact", []), "colour": entry.get("redactColor"),
+            "redact": entry.get("redact", []), "colour": entry.get("redactColor"), "trim": entry.get("trimStart", 0),
             "recipe": VIDEO_RECIPE,
         }, sort_keys=True).encode()).hexdigest()
         old = previous.get(rel)

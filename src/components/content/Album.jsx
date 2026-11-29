@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 
 const cx = (...names) => names.filter(Boolean).join(' ');
 const largest = (photo) => photo.files[photo.files.length - 1][0];
@@ -12,6 +13,8 @@ const largest = (photo) => photo.files[photo.files.length - 1][0];
  *
  * `photos` come from src/data/photos.js; nothing renders for an empty album.
  * `decorations` maps a photo's index to supplied artwork placed around it.
+ * `sizes` is a sizes string, or a function of the index (a lead photograph
+ * shown larger than the rest).
  */
 export function PhotoAlbum({ photos, label, className, sizes = '(max-width: 47.99em) 90vw, 24rem', decorations = {} }) {
   const triggerRef = useRef(null);
@@ -38,7 +41,7 @@ export function PhotoAlbum({ photos, label, className, sizes = '(max-width: 47.9
                     <img
                       src={photo.files[0][0]}
                       srcSet={photo.files.map(([file, w]) => `${file} ${w}w`).join(', ')}
-                      sizes={sizes}
+                      sizes={typeof sizes === 'function' ? sizes(index) : sizes}
                       width={photo.width}
                       height={photo.height}
                       alt={photo.alt}
@@ -149,5 +152,28 @@ export function ImageViewer({ items, current, onChange, onClose, label = 'Image'
         </button>
       </div>
     </dialog>
+  );
+}
+
+/**
+ * One themed album with its own heading (and an optional link, e.g. to the
+ * project it belongs to). `id` is the anchor other pages link to.
+ */
+export function AlbumSet({ id, title, intro, photos, link, className, children, ...albumProps }) {
+  if (!photos.length) return null;
+  return (
+    <section className={cx('album-set', className)} id={id} aria-labelledby={`${id}-title`}>
+      <h3 className="album-set__title" id={`${id}-title`}>{title}</h3>
+      {intro && <p className="album-set__intro">{intro}</p>}
+      <PhotoAlbum photos={photos} label={title} {...albumProps} />
+      {children}
+      {link && (
+        <p className="album-set__link">
+          <Link className="link-arrow" to={link.to}>
+            {link.label} <span className="link-arrow__mark" aria-hidden="true">→</span>
+          </Link>
+        </p>
+      )}
+    </section>
   );
 }

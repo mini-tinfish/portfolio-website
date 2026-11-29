@@ -262,7 +262,7 @@
 /* ---- Narrow screens: one reading column, fewer overlaps ---------------------- */
 @media (max-width: 63.99em) {
   .cabinet__opening { grid-template-columns: minmax(0, 1fr); }
-  .cabinet__contents { grid-column: 1; grid-row: auto; justify-self: start; margin-top: var(--space-xl); min-width: 15rem; }
+  .cabinet__contents { grid-column: 1; grid-row: auto; justify-self: start; margin-top: var(--space-xl); min-width: 15rem; padding-top: 1.9rem; }
   .cabinet__pair { grid-template-columns: minmax(0, 1fr); }
   .music { margin-top: calc(var(--space-2xl) * 1.35); }
   .pursuits__layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }

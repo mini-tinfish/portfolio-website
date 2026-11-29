@@ -83,6 +83,307 @@
     "height": 1113,
     "sha256": "f9f9d6a587b51d7ad57ae11679519e68930d90de15b9089e5eceaa8228ff227e"
   },
+  "photos/study-abroad/abroad1-600.webp": {
+    "asset": "abroad1",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "de96486c67eecfc13da658ba114a80649f688d6ea6e483deab1dc56d91147b95"
+  },
+  "photos/study-abroad/abroad1-1024.webp": {
+    "asset": "abroad1",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "0216c454e5c4a65d373cb3aebfea4f76051336448449c97ed20037bfef9e1c5c"
+  },
+  "photos/study-abroad/abroad2-600.webp": {
+    "asset": "abroad2",
+    "kind": "photo",
+    "width": 600,
+    "height": 326,
+    "sha256": "93fcf06ce45f414aab440b7d450bb77c894c36471aa2259f31440a391d0ecae9"
+  },
+  "photos/study-abroad/abroad2-1200.webp": {
+    "asset": "abroad2",
+    "kind": "photo",
+    "width": 1200,
+    "height": 652,
+    "sha256": "056b22820e7edf36580fa76c3ad087d9333a99ca0e4f52170460c0c7a781d49d"
+  },
+  "photos/study-abroad/abroad3-576.webp": {
+    "asset": "abroad3",
+    "kind": "photo",
+    "width": 576,
+    "height": 768,
+    "sha256": "3c93a962f7ea33ccac80e34b7f7eb315e7dbbf62f7dfaf8f14f5559ef4eec399"
+  },
+  "photos/study-abroad/abroad4-600.webp": {
+    "asset": "abroad4",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "dbfc12927fb4a5d5f8c8469359f13f6c0639c85069e3c72d2c389d51b98814ff"
+  },
+  "photos/study-abroad/abroad4-1024.webp": {
+    "asset": "abroad4",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "3430fe8285ca27f9d1f46508fc6c20a65ccc00d4af2d57856630d89cf099168a"
+  },
+  "photos/study-abroad/abroad5-600.webp": {
+    "asset": "abroad5",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "74ccf008f1873b3847642e826b43b3d166a0f230b6c468ff84ee2a4380aa9927"
+  },
+  "photos/study-abroad/abroad5-1024.webp": {
+    "asset": "abroad5",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "45c361c3fa266c5fe587ae57aff3d461c9dd8f5bfeeb010f4627f12435de4794"
+  },
+  "photos/study-abroad/abroad6-600.webp": {
+    "asset": "abroad6",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "2292652a04a93ec77ca28b409c341f9748c38421dce1588d2e6cf00761417533"
+  },
+  "photos/study-abroad/abroad6-1024.webp": {
+    "asset": "abroad6",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "f758a30aaef9112b166d044164a9ccfcc440ef6728b4bbf7822afd6514081ff8"
+  },
+  "photos/study-abroad/abroad7-576.webp": {
+    "asset": "abroad7",
+    "kind": "photo",
+    "width": 576,
+    "height": 768,
+    "sha256": "20ac914458bf9ee8933e87aef7cbf722d845d38b3aa43089401aa356aea30c51"
+  },
+  "photos/professional/grcsoc1-600.webp": {
+    "asset": "grcsoc1",
+    "kind": "photo",
+    "width": 600,
+    "height": 800,
+    "sha256": "9bb70853e17667c827e0794e4f6c5cb63acccfd91bc84a194b65e7d4d8cdbef7"
+  },
+  "photos/professional/grcsoc1-768.webp": {
+    "asset": "grcsoc1",
+    "kind": "photo",
+    "width": 768,
+    "height": 1024,
+    "sha256": "3c99cfdc5a27a9033c5edc330b0e776d1551aea012f38cbe2cc09574309dc175"
+  },
+  "photos/professional/grcsoc2-600.webp": {
+    "asset": "grcsoc2",
+    "kind": "photo",
+    "width": 600,
+    "height": 515,
+    "sha256": "b5e5f7e77444133cf5ab1e6fbc452ab6dd3a1e2c6b97c59918c386fa83a614a1"
+  },
+  "photos/professional/grcsoc2-1010.webp": {
+    "asset": "grcsoc2",
+    "kind": "photo",
+    "width": 1010,
+    "height": 867,
+    "sha256": "6074a1a861eda0f2049ad01c4a26a2415bdb3ae5922fcb81616fcc7135105b59"
+  },
+  "photos/hackathons/gwc-mini-hackathon/studysync-600.webp": {
+    "asset": "studysync",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "7b95e55de59aa240f822b36944febb39fc70eaacfbd84dc635b239187b23271b"
+  },
+  "photos/hackathons/gwc-mini-hackathon/studysync-1200.webp": {
+    "asset": "studysync",
+    "kind": "photo",
+    "width": 1200,
+    "height": 900,
+    "sha256": "7f01e7025d318ed1775d27bb49b94cba9258194c1a9b50a5374c2ea79747babf"
+  },
+  "photos/hackathons/swamphacks/swamphacks1-600.webp": {
+    "asset": "swamphacks1",
+    "kind": "photo",
+    "width": 600,
+    "height": 400,
+    "sha256": "fffb24019542aa86f5b18ccee820806210ab1923692673923f27adf5ebed9a86"
+  },
+  "photos/hackathons/swamphacks/swamphacks1-1200.webp": {
+    "asset": "swamphacks1",
+    "kind": "photo",
+    "width": 1200,
+    "height": 800,
+    "sha256": "13ee1f99a560de68f29ab3d999013bbf8578af0ff6da930f68741d620ec6cb54"
+  },
+  "photos/hackathons/swamphacks/swamphacks2-600.webp": {
+    "asset": "swamphacks2",
+    "kind": "photo",
+    "width": 600,
+    "height": 337,
+    "sha256": "b1de54f1676c827ad77c8991b44fd97168ffcf0cfd826b5494cd65ce47555ca9"
+  },
+  "photos/hackathons/swamphacks/swamphacks2-1200.webp": {
+    "asset": "swamphacks2",
+    "kind": "photo",
+    "width": 1200,
+    "height": 673,
+    "sha256": "0ae660129b85433ec3bddb4f1201e20576163b6c8b5a00f1203082f3de75b2f2"
+  },
+  "photos/hackathons/swamphacks/swamphacks3-600.webp": {
+    "asset": "swamphacks3",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "d2f47b32ade722859a8e33b6a70f8df5e73f7acfb7c2d5eb8f856603ca32dcc3"
+  },
+  "photos/hackathons/swamphacks/swamphacks3-1024.webp": {
+    "asset": "swamphacks3",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "86f22f3cedb0a913300a4b41bbb327a8e05a0002277cdd5eec60eb681c791e1c"
+  },
+  "photos/hackathons/swamphacks/swamphacks4-600.webp": {
+    "asset": "swamphacks4",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "a6f318622decbf229cee665d9e1b9dffedb6adf9694b327de78011c4cdb32e4c"
+  },
+  "photos/hackathons/swamphacks/swamphacks4-1024.webp": {
+    "asset": "swamphacks4",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "18787ad55abbf357e7eea4d9f51daf3e78f7880ae9dd1dd4b5e4bf2dce98cc1d"
+  },
+  "photos/hackathons/vandyhacks/vandyhacks1-600.webp": {
+    "asset": "vandyhacks1",
+    "kind": "photo",
+    "width": 600,
+    "height": 400,
+    "sha256": "ab6634cb24d4e74e6ebdf9c674d1b0019fb0b15f4bc9472de2a433b5dc7a50c6"
+  },
+  "photos/hackathons/vandyhacks/vandyhacks1-1200.webp": {
+    "asset": "vandyhacks1",
+    "kind": "photo",
+    "width": 1200,
+    "height": 800,
+    "sha256": "738ae93c4886f71052844ea8808efbe3582c058e64d8e2bfc1140a054e65bfe3"
+  },
+  "photos/hackathons/vandyhacks/vandyhacks2-600.webp": {
+    "asset": "vandyhacks2",
+    "kind": "photo",
+    "width": 600,
+    "height": 400,
+    "sha256": "8e4d9e077273c7559c6169c3608e507f7a754d467cbf9b0c4e9625330941850b"
+  },
+  "photos/hackathons/vandyhacks/vandyhacks2-1200.webp": {
+    "asset": "vandyhacks2",
+    "kind": "photo",
+    "width": 1200,
+    "height": 800,
+    "sha256": "715a564ec68f0d82cb96acd0b1b8c3c71b99d358de8de20c09c59022464d9711"
+  },
+  "photos/hackathons/vandyhacks/vandyhacks3-600.webp": {
+    "asset": "vandyhacks3",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "5fb2637e81e0a899fbf1a95a8ad27859889086a43c99a2e78888c17711d5dc41"
+  },
+  "photos/hackathons/vandyhacks/vandyhacks3-1024.webp": {
+    "asset": "vandyhacks3",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "78c525a4156a51a68ee424ac25cd5fef900c0ba8b28a5a307e162db730b5b61c"
+  },
+  "photos/hackathons/vandyhacks/vandyhacks4-600.webp": {
+    "asset": "vandyhacks4",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "80ea20bbf645a42934d6df833903afb5bf29e85b60c8db9da10a2f6b4fd85dcf"
+  },
+  "photos/hackathons/vandyhacks/vandyhacks4-1024.webp": {
+    "asset": "vandyhacks4",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "25eef7e9713eec7ec219945cc2bcf326fbbaab65603d992138f70cd6feac5e45"
+  },
+  "photos/leadership/zeta-tau-alpha/zta1-600.webp": {
+    "asset": "zta1",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "f8d9277d0d4a0d9cb6120731486f406b047aeac2daf45d06241b758d66c377e4"
+  },
+  "photos/leadership/zeta-tau-alpha/zta1-1024.webp": {
+    "asset": "zta1",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "9a43c5464ddbb02ea87c2279e9b222884323a992d6602062d825d99fb3233cfc"
+  },
+  "photos/leadership/zeta-tau-alpha/zta2-576.webp": {
+    "asset": "zta2",
+    "kind": "photo",
+    "width": 576,
+    "height": 768,
+    "sha256": "ad5e89c9122704fb0c459a91ebe6a15be27e329a06ef19a029d905f640d75bde"
+  },
+  "photos/leadership/zeta-tau-alpha/zta3-600.webp": {
+    "asset": "zta3",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "1f929d63ce53bb8fa5d17b4e5e6eb91ab03f176dc9d06adb5359aaecfe299e81"
+  },
+  "photos/leadership/zeta-tau-alpha/zta3-1024.webp": {
+    "asset": "zta3",
+    "kind": "photo",
+    "width": 1024,
+    "height": 768,
+    "sha256": "6d59fa67378ae62e7a115ca11a5ea4d2419bcb15185be35d0448e1abb89bc4a8"
+  },
+  "photos/leadership/zeta-tau-alpha/zta4-576.webp": {
+    "asset": "zta4",
+    "kind": "photo",
+    "width": 576,
+    "height": 768,
+    "sha256": "ea312e597c218219d7929956bcbc2e6f926f74cc90f78e9451d181d14927a7c1"
+  },
+  "photos/leadership/zeta-tau-alpha/zta5-512.webp": {
+    "asset": "zta5",
+    "kind": "photo",
+    "width": 512,
+    "height": 768,
+    "sha256": "86c292096c4b5b7cdc59384cc54b5b63d91526a8d8540f78b69916d55875f2a6"
+  },
+  "photos/leadership/zeta-tau-alpha/zta6-600.webp": {
+    "asset": "zta6",
+    "kind": "photo",
+    "width": 600,
+    "height": 400,
+    "sha256": "02c37379d9abc6bd4cc22596fd1802bc1f8f75ba581963b2a41d2b16a4e0ce4c"
+  },
+  "photos/leadership/zeta-tau-alpha/zta6-1200.webp": {
+    "asset": "zta6",
+    "kind": "photo",
+    "width": 1200,
+    "height": 800,
+    "sha256": "9763d270dd92fee63582665a49908395fb28ca6aeb32b9b558b2d119f9cae49e"
+  },
   "covers/red-queen-aveyard-180.webp": {
     "asset": "book-covers",
     "kind": "cover",
@@ -1103,10 +1404,10 @@
     "kind": "video",
     "width": 1920,
     "height": 1080,
-    "duration": 177.35,
-    "bytes": 16053093,
-    "recipe": "c6e5746467d5affbcb02cd9a028aaacbbb4a76245696ac7b85cbd26e19e87901",
-    "sha256": "eb2e4cdcaaa1a04905acd6085812ac486965d9390cfc4f661bd5e54686700bd3"
+    "duration": 173.55,
+    "bytes": 15881251,
+    "recipe": "0ac0646d00205796ce587481bdb88e05cd2c4627bb933722f473283d40b4e9c1",
+    "sha256": "35acc250236027b9ffea8022195cf81d82c4aeb11354aa43fd389b1f4cd647ca"
   },
   "projects/outfit-darling-closet-800.webp": {
     "asset": "outfit-darling-closet",

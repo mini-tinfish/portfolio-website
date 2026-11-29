@@ -179,10 +179,34 @@ and thoughtful composition, not from generated ornament.
   unredacted (its whiteboard shows credentials); redacted copies exist. Videos are redacted in the
   pipeline instead: solid patches listed by frame number in the asset's `redact` entry. The Uvie
   master (`masters/videos/VandyHacks26.mp4`) shows Ericka's personal email in the iOS keyboard bar
-  (6.7-8.3 s): it is blocked by fingerprint and only its redacted web copy may be published.
+  (6.7-8.3 s): it is blocked by fingerprint and only its redacted web copy may be published. The
+  web copy also starts at frame 228 (`trimStart`: her phone's home screen is cut; the preview is
+  Uvie's "Welcome back" screen); patches are numbered in the original's frames and painted
+  before the trim. The November 2026 photographs with redacted copies (grcsoc1 contact band,
+  grcsoc2 QR codes, swamphacks1-2 badges, vandyhacks3 laptop screens, zta2 ID card) are published
+  only from `masters/photos/redacted/*.png` (lossless, sRGB; regions in `tools/redact_photos.py`,
+  `python tools/redact_photos.py <name>` redoes one); their originals are blocked by fingerprint.
+  `grcsoc3` is private until Ericka confirms its context.
   Review a video at every scene change (keyboard suggestion bars, notifications, home screens).
+- **Photograph albums (November 2026):** 25 photographs in `masters/photos/` (study-abroad/,
+  professional/grc-soc/, hackathons/{gwc-mini-hackathon,swamphacks,vandyhacks}/,
+  leadership/zeta-tau-alpha/). Each photo's record is split: public fields (album, title, caption,
+  alt, optional date/location/credit) in `src/data/albums.js`; status, rights, fingerprints and
+  the private review notes in `scripts/approved-assets.json` (read only by the build scripts,
+  never bundled). Albums: Study Abroad (England, Summer 2026), Professional Experiences,
+  VandyHacks XII, SwampHacks XII, Girls Who Code Mini Hackathon (`group: 'hackathons'`, each
+  linked to its case study), Zeta Tau Alpha, plus the earlier ones. `AlbumSet` (Album.jsx) is a
+  titled album with an anchor (`#album-<id>`); `PhotoAlbum` takes per-photo `sizes`. Placements
+  (no photo repeated more than twice): Cabinet — the travel album (Hampton Court first, two columns,
+  a pressed flower), a "Hackathon Albums" entry (VandyHacks staggered, SwampHacks on lace, the mini
+  hackathon alone), the ZTA album in Life on Campus (Think Pink first, a fern); About — abroad5
+  with the programme and a link under Education; Experience — grcsoc1/2 as "Awareness outreach"
+  beneath the GRC ledger (`outreach` in experience.js), zta6 beside the memberships (membership,
+  not the recruitment logistics role); case studies — a `teamSection` part (Team & Development for
+  Uvie and Outfit Darling, Team & Recognition for StudySync, no award claimed). Photographs keep
+  their proportions (upright ones are mounted narrower); no filters. Styles in `albums.css`.
 - **Unconfirmed content** is kept out of the site and listed in `drafts/private-content.js`
-  (course statuses, open dates, project details: `projectChecklist`; personal details and
+  (course statuses, open dates, project details: `projectChecklist`; photographs: `photoChecklist`; personal details and
   photographs still to supply: `cabinetChecklist`).
 - **Beyond the Desk ("Cabinet of Curiosities"):** the most scrapbook-like page and deliberately not
   a stack of full-width bands: one continuous dark-leather album page with objects laid on it at
@@ -303,7 +327,7 @@ src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader),
 src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond, Library, Contact;
                            ChapterStub (unused placeholder); NotFound
 src/styles/                tokens · base · ornament · layout · home · about · experience · works ·
-                           cabinet · library (+ generated library-books) · correspondence · pages
+                           cabinet · albums · library (+ generated library-books) · correspondence · pages
                            (index.css imports all)
 src/assets/fonts/          woff2 + OFL licences
 src/assets/img/<group>/    metadata-free derivatives (banners, ornaments, portraits, photos,
@@ -353,8 +377,10 @@ and `homepage-approved` (the approved homepage, before the About page).
   `images/`) still carries the retired branding: decide whether to drop it before publishing.
 - Book covers ("book-covers", Open Library) are `preview`: confirm the artwork rights first.
 - Uvie video ("uvie-demo") and Outfit Darling slides ("outfit-darling-*") are `preview`: Ericka to
-  confirm the email redaction, the home-screen opening frame (the preview), teammates' consent and
-  rights. Devpost text for both case studies is still to be supplied (the site refused automated
+  confirm the email redaction, the trimmed opening, the "Nashville" profile location, teammates'
+  consent and rights.
+- The 24 November 2026 photographs are `preview` (grcsoc3 `private`): approval, redactions, other
+  people's consent, organisational permissions and credits (see `photoChecklist`). Devpost text for both case studies is still to be supplied (the site refused automated
   reading).
 - Every photograph and public image is still `preview` in `scripts/approved-assets.json`: a
   release build (`PUBLISH_MODE=release`) fails until Ericka approves them and confirms rights.

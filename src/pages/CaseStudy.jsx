@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router';
 import { featuredProjects, plateNumeral, caseStudyPath } from '../data/projects.js';
 import { mediaFor, screenshotsFor } from '../data/media.js';
+import { albumById, photos } from '../data/photos.js';
+import { PhotoAlbum } from '../components/content/Album.jsx';
 import { SectionHeader } from '../components/content/Headings.jsx';
 import { awardFor, Materials, ProjectLinks, ProjectMount, ScreenshotMount } from '../components/content/Works.jsx';
 import NotFound from './NotFound.jsx';
@@ -58,6 +60,32 @@ const PARTS = [
     ),
   },
   {
+    id: 'team',
+    title: (p) => p.teamSection.title,
+    has: (p) => teamPhotos(p).length > 0,
+    body: (p) => {
+      const album = albumById(p.teamSection.album);
+      return (
+        <>
+          {p.teamSection.intro && <p className="case-part__intro">{p.teamSection.intro}</p>}
+          <PhotoAlbum
+            photos={teamPhotos(p)}
+            label={p.teamSection.title}
+            className="album--team"
+            sizes={(index) => (index === 0 ? '(max-width: 63.99em) 90vw, 28rem' : '(max-width: 63.99em) 80vw, 20rem')}
+          />
+          {album && (
+            <p className="case-part__more">
+              <Link className="link-arrow" to={`/beyond/#album-${album.id}`}>
+                The {album.title} album <span className="link-arrow__mark" aria-hidden="true">→</span>
+              </Link>
+            </p>
+          )}
+        </>
+      );
+    },
+  },
+  {
     id: 'lessons',
     title: 'Challenges & Lessons',
     has: (p) => p.lessons?.length,
@@ -95,6 +123,13 @@ const PARTS = [
     </>
   ) },
 ];
+
+/* The project's team photographs that are cleared and described. */
+function teamPhotos(project) {
+  return (project.teamSection?.photos ?? []).map((id) => photos[id]).filter(Boolean);
+}
+
+const titleOf = (part, project) => (typeof part.title === 'function' ? part.title(project) : part.title);
 
 /* Screenshots not already shown as the principal media (a carousel shows them all). */
 function extraScreenshots(project) {
@@ -164,7 +199,7 @@ export default function CaseStudy() {
               <ol className="journal-index__list" role="list">
                 {parts.map((part) => (
                   <li key={part.id}>
-                    <a href={`#${part.id}`}>{part.title}</a>
+                    <a href={`#${part.id}`}>{titleOf(part, project)}</a>
                   </li>
                 ))}
               </ol>
@@ -185,7 +220,7 @@ export default function CaseStudy() {
         <div className="case-body__parts">
           {parts.map((part) => (
             <section className="case-part" key={part.id} id={part.id} aria-labelledby={`${part.id}-title`}>
-              <SectionHeader id={`${part.id}-title`} title={part.title} />
+              <SectionHeader id={`${part.id}-title`} title={titleOf(part, project)} />
               {part.body(project)}
             </section>
           ))}

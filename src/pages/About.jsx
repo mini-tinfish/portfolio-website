@@ -4,6 +4,8 @@ import { courseAreas, coursework, education, skills } from '../data/education.js
 import { leadership, memberships } from '../data/experience.js';
 import { curiosities } from '../data/curiosities.js';
 import { photos } from '../data/photos.js';
+import { travels } from '../data/cabinet.js';
+import { PhotoAlbum } from '../components/content/Album.jsx';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
 import { DateRange } from '../components/content/Text.jsx';
@@ -133,6 +135,25 @@ export default function About() {
             ))}
           </div>
         </details>
+
+        {photos.abroad5 && (
+          <aside className="abroad-note" aria-labelledby="abroad-note-title">
+            <PhotoAlbum
+              photos={[photos.abroad5]}
+              label="Study abroad"
+              className="album--single abroad-note__photo"
+              sizes="(max-width: 47.99em) 80vw, 19rem"
+            />
+            <div className="abroad-note__text paper-sheet">
+              <p className="abroad-note__kicker">Study abroad</p>
+              <h3 className="abroad-note__title" id="abroad-note-title">{travels.programme}</h3>
+              <p className="abroad-note__dates">{travels.dates.label}</p>
+              <p className="abroad-note__link">
+                <ChapterLink to="/beyond/#travels">The travel journal and album</ChapterLink>
+              </p>
+            </div>
+          </aside>
+        )}
       </section>
 
       {/* ----------------------------------------------------- technical */}

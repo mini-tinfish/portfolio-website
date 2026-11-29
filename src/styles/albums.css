@@ -1,0 +1,163 @@
+/* ==========================================================================
+   PHOTOGRAPHS — themed albums in the Cabinet, team photographs in the case
+   studies, and the small keepsakes on About and Experience. Every photograph
+   keeps its own proportions in a brass-cornered mount (.album__link, in
+   cabinet.css); decorations sit behind the mounts and clear of captions.
+   ========================================================================== */
+
+/* ---- A themed album ---------------------------------------------------------- */
+.album-set { position: relative; margin-top: var(--space-2xl); }
+.album-set__title { font-size: var(--size-h3); line-height: 1.25; }
+.album-set__intro { margin-top: 0.2rem; max-width: 56ch; color: var(--color-text-muted); }
+.album-set .album { margin-top: var(--space-m); }
+.album-set__link { margin-top: var(--space-m); }
+
+/* Personal albums: titles in a small hand */
+.album-set--travel .album__title,
+.album-set--zta .album__title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+/* A pressed flower or fern tucked behind a mount's corner, never over it */
+.album__flower { z-index: 0; right: -2.4rem; top: -2.9rem; width: 6.5rem; transform: rotate(16deg); }
+.album__fern { z-index: 0; left: -2.6rem; top: -2.8rem; width: 6rem; transform: rotate(-26deg); filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.5)); }
+.album__lace {                         /* lace peeking out from under a mount */
+  z-index: 0;
+  left: -6%;
+  width: 112%;
+  top: calc(100% - 0.7rem);
+  transform: scaleY(-1) rotate(-0.6deg);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.6));
+}
+
+/* ---- Travels: the lead photograph across two columns, the rest staggered ------ */
+.album-set--travel { margin-top: var(--space-2xl); }
+.album-set--travel .album { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--space-l); }
+.album-set--travel .album__item:first-child { grid-column: 1 / span 2; }
+.album-set--travel .album__item:first-child .album__link { transform: rotate(-0.5deg); }
+.album-set--travel .album__item:nth-child(2) { margin-top: 3rem; }
+.album-set--travel .album__item:nth-child(4) { margin-top: 2.25rem; }
+.album-set--travel .album__item:nth-child(6) { margin-top: 1.5rem; }
+.album-set--travel .album__item:nth-child(7) { margin-top: 2.75rem; }
+
+/* ---- Hackathon albums: three sets, each laid differently ---------------------- */
+.hackathons__shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-xl) clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: start;
+}
+.hackathons .album-set { margin-top: var(--space-xl); }
+.album-set--vandyhacks { grid-column: 1 / -1; }
+.album-set--vandyhacks .album { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.album-set--vandyhacks .album__item:nth-child(2) { margin-top: 2.5rem; }
+.album-set--vandyhacks .album__item:nth-child(3) { margin-top: 1rem; }
+.album-set--vandyhacks .album__item:nth-child(4) { margin-top: 3.25rem; }
+.album-set--swamphacks .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.album-set--swamphacks .album__item:nth-child(even) { margin-top: 2.25rem; }
+/* The lace is 0.095 times its width tall (112% of the mount): the caption clears it */
+.album-set--swamphacks .album__item:first-child .album__caption { margin-top: calc(10.7% + 0.4rem); }
+.album-set--gwc-mini-hackathon { margin-top: calc(var(--space-xl) + 3rem); }
+.album-set--gwc-mini-hackathon .album { grid-template-columns: minmax(0, 24rem); }
+.album-set--gwc-mini-hackathon .album__item .album__link { transform: rotate(1.3deg); }
+
+/* ---- Zeta Tau Alpha: Think Pink first and largest ------------------------------ */
+.album-set--zta .album { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.album-set--zta .album__item:first-child { grid-column: 1 / span 2; }
+.album-set--zta .album__item:nth-child(2) { margin-top: 2.25rem; }
+.album-set--zta .album__item:nth-child(3) { margin-top: 0.75rem; }
+.album-set--zta .album__item:nth-child(5) { margin-top: 2rem; }
+.album-set--zta .album__item:nth-child(6) { margin-top: 0.75rem; }
+
+/* Upright photographs are mounted narrower, so they do not tower over the rest */
+.album-set .album__item--portrait .album__photo { width: 78%; margin-inline: auto; }
+
+/* ---- Single keepsakes --------------------------------------------------------- */
+.album--single { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+
+/* About: a study-abroad keepsake beneath Education */
+.abroad-note {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 21rem);
+  gap: var(--space-l) var(--space-xl);
+  align-items: center;
+  margin-top: var(--space-2xl);
+}
+.abroad-note__text { padding: var(--space-m) var(--space-l); color: var(--ink); box-shadow: 0 14px 22px -16px rgb(0 0 0 / 0.9); }
+.abroad-note__kicker { font-family: var(--font-display); font-size: var(--size-small); color: var(--ink-red); }
+.abroad-note__title { font-size: var(--size-h3); line-height: 1.25; color: var(--ink); }
+.abroad-note__dates { margin-top: 0.1rem; font-size: var(--size-small); color: var(--ink-muted); }
+.abroad-note__link { margin-top: var(--space-xs); }
+
+/* Experience: awareness outreach beneath the GRC ledger */
+.outreach {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: var(--space-m) var(--space-xl);
+  align-items: start;
+  max-width: 54rem;
+  margin-top: var(--space-l);
+}
+.outreach__title { font-size: 1.2rem; line-height: 1.3; }
+.outreach__note p { margin-top: 0.3rem; font-size: var(--size-small); color: var(--color-text-muted); }
+.album--outreach { margin-top: 0; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
+.album--outreach .album__item:nth-child(2) { margin-top: 2.5rem; }
+
+/* Experience: memberships beside one photograph */
+.xp-memberships__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  gap: var(--space-l) var(--space-2xl);
+  align-items: start;
+}
+.xp-memberships__layout .xp-memberships { grid-template-columns: minmax(0, 1fr); }
+.xp-memberships__keepsake { margin-top: 0.5rem; }
+.xp-memberships__album { margin-top: var(--space-xs); }
+
+/* Case studies: team photographs */
+.album--team { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin-top: var(--space-s); }
+.album--team .album__item:nth-child(2) { margin-top: 3rem; }
+.album--team:has(> :only-child) { grid-template-columns: minmax(0, 28rem); }
+.case-part__more { margin-top: var(--space-m); }
+
+/* ---- Narrow screens ------------------------------------------------------------- */
+@media (max-width: 63.99em) {
+  .hackathons__shelf { grid-template-columns: minmax(0, 1fr); }
+  .album-set--gwc-mini-hackathon { margin-top: var(--space-xl); }
+  .album-set--vandyhacks .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album-set--vandyhacks .album__item:nth-child(n) { margin-top: 0; }
+  .album-set--vandyhacks .album__item:nth-child(even) { margin-top: 2rem; }
+  .album-set--travel .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album-set--travel .album__item:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .album-set--travel .album__item:nth-child(n) { margin-top: 0; }
+  .album-set--travel .album__item:nth-child(odd):not(:first-child) { margin-top: 2rem; }
+  .album-set--zta .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album-set--zta .album__item:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .album-set--zta .album__item:nth-child(n) { margin-top: 0; }
+  .album-set--zta .album__item:nth-child(odd):not(:first-child) { margin-top: 2rem; }
+  .outreach { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+  .outreach__note { padding-right: calc(7% + 2.9rem); }   /* clear of the ribbon hanging from the ledger */
+  .xp-memberships__layout { grid-template-columns: minmax(0, 1fr); }
+  .xp-memberships__keepsake { max-width: 22rem; }
+}
+@media (max-width: 47.99em) {
+  .album-set--travel .album,
+  .album-set--zta .album,
+  .album-set--vandyhacks .album,
+  .album-set--swamphacks .album,
+  .album--team,
+  .album--outreach { grid-template-columns: minmax(0, 1fr); }
+  .album-set .album__item:nth-child(n),
+  .album--team .album__item:nth-child(n),
+  .album--outreach .album__item:nth-child(n) { margin-top: 0; }
+  .album-set--swamphacks .album__item:first-child .album__caption { margin-top: calc(10.7% + 0.4rem); }
+  .abroad-note { grid-template-columns: minmax(0, 1fr); max-width: 22rem; }
+  .album--outreach { max-width: 20rem; }
+  .album__flower { width: 4.75rem; right: -0.75rem; top: -2.2rem; }
+  .album__fern { width: 4.5rem; left: -0.75rem; top: -2rem; }
+}

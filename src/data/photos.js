@@ -39,3 +39,4 @@ export const photos = Object.fromEntries(
 export const albumPhotos = (albumId) => Object.values(photos).filter((photo) => photo.album === albumId);
 
 export { albums };
+export { albumById } from './albums.js';

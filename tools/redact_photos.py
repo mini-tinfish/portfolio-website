@@ -11,8 +11,16 @@ tools/optimize_images.py.
 This file records only rectangle coordinates, never what was underneath.
 
 Usage (from the repository root, with Pillow installed in a venv):
-    python tools/redact_photos.py
+    python tools/redact_photos.py            # every source below
+    python tools/redact_photos.py grcsoc1    # only sources whose path contains "grcsoc1"
+
+A region is (left, top, right, bottom, sample): the patch colour is the median
+of the sample box, or the sample is an (r, g, b) colour given directly (for a
+QR code or a badge, whose own pixels give no sensible colour). "format": "png"
+writes a lossless copy (used for the WebP photographs, so the web copies are
+not compressed twice); the default is JPEG.
 """
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageFilter, ImageStat
@@ -21,7 +29,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "masters" / "photos" / "redacted"
 
 # source -> {"regions": [(left, top, right, bottom, sample_box)], "crop": box or None}
-# Coordinates are in the original image's pixels (2880 x 2160).
+# Coordinates are in each original image's own pixels.
+CREAM = (226, 221, 210)     # a blank badge or card
+PAPER = (230, 230, 226)     # blank paper where a QR code was
 REDACTIONS = {
     # NCAE Cyber Games, after the regional results: a whiteboard behind the team
     # shows credentials (above and either side of the left-hand team member).
@@ -34,16 +44,67 @@ REDACTIONS = {
         ],
         "crop": (0, 560, 2880, 2160),                    # also offer a tighter crop
     },
+
+    # ---- November 2026 photographs (reviewed at full resolution, 28 Nov 2026) ----
+    # GRC awareness outreach: the lobby sign's contact band (office phone numbers
+    # and a compliance email address).
+    "masters/photos/professional/grc-soc/grcsoc1.webp": {
+        "regions": [(0, 96, 246, 131, (0, 96, 246, 131))],
+        "format": "png",
+    },
+    # Poster on the bulletin board: the QR codes on the other flyers.
+    "masters/photos/professional/grc-soc/grcsoc2.webp": {
+        "regions": [
+            (376, 142, 400, 176, PAPER),
+            (544, 149, 580, 192, PAPER),
+            (506, 484, 535, 525, PAPER),
+            (729, 444, 752, 480, PAPER),
+        ],
+        "format": "png",
+    },
+    # SwampHacks: participant badges (handwritten names, a printed card).
+    "masters/photos/hackathons/swamphacks/swamphacks1.webp": {
+        "regions": [
+            (376, 577, 430, 652, CREAM),
+            (613, 583, 664, 663, CREAM),
+            (766, 547, 830, 628, CREAM),
+        ],
+        "format": "png",
+    },
+    "masters/photos/hackathons/swamphacks/swamphacks2.webp": {
+        "regions": [
+            (587, 494, 629, 575, CREAM),
+            (972, 462, 1008, 533, CREAM),
+        ],
+        "format": "png",
+    },
+    # VandyHacks: the two open laptop screens (around the hair in front of them).
+    "masters/photos/hackathons/vandyhacks/vandyhacks3.webp": {
+        "regions": [
+            (514, 364, 720, 468, (236, 236, 232)),
+            (610, 468, 720, 505, (236, 236, 232)),
+            (690, 595, 755, 768, (226, 214, 186)),
+            (655, 595, 690, 660, (226, 214, 186)),
+            (676, 660, 690, 768, (226, 214, 186)),        # beside the hair
+            (575, 468, 610, 481, (236, 236, 232)),
+        ],
+        "format": "png",
+    },
+    # ZTA: the university ID card clipped at the waist.
+    "masters/photos/leadership/zeta-tau-alpha/zta2.webp": {
+        "regions": [(222, 545, 268, 578, CREAM)],
+        "format": "png",
+    },
 }
 
 
 def redact(path: str, spec: dict) -> None:
     src = ROOT / path
-    im = Image.open(src).convert("RGB")             # pixel data only: no EXIF/ICC/XMP
+    im = to_srgb(Image.open(src))                   # pixel data only: no EXIF/ICC/XMP
     mask = Image.new("L", im.size, 0)
     painted = im.copy()
     for left, top, right, bottom, sample in spec["regions"]:
-        colour = tuple(round(c) for c in ImageStat.Stat(im.crop(sample)).median)
+        colour = sample if len(sample) == 3 else tuple(round(c) for c in ImageStat.Stat(im.crop(sample)).median)
         painted.paste(colour, (left, top, right, bottom))
         mask.paste(255, (left, top, right, bottom))
     # Soften only the outermost 2px of each patch so it sits in the board;
@@ -54,8 +115,12 @@ def redact(path: str, spec: dict) -> None:
 
     OUT.mkdir(parents=True, exist_ok=True)
     stem = Path(path).stem
-    full = OUT / f"{stem}-redacted.jpg"
-    out.save(full, "JPEG", quality=90, optimize=True)
+    if spec.get("format") == "png":
+        full = OUT / f"{stem}-redacted.png"
+        out.save(full, "PNG", optimize=True)
+    else:
+        full = OUT / f"{stem}-redacted.jpg"
+        out.save(full, "JPEG", quality=90, optimize=True)
     print(f"{path} -> {full.relative_to(ROOT)} ({out.width}x{out.height})")
     if spec.get("crop"):
         cropped = out.crop(spec["crop"])
@@ -64,6 +129,20 @@ def redact(path: str, spec: dict) -> None:
         print(f"{path} -> {dest.relative_to(ROOT)} ({cropped.width}x{cropped.height})")
 
 
+def to_srgb(im: Image.Image) -> Image.Image:
+    """Convert from an embedded colour profile (e.g. Display P3) to sRGB, so
+    dropping the profile does not change how the colours look."""
+    icc = im.info.get("icc_profile")
+    if not icc:
+        return im.convert("RGB")
+    from io import BytesIO
+    from PIL import ImageCms
+    return ImageCms.profileToProfile(im.convert("RGB"), ImageCms.ImageCmsProfile(BytesIO(icc)),
+                                     ImageCms.createProfile("sRGB"), outputMode="RGB")
+
+
 if __name__ == "__main__":
+    wanted = sys.argv[1:]
     for source, spec in REDACTIONS.items():
-        redact(source, spec)
+        if not wanted or any(w in source for w in wanted):
+            redact(source, spec)

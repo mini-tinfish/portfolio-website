@@ -5,6 +5,8 @@ import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
 import { DateRange } from '../components/content/Text.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
+import { PhotoAlbum } from '../components/content/Album.jsx';
+import { photos } from '../data/photos.js';
 
 const ENTRIES = [
   { id: 'technical', label: 'Cybersecurity & technical' },
@@ -91,6 +93,20 @@ export default function Experience() {
               </div>
               <Marginalia art="ribbon" className="record__ribbon" />
             </div>
+            {grc.outreach && grc.outreach.photos.some((id) => photos[id]) && (
+              <aside className="outreach" aria-labelledby="outreach-title">
+                <div className="outreach__note">
+                  <h4 className="outreach__title" id="outreach-title">{grc.outreach.title}</h4>
+                  <p>{grc.outreach.text}</p>
+                </div>
+                <PhotoAlbum
+                  photos={grc.outreach.photos.map((id) => photos[id]).filter(Boolean)}
+                  label={grc.outreach.title}
+                  className="album--outreach"
+                  sizes={(index) => (index === 0 ? '(max-width: 47.99em) 80vw, 15rem' : '(max-width: 47.99em) 80vw, 17rem')}
+                />
+              </aside>
+            )}
           </article>
 
           {otherPositions.map((position) => (
@@ -171,6 +187,7 @@ export default function Experience() {
         </div>
 
         <h3 className="xp-memberships__title">Memberships</h3>
+        <div className="xp-memberships__layout">
         <ul className="xp-memberships" role="list">
           {memberships.map((membership) => (
             <li key={membership.id}>
@@ -186,6 +203,15 @@ export default function Experience() {
             </li>
           ))}
         </ul>
+        {memberships.filter((membership) => photos[membership.photo]).map((membership) => (
+          <aside className="xp-memberships__keepsake" key={membership.id} aria-label={`${membership.name}: a photograph`}>
+            <PhotoAlbum photos={[photos[membership.photo]]} label={membership.name} className="album--single" sizes="(max-width: 47.99em) 85vw, 20rem" />
+            <p className="xp-memberships__album">
+              <ChapterLink to="/beyond/#album-zeta-tau-alpha">More in the Cabinet of Curiosities</ChapterLink>
+            </p>
+          </aside>
+        ))}
+        </div>
       </section>
 
       {/* -------------------------------------------------- competitions */}

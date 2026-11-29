@@ -37,6 +37,12 @@ export const positions = [
       { figure: 20, label: 'Standard Device Configuration Exception to Policy memos drafted and reviewed' },
       { figure: 15, label: 'Security Operations Center tours delivered' },
     ],
+    // Photographs of awareness outreach (albums.js; cleared in approved-assets.json)
+    outreach: {
+      title: 'Awareness outreach',
+      text: 'Part of the cybersecurity awareness initiatives across Augusta University: sharing and putting up awareness posters around campus.',
+      photos: ['grcsoc1', 'grcsoc2'],
+    },
   },
   {
     id: 'creative-recovery-la',
@@ -129,7 +135,7 @@ export const leadership = [
 
 /* General memberships (kept concise) */
 export const memberships = [
-  { id: 'zta', name: 'Zeta Tau Alpha', detail: 'Eta Mu Chapter', role: 'Member', start: { label: 'September 2025', iso: '2025-09' },
+  { id: 'zta', name: 'Zeta Tau Alpha', detail: 'Eta Mu Chapter', role: 'Member', photo: 'zta6', start: { label: 'September 2025', iso: '2025-09' },
     summary: 'Participate in chapter activities, philanthropic initiatives, and community service while developing leadership, teamwork, and professional skills.' },
   { id: 'acm', name: 'Association for Computing Machinery', detail: 'Augusta University Chapter', role: 'Member', start: { label: 'October 2025', iso: '2025-10' },
     summary: 'Participate in technical workshops, speaker events, professional networking, and collaborative learning opportunities within the computing community.' },

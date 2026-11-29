@@ -1,11 +1,12 @@
 import { pages } from '../data/pages.js';
 import { profile } from '../data/profile.js';
 import { cabinetIntro, campus, littleCuriosities, music, pursuits, reading, travels } from '../data/cabinet.js';
-import { albumPhotos, photos } from '../data/photos.js';
+import { albumPhotos, albums, photos } from '../data/photos.js';
+import { caseStudyPath, projects } from '../data/projects.js';
 import { books as libraryBooks } from '../data/library.js';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
-import { PhotoAlbum } from '../components/content/Album.jsx';
+import { AlbumSet, PhotoAlbum } from '../components/content/Album.jsx';
 import { MountedPhoto } from '../components/ornament/Ornaments.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
 
@@ -14,6 +15,7 @@ const ENTRIES = [
   { id: 'reading', label: 'The Literary Corner' },
   { id: 'music', label: 'Musical Notes' },
   { id: 'pursuits', label: 'Creative Pursuits' },
+  { id: 'hackathons', label: 'Hackathon Albums' },
   { id: 'campus', label: 'Life on Campus' },
   { id: 'curiosities', label: 'Little Curiosities' },
 ];
@@ -34,8 +36,12 @@ const ENTRIES = [
  *   music      the Wind Ensemble photograph and a short musical journal
  *   pursuits   three notes of different kinds: a recipe card with a pressed
  *              flower, a note resting on lace, a plain paragraph
+ *   hackathons three albums laid differently: VandyHacks XII at staggered
+ *              heights, SwampHacks XII on lace, the Girls Who Code mini
+ *              hackathon as a single photograph; each links
+ *              to its case study
  *   campus     an album of mounted photographs at different heights, the
- *              dragon perched on one
+ *              dragon perched on one; then the Zeta Tau Alpha album
  *   curios     museum-style specimen labels on a small cloth board,
  *              heralded by the rabbit
  *
@@ -45,6 +51,8 @@ const ENTRIES = [
 export default function Beyond() {
   const page = pages.find((entry) => entry.id === 'beyond');
   const travelPhotos = albumPhotos('study-abroad');
+  const hackathonAlbums = albums.filter((album) => album.group === 'hackathons');
+  const projectFor = (album) => projects.find((project) => project.id === album.project);
   const campusPhotos = campus.albums.flatMap(albumPhotos).filter((photo) => !campus.exclude.includes(photo.id));
   const musicPhoto = photos[music.photo];
   const bookList = (title, books) =>
@@ -131,7 +139,14 @@ export default function Beyond() {
             </ul>
           </article>
         </div>
-        <PhotoAlbum photos={travelPhotos} label="Photographs from England" className="album--travel" />
+        <AlbumSet
+          id="album-study-abroad"
+          title="The travel album"
+          photos={travelPhotos}
+          className="album-set--travel"
+          sizes={(index) => (index === 0 ? '(max-width: 47.99em) 92vw, 40rem' : '(max-width: 47.99em) 90vw, 18rem')}
+          decorations={{ 0: <Marginalia art="flower" sizes="8rem" className="album__flower" /> }}
+        />
       </section>
 
       {/* ----------------------------------------------- reading & music */}
@@ -212,6 +227,32 @@ export default function Beyond() {
         </div>
       </section>
 
+      {/* ---------------------------------------------------- hackathons */}
+      <section id="hackathons" className="cabinet__entry hackathons" aria-labelledby="hackathons-title">
+        <SectionHeader id="hackathons-title" title="Hackathon Albums" />
+        <div className="hackathons__shelf">
+          {hackathonAlbums.map((album) => {
+            const project = projectFor(album);
+            return (
+              <AlbumSet
+                key={album.id}
+                id={`album-${album.id}`}
+                title={album.title}
+                photos={albumPhotos(album.id)}
+                className={`album-set--${album.id}`}
+                link={project && { to: caseStudyPath(project), label: `The ${project.title} case study` }}
+                sizes={album.id === 'gwc-mini-hackathon' ? '(max-width: 47.99em) 90vw, 26rem' : '(max-width: 47.99em) 90vw, 19rem'}
+                decorations={
+                  album.id === 'swamphacks'
+                    ? { 0: <Marginalia art="lace" sizes="22rem" className="album__lace" /> }
+                    : {}
+                }
+              />
+            );
+          })}
+        </div>
+      </section>
+
       {/* -------------------------------------------------------- campus */}
       <section id="campus" className="cabinet__entry campus" aria-labelledby="campus-title">
         <SectionHeader id="campus-title" title="Life on Campus" />
@@ -221,6 +262,14 @@ export default function Beyond() {
           label="Photographs from campus"
           className="album--campus"
           decorations={{ 1: <Marginalia art="dragon" sizes="8rem" className="campus__dragon" /> }}
+        />
+        <AlbumSet
+          id="album-zeta-tau-alpha"
+          title="Zeta Tau Alpha"
+          photos={albumPhotos('zeta-tau-alpha')}
+          className="album-set--zta"
+          sizes={(index) => (index === 0 ? '(max-width: 47.99em) 92vw, 34rem' : '(max-width: 47.99em) 90vw, 16rem')}
+          decorations={{ 1: <Marginalia art="fern" sizes="7rem" className="album__fern" /> }}
         />
       </section>
 

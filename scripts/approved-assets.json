@@ -149,6 +149,268 @@
       "legacyOnly": true,
       "notes": "Previous site icon."
     },
+    "abroad1": {
+      "kind": "photo",
+      "album": "study-abroad",
+      "source": "masters/photos/study-abroad/abroad1.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: friends on a train; a South Western Railway train and a station platform outside; an advertisement. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "191f998cfbe93eb5484a82501460425266d8bb314a54fff7fb0f2d47b07bf67a"
+    },
+    "abroad2": {
+      "kind": "photo",
+      "album": "study-abroad",
+      "source": "masters/photos/study-abroad/abroad2.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: the programme group in front of Hampton Court Palace. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "15c8b1a2da14afb7873973ee9efdd9f6569bfccbf83421a61db0124970d6855c"
+    },
+    "abroad3": {
+      "kind": "photo",
+      "album": "study-abroad",
+      "source": "masters/photos/study-abroad/abroad3.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: a group selfie along a metal line set in the pavement (possibly the Greenwich meridian: location to confirm, not stated on the site). Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "e9329c4b172f1ecbdc60092e8993b56cff3ce59670d40117e1d525d07e532989"
+    },
+    "abroad4": {
+      "kind": "photo",
+      "album": "study-abroad",
+      "source": "masters/photos/study-abroad/abroad4.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: classmates around an architectural model of London; lanyard cards are not legible even at full size. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "01af059857665a11e3d58941ee81eb03e1113e51d8224795180b6183a7e34a8c"
+    },
+    "abroad5": {
+      "kind": "photo",
+      "album": "study-abroad",
+      "source": "masters/photos/study-abroad/abroad5.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: the group with the London skyline. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "6dd8d7af78d9f0027cd5d2cd6bc1fa2131417b9c758100937915e4aaef45bbc6"
+    },
+    "abroad6": {
+      "kind": "photo",
+      "album": "study-abroad",
+      "source": "masters/photos/study-abroad/abroad6.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: the group against a painted advertising mural (possibly the Museum of Brands: to confirm, not stated on the site); a café A-board. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "f88fb72b2778eec3d39f5b26fae5618a973bbd2e794f0ecd013cba5febce2c3d"
+    },
+    "abroad7": {
+      "kind": "photo",
+      "album": "study-abroad",
+      "source": "masters/photos/study-abroad/abroad7.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: classmates in a museum gallery (\"Exchange\" display); museum to confirm, not stated. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "3cc84f072bd75b1c362d43f39cd4c827fac11b0031d5be0ef33d70359768bf65"
+    },
+    "grcsoc1": {
+      "kind": "photo",
+      "album": "professional",
+      "source": "masters/photos/redacted/grcsoc1-redacted.png",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: two people holding awareness posters (KnowBe4 materials) in a Dental College of Georgia lobby. The digital sign shows the building directory, a library notice and a contact band with office phone numbers and a compliance email address: that band is covered in the redacted copy (masters/photos/redacted/grcsoc1-redacted.png; tools/redact_photos.py). No workplace data, screens or documents otherwise. The colleague's consent to confirm.",
+      "original": "masters/photos/professional/grc-soc/grcsoc1.webp",
+      "originalSha256": "dbe4962ddd8a7755a7a487e619c5f3a54e31edd24e8a27e3765afe06c2289891",
+      "redactedSha256": "a0f1da9dafdc875346d4bd0a1674b1fc9a54ba4140106e080b6d7d5c532860f3"
+    },
+    "grcsoc2": {
+      "kind": "photo",
+      "album": "professional",
+      "source": "masters/photos/redacted/grcsoc2-redacted.png",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: pinning a poster to a bulletin board of university flyers; four QR codes on other flyers are covered in the redacted copy. A lanyard card at the waist is edge-on and illegible. The colleague's (and the partly visible person's) consent to confirm.",
+      "original": "masters/photos/professional/grc-soc/grcsoc2.webp",
+      "originalSha256": "1545eae1f60c219e46f25b4652d117cccf60d9533fd5b745174be036e0826735",
+      "redactedSha256": "6e685f53bfbd9152e4dc548ddd6ccd27a381c730e62082f6a511d977fd7dd03d"
+    },
+    "grcsoc3": {
+      "kind": "photo",
+      "album": "professional",
+      "source": "masters/photos/professional/grc-soc/grcsoc3.webp",
+      "status": "private",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: using what appears to be a dental simulation or training unit (small equipment displays, another person at a second unit). PRIVATE at Ericka's request until its activity, context and suitability are confirmed; it must not suggest dental procedures or medical training.",
+      "sha256": "a3d4db6a521a427ca6f4c9a7a418254a730d23d9cfeefb31386d944dd1a59cc8"
+    },
+    "studysync": {
+      "kind": "photo",
+      "album": "hackathons/gwc-mini-hackathon",
+      "source": "masters/photos/hackathons/gwc-mini-hackathon/studysync.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: two people holding small prizes in front of the projected \"Study Sync AI — Ericka and Ryan\" slide (presentation toolbar visible, nothing else on screen). The other person's consent and the team details to confirm; the exact recognition is unconfirmed and not stated.",
+      "sha256": "9acdf5e33fccafe475c3de34ca7962cfac357a9225026268ead86abc09cbab1d"
+    },
+    "swamphacks1": {
+      "kind": "photo",
+      "album": "hackathons/swamphacks",
+      "source": "masters/photos/redacted/swamphacks1-redacted.png",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: the team with Outfit Darling on two laptops. The three participant badges (handwritten names and details; a printed card) are covered in the redacted copy. A small dark panel on a laptop palm rest is illegible at full size. Teammates' consent to confirm.",
+      "original": "masters/photos/hackathons/swamphacks/swamphacks1.webp",
+      "originalSha256": "9fe98f8042f3c368082fa088c041e1ccbdbe38127afcd2665cecc784ccf2bd39",
+      "redactedSha256": "d213ae82af3dfbab6ac9dd270ec6ca0c5d1d6defd8ca1da06358e7ff01ba0d58"
+    },
+    "swamphacks2": {
+      "kind": "photo",
+      "album": "hackathons/swamphacks",
+      "source": "masters/photos/redacted/swamphacks2-redacted.png",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: demonstrating Outfit Darling (screens show the app only) to a visitor with a clipboard. Two legible badges are covered in the redacted copy; a phone on the table shows only its wallpaper. Teammates' and the visitor's consent to confirm.",
+      "original": "masters/photos/hackathons/swamphacks/swamphacks2.webp",
+      "originalSha256": "7747e7634ba4cdb18e38d13c020e348b0fed430687460a762b968d3513df17f4",
+      "redactedSha256": "f31e7012ca45ac0a54efd6edcba2d57a947ff0c494faf6424935bab0d1b78b6b"
+    },
+    "swamphacks3": {
+      "kind": "photo",
+      "album": "hackathons/swamphacks",
+      "source": "masters/photos/hackathons/swamphacks/swamphacks3.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: three people outdoors on a campus, other participants behind; lanyard cards illegible at full size. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "97920f5002b39eacb097d9b1b922e40f4861d617b77b09a9fbcc8cdf8abe4fd3"
+    },
+    "swamphacks4": {
+      "kind": "photo",
+      "album": "hackathons/swamphacks",
+      "source": "masters/photos/hackathons/swamphacks/swamphacks4.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: a group outside the University of Florida's Carleton Auditorium sign; lanyard badges illegible at full size. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "bca1da86119adc75a69ba6a3e0158f41bd0f5e4c4f170c470c529b6d4cd6ecc8"
+    },
+    "vandyhacks1": {
+      "kind": "photo",
+      "album": "hackathons/vandyhacks",
+      "source": "masters/photos/hackathons/vandyhacks/vandyhacks1.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: the four-person team before a chalkboard: a Garfield doodle, \"Henry W was here\" and a few partial words (a stranger's first name; nothing else). Not redacted: Ericka to decide. Teammates' consent to confirm.",
+      "sha256": "91b4ebb3a678f88a29240b61c2bf5b84ff864c219c1bf85cd05f991df092112d"
+    },
+    "vandyhacks2": {
+      "kind": "photo",
+      "album": "hackathons/vandyhacks",
+      "source": "masters/photos/hackathons/vandyhacks/vandyhacks2.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: demonstrating Uvie on a laptop and tablet (screens show the app only) to a visitor. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "7bfcc61e5478b43e597b1a42d18fcab3ac3e48248fb24499857330b249a22103"
+    },
+    "vandyhacks3": {
+      "kind": "photo",
+      "album": "hackathons/vandyhacks",
+      "source": "masters/photos/redacted/vandyhacks3-redacted.png",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: an informal team selfie around laptops. Two open laptop screens (a web page with a sign-in or landing layout; a page headed \"...STARS\") are illegible at full size but covered anyway in the redacted copy, as Ericka asked. A wall sign reads \"Richard Oster\". Teammates' consent to confirm.",
+      "original": "masters/photos/hackathons/vandyhacks/vandyhacks3.webp",
+      "originalSha256": "0a8882be34bc451b3e49a36620199bc62a4b735532cf4f790439feba86ec7a5d",
+      "redactedSha256": "edf837907df1e74ecbf726fae1cdf960cf656b0764d8eb895e7b87c1dbbf7041"
+    },
+    "vandyhacks4": {
+      "kind": "photo",
+      "album": "hackathons/vandyhacks",
+      "source": "masters/photos/hackathons/vandyhacks/vandyhacks4.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: a larger group in a decorated lounge; a TV shows a public Vanderbilt advertisement. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "0e93f15c51c9efa32935a0a99132b71de59ea79a5f03e079a7c9b0f689809a62"
+    },
+    "zta1": {
+      "kind": "photo",
+      "album": "leadership/zeta-tau-alpha",
+      "source": "masters/photos/leadership/zeta-tau-alpha/zta1.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: Think Pink shirts before floral ZTA letters in a gym (banners, \"Jaguars\"). Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "4d74886c68c599d541800690f8f248c2c06951c47aca9e1d692e546d6d0b1e56"
+    },
+    "zta2": {
+      "kind": "photo",
+      "album": "leadership/zeta-tau-alpha",
+      "source": "masters/photos/redacted/zta2-redacted.png",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: three people at an indoor event. Ericka's university ID card (name and photo) is covered in the redacted copy; the pin badges are fine. Other people appear: their consent and the photographer credit to confirm.",
+      "original": "masters/photos/leadership/zeta-tau-alpha/zta2.webp",
+      "originalSha256": "90d57883ef243a2d6622c63c2621f6f918eff20af25ba9e0086a3ede38afc850",
+      "redactedSha256": "0300dbdefbdf2453c8412fcc30a0251d7e6190dae62b8dad3a9dc6b54607de09"
+    },
+    "zta3": {
+      "kind": "photo",
+      "album": "leadership/zeta-tau-alpha",
+      "source": "masters/photos/leadership/zeta-tau-alpha/zta3.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: four people by a lake at sunset. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "1414b02dd65c1ea7a2cdcde9df0d464b34cfb3bcb0088e06c1ccccc82d2b3724"
+    },
+    "zta4": {
+      "kind": "photo",
+      "album": "leadership/zeta-tau-alpha",
+      "source": "masters/photos/leadership/zeta-tau-alpha/zta4.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: a group in white before a \"Devotion to the...\" banner. Nothing sensitive; the event is not named on the site. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "9ea44bbe65c2c88e310597ec0b18598af52ac061c5bab710e8d3d10a13b0e80b"
+    },
+    "zta5": {
+      "kind": "photo",
+      "album": "leadership/zeta-tau-alpha",
+      "source": "masters/photos/leadership/zeta-tau-alpha/zta5.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: a large chapter group in blue; a room occupancy sign. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm. Chapter permission to confirm.",
+      "sha256": "91ca59ca55854ab38ebda9c40637b633dac73697607bababf6755463d78a52f0"
+    },
+    "zta6": {
+      "kind": "photo",
+      "album": "leadership/zeta-tau-alpha",
+      "source": "masters/photos/leadership/zeta-tau-alpha/zta6.webp",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Reviewed at full resolution 28 November 2026: five people in Think Pink shirts before a rose-covered backdrop. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "sha256": "36d33722beceb3e9d1d48bd1d9720714a1cf4974c4b42ccef47a7d906b12d2b8"
+    },
     "book-covers": {
       "kind": "cover",
       "collection": "masters/covers/",
@@ -164,31 +426,263 @@
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Uvie demonstration (1920x1080, 60 fps, H.264/AAC, 2 min 57 s; the audio track is silent). The master carries Canva XMP metadata (team name, template ID, Facebook attribution IDs) and is never published. Reviewed 28 November 2026, every scene change: the iOS keyboard's suggestion bar shows Ericka's personal email address (about 6.7-8.2 s) and then an iCloud 'Suggested User Name' (about 8.2-8.3 s) while the username is typed at sign-up; both are covered by the solid patches below (frame numbers, 60 fps). Passwords are masked and iOS hides the keyboard from the recording during password entry. Also visible, not redacted, for Ericka to decide: the opening frame (the preview) is her iPhone home screen with personal apps (USAA, Life360, Wallet, Outlook, Discord, Pinterest, TikTok, Kindle) and a GitHub contribution widget; the profile screen shows the location 'Nashville'. Team video: rights and teammates' consent to confirm.",
+      "notes": "Uvie demonstration (1920x1080, 60 fps, H.264/AAC, 2 min 57 s; the audio track is silent). The master carries Canva XMP metadata (team name, template ID, Facebook attribution IDs) and is never published. Reviewed 28 November 2026, every scene change: the iOS keyboard's suggestion bar shows Ericka's personal email address (about 6.7-8.2 s) and then an iCloud 'Suggested User Name' (about 8.2-8.3 s) while the username is typed at sign-up; both are covered by the solid patches below (frame numbers, 60 fps). Passwords are masked and iOS hides the keyboard from the recording during password entry. The opening (frames 0-227: her iPhone home screen with personal apps and a GitHub widget, then Uvie launching) is trimmed off at Ericka's request (28 November 2026): the web copy starts at frame 228 (3.80 s), Uvie's 'Welcome back' screen, which is also the preview. Still visible, for Ericka to decide: the profile screen shows the location 'Nashville' (the hackathon city). Team video: rights and teammates' consent to confirm.",
       "redact": [
-        { "frames": [404, 404], "box": [790, 1046, 300, 50] },
-        { "frames": [405, 405], "box": [790, 980, 300, 50] },
-        { "frames": [406, 406], "box": [790, 919, 300, 50] },
-        { "frames": [407, 407], "box": [790, 871, 300, 50] },
-        { "frames": [408, 408], "box": [790, 823, 300, 50] },
-        { "frames": [409, 409], "box": [790, 789, 300, 50] },
-        { "frames": [410, 410], "box": [790, 762, 300, 50] },
-        { "frames": [411, 411], "box": [790, 743, 300, 50] },
-        { "frames": [412, 412], "box": [790, 728, 300, 50] },
-        { "frames": [413, 413], "box": [790, 716, 300, 50] },
-        { "frames": [414, 414], "box": [790, 708, 300, 50] },
-        { "frames": [415, 415], "box": [790, 702, 300, 50] },
-        { "frames": [416, 416], "box": [790, 698, 300, 50] },
-        { "frames": [417, 417], "box": [790, 694, 300, 50] },
-        { "frames": [418, 418], "box": [790, 691, 300, 50] },
-        { "frames": [419, 419], "box": [790, 690, 300, 50] },
-        { "frames": [420, 420], "box": [790, 688, 300, 50] },
-        { "frames": [421, 421], "box": [790, 687, 300, 50] },
-        { "frames": [422, 423], "box": [790, 686, 300, 50] },
-        { "frames": [424, 424], "box": [790, 685, 300, 50] },
-        { "frames": [425, 500], "box": [790, 684, 300, 50] }
+        {
+          "frames": [
+            404,
+            404
+          ],
+          "box": [
+            790,
+            1046,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            405,
+            405
+          ],
+          "box": [
+            790,
+            980,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            406,
+            406
+          ],
+          "box": [
+            790,
+            919,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            407,
+            407
+          ],
+          "box": [
+            790,
+            871,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            408,
+            408
+          ],
+          "box": [
+            790,
+            823,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            409,
+            409
+          ],
+          "box": [
+            790,
+            789,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            410,
+            410
+          ],
+          "box": [
+            790,
+            762,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            411,
+            411
+          ],
+          "box": [
+            790,
+            743,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            412,
+            412
+          ],
+          "box": [
+            790,
+            728,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            413,
+            413
+          ],
+          "box": [
+            790,
+            716,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            414,
+            414
+          ],
+          "box": [
+            790,
+            708,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            415,
+            415
+          ],
+          "box": [
+            790,
+            702,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            416,
+            416
+          ],
+          "box": [
+            790,
+            698,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            417,
+            417
+          ],
+          "box": [
+            790,
+            694,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            418,
+            418
+          ],
+          "box": [
+            790,
+            691,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            419,
+            419
+          ],
+          "box": [
+            790,
+            690,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            420,
+            420
+          ],
+          "box": [
+            790,
+            688,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            421,
+            421
+          ],
+          "box": [
+            790,
+            687,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            422,
+            423
+          ],
+          "box": [
+            790,
+            686,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            424,
+            424
+          ],
+          "box": [
+            790,
+            685,
+            300,
+            50
+          ]
+        },
+        {
+          "frames": [
+            425,
+            500
+          ],
+          "box": [
+            790,
+            684,
+            300,
+            50
+          ]
+        }
       ],
-      "redactColor": "#D8D6D2"
+      "redactColor": "#D8D6D2",
+      "trimStart": 228
     },
     "outfit-darling-closet": {
       "kind": "screenshot",

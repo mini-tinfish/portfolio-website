@@ -25,6 +25,8 @@
  *                  scripts/approved-assets.json (see media.js); several make a carousel
  *   video          { file, title, silent?, caption, description: [...] } a cleared
  *                  demonstration video; shown instead of screenshots
+ *   teamSection    { title, intro?, photos: [photo ids], album } team photographs
+ *                  for the case study; the whole album lives in the Cabinet
  *   links          verified links only: [{ label, href }]
  *   notice         a short privacy note shown with the project
  */
@@ -86,6 +88,8 @@ export const projects = [
     summary:
       'An AI-assisted study application that transforms uploaded study materials into interactive learning resources: study guides, flashcards and practice quizzes, with a conversational study assistant and a rich-text editor for notes.',
     context: 'Developed during the Girls Who Code mini hackathon in November 2026.',
+    // Team details and any recognition: awaiting confirmation (drafts/private-content.js).
+    teamSection: { title: 'Team & Recognition', photos: ['studysync'], album: 'gwc-mini-hackathon' },
     features: [
       'Upload study materials or paste notes.',
       'AI-generated study guides.',
@@ -130,6 +134,12 @@ export const projects = [
       'Sunscreen picks filtered by skin tone, sensitivity and budget.',
       'A profile for location, wake-up time, reminders and skin type.',
     ],
+    teamSection: {
+      title: 'Team & Development',
+      intro: 'Uvie was built by a team of four at VandyHacks XII.',
+      photos: ['vandyhacks1', 'vandyhacks2'],
+      album: 'vandyhacks',
+    },
     nextIntro: 'Planned next, from our team’s presentation:',
     next: ['Apple Watch integration.', 'Apple Health sync.', 'An SPF ingredient scanner.', 'Web Notifications API.'],
     distinction: 'vandyhacks',
@@ -140,7 +150,7 @@ export const projects = [
       caption: 'A walkthrough on an iPhone, framed by our presentation slide: sign-up, onboarding, the UV dashboard, the chat, sunscreen picks and the profile.',
       description: [
         'The frame is a presentation slide. On the left, “Demo: See It In Action” and “Our Stack”: Python, JavaScript, HTML/CSS, Flask, SQLAlchemy, Gemini 2.5 Flash, Open-Meteo, SQLite, PWA and the Web Notifications API. On the right, a pixel-art sun in sunglasses and “What’s Next for Uvie”: Apple Watch integration, Apple Health sync, an SPF ingredient scanner and the Web Notifications API. In the middle, a screen recording on an iPhone.',
-        'Uvie is opened from the phone’s home screen. A new account is created with the username “sunny” and then used to log in.',
+        'The video opens on Uvie’s “Welcome back” screen. A new account is created with the username “sunny” and then used to log in.',
         'Onboarding: “Hey, I’m Uvie!”; skin type on the Fitzpatrick scale (Fair is chosen); time spent outdoors; “About your SPF”, which compares SPF 30 and SPF 50 and advises reapplying every two hours; a wake-up time for the morning UV briefing (6:30 AM); and permission for location and notifications.',
         'The dashboard shows a current UV index of 6 (High) with the warning “High UV — burns in 15 min. Apply SPF 50+ now”, an hourly forecast, the next time to reapply, a burn time of 15 minutes and a reapply interval of 90 minutes. Tapping “I reapplied” raises the day’s count from 1 to 2. A weekly UV exposure log sits below.',
         'In the chat, the message “i am jogging in the afternoon” brings back advice for fair skin at a high UV index: a broad-spectrum SPF 50+ sunscreen before the jog, light long-sleeved clothing, and reapplying every two hours.',
@@ -169,6 +179,12 @@ export const projects = [
       'Outfit Darling drew on Cher’s virtual closet in Clueless, 1990s fashion magazines, scrapbooks and traditional dress-up games.',
       'We wanted a digital wardrobe that feels nostalgic but is genuinely practical, and that encourages people to make better use of the clothes they already own.',
     ],
+    teamSection: {
+      title: 'Team & Development',
+      intro: 'Built by our team of three at SwampHacks XII.',
+      photos: ['swamphacks1', 'swamphacks2'],
+      album: 'swamphacks',
+    },
     featuresIntro: 'Built together by our team:',
     features: [
       'My Closet: a personal digital wardrobe for adding, organizing, searching and browsing clothing.',
