@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { distinctions } from '../../data/distinctions.js';
 import { caseStudyPath } from '../../data/projects.js';
-import { mediaFor } from '../../data/media.js';
+import { mediaFor, showPlaceholders } from '../../data/media.js';
 import { Carousel, VideoMount } from './Media.jsx';
 import { ExternalLink } from './Text.jsx';
 
@@ -58,10 +58,13 @@ export function ScreenshotMount({ shot, sizes = '40rem', decoration = null, clas
  * gains a video or a carousel by its data alone.
  *
  * `describe` (the case study) shows a video's description in words;
- * elsewhere the caption links to it.
+ * elsewhere the caption links to it. `compact` (the homepage) keeps a
+ * video's caption to its title line and that link.
+ * Without cleared media, release builds show nothing (null).
  */
-export function ProjectMount({ project, sizes, decoration, className, note, describe = false, id }) {
+export function ProjectMount({ project, sizes, decoration, className, note, describe = false, compact = false, id }) {
   const media = mediaFor(project);
+  if (media.type === 'none' && !showPlaceholders) return null;
   if (media.type === 'video') {
     return (
       <VideoMount
@@ -70,6 +73,7 @@ export function ProjectMount({ project, sizes, decoration, className, note, desc
         className={className}
         note={note}
         describe={describe}
+        compact={compact}
         describedAt={project.plate ? `${caseStudyPath(project)}#demonstration` : undefined}
         id={id}
       />

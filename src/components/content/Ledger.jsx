@@ -9,7 +9,10 @@ export default function Ledger({ tallies, className = '' }) {
         {tallies.map((tally) => (
           <div className="ledger__row" key={tally.label}>
             <dt className="ledger__entry">{tally.label}</dt>
-            <dd className="ledger__tally">{tally.figure}+</dd>
+            <dd className="ledger__tally">
+              {tally.figure}
+              <span className="ledger__plus">+</span>
+            </dd>
           </div>
         ))}
       </dl>

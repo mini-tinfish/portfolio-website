@@ -75,12 +75,12 @@
 @media (max-width: 71.99em) {        /* less room beside the text: tuck the letter in */
   .about-opening__manuscript { left: -12%; }
 }
-.about-opening__fern {               /* a pressed fern laid across the corner away from the text */
-  z-index: 2;
+.about-opening__fern {               /* a pressed fern slipped under the mount, never across the photograph */
+  z-index: 0;
   width: 40%;
-  right: -16%;
-  top: 60cqw;                        /* ends above the caption at every width */
-  transform: rotate(22deg);
+  right: -27%;
+  top: 44cqw;                        /* ends above the caption at every width */
+  transform: rotate(30deg);
 }
 
 /* ---- Academic: transcript leaf, the next degree, coursework ---------------- */
@@ -117,6 +117,7 @@
 .transcript__honours li { padding-block: 0.15rem; }
 .transcript .draft-note { margin-top: 0.3rem; }
 
+.about-academic__side { display: grid; gap: var(--space-xl); justify-items: start; }
 .looking-ahead { position: relative; max-width: 25rem; padding-top: var(--space-s); }
 .looking-ahead__clip {
   z-index: 2;
@@ -133,7 +134,8 @@
 .looking-ahead__words { margin-top: var(--space-xs); font-size: var(--size-small); line-height: 1.55; }
 
 /* Coursework: an expandable list (a native <details>, so it works without JS) */
-.coursework { margin-top: var(--space-xl); border-block: 1px solid var(--rule); }
+.about-academic__main { display: grid; gap: var(--space-l); min-width: 0; }
+.coursework { border-block: 1px solid var(--rule); }
 .coursework__summary {
   display: flex;
   flex-wrap: wrap;
@@ -177,8 +179,19 @@
   gap: var(--space-xl) clamp(2rem, 1rem + 4vw, 5rem);
 }
 .interests__title, .toolbook__title { font-size: var(--size-h3); margin-bottom: var(--space-2xs); }
-.interests__list li { padding-block: 0.5rem; border-bottom: 1px solid var(--rule-faint); }
+/* Interests: a ruled card laid over the edge of the tools leaf (same rules, same ink) */
+.about-technical__grid { column-gap: 0; }
+.interests {
+  position: relative;
+  z-index: 2;
+  margin: 2.75rem -1.5rem 0 0;
+  padding: var(--space-s) var(--space-m) var(--space-xs);
+  border-top: 3px double rgb(150 52 60 / 0.55);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 10px 18px 26px -14px rgb(0 0 0 / 0.85);
+}
+.interests__list li { padding-block: 0.45rem; border-bottom: 1px solid rgb(92 70 50 / 0.28); }
 .interests__list li:last-child { border-bottom: 0; }
+.toolbook { z-index: 1; }
 
 .toolbook {
   position: relative;
@@ -214,10 +227,22 @@
   gap: var(--space-xl) clamp(2rem, 1rem + 5vw, 6rem);
   padding: var(--space-2xl) var(--page-pad);
 }
-.pastimes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 var(--space-xl); }
-.pastime { padding-block: 0.7rem; border-bottom: 1px solid var(--rule-faint); }
-.pastime__label { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ivory); }
-.pastime__note { font-size: var(--size-small); color: var(--color-text-muted); }
+/* Pastimes in brief: a line of names, each a way into the Cabinet */
+.pastimes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0; max-width: 50rem; }
+.pastime { display: flex; align-items: center; }
+.pastime { margin-right: 1.4rem; }
+.pastime::before { content: ""; flex: none; width: 5px; height: 5px; margin-right: 0.6rem; background: var(--brass); transform: rotate(45deg); }
+.pastime__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ivory);
+  text-decoration-color: var(--rule);
+}
+.pastime__link:hover { color: var(--gold); }
 .about-personal__more { margin-top: var(--space-s); }
 .about-personal__margin { position: relative; display: grid; justify-items: center; padding-top: var(--space-l); }
 .about-personal__flower { position: static; width: min(100%, 9rem); transform: rotate(-8deg); }
@@ -270,6 +295,8 @@
   .about-personal,
   .about-community__grid { grid-template-columns: minmax(0, 1fr); }
   .about-opening__keepsake { width: min(78%, 17rem); margin-top: var(--space-s); }
+  .interests { margin: 0; }
+  .about-technical__grid { row-gap: var(--space-l); }
   .about-personal__margin { padding-top: 0; }
   .toolbook { padding-left: calc(var(--space-xs) + 1.6rem); padding-right: var(--space-xs); }
   .toolbook::before { left: 0.95rem; }

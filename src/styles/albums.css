@@ -85,34 +85,47 @@
 /* ---- Single keepsakes --------------------------------------------------------- */
 .album--single { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
 
-/* About: a study-abroad keepsake beneath Education */
-.abroad-note {
-  display: grid;
-  grid-template-columns: minmax(0, 19rem) minmax(0, 21rem);
-  gap: var(--space-l) var(--space-xl);
-  align-items: center;
-  margin-top: var(--space-2xl);
+/* About: the study-abroad programme as an album leaf, its photograph mounted
+   on the same sheet as the note (one record among the academic ones) */
+.abroad-leaf {
+  position: relative;
+  width: min(100%, 25rem);
+  margin-left: clamp(0rem, 2vw, 1.5rem);
+  padding: 1.15rem 1.4rem 0.6rem;
+  border: 1px solid rgb(43 31 22 / 0.45);
+  outline: 1px solid rgb(43 31 22 / 0.2);
+  outline-offset: -6px;
 }
-.abroad-note__text { padding: var(--space-m) var(--space-l); color: var(--ink); box-shadow: 0 14px 22px -16px rgb(0 0 0 / 0.9); }
-.abroad-note__kicker { font-family: var(--font-display); font-size: var(--size-small); color: var(--ink-red); }
-.abroad-note__title { font-size: var(--size-h3); line-height: 1.25; color: var(--ink); }
-.abroad-note__dates { margin-top: 0.1rem; font-size: var(--size-small); color: var(--ink-muted); }
-.abroad-note__link { margin-top: var(--space-xs); }
+.abroad-leaf__kicker { font-family: var(--font-display); font-size: var(--size-small); color: var(--ink-red); }
+.abroad-leaf__title { font-size: var(--size-h3); line-height: 1.25; color: var(--ink); }
+.abroad-leaf__dates { margin-top: 0.1rem; font-size: var(--size-small); color: var(--ink-muted); }
+.abroad-leaf__photo { margin-top: var(--space-m); padding-inline: 0.4rem; }
+.abroad-leaf .album__caption { color: var(--ink-muted); }
+.abroad-leaf .album__title { color: var(--ink); }
+.abroad-leaf__link { margin-top: 0.2rem; }
+.abroad-leaf .link-arrow { color: var(--ink-red); }
+.abroad-leaf .link-arrow:hover { color: var(--ink); }
 
 /* Experience: awareness outreach beneath the GRC ledger */
 .outreach {
   grid-column: 2;
   display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-  gap: var(--space-m) var(--space-xl);
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: var(--space-m) clamp(2rem, 1rem + 3vw, 3.5rem);
   align-items: start;
-  max-width: 54rem;
-  margin-top: var(--space-l);
+  max-width: 58rem;
+  margin-top: var(--space-xl);
 }
-.outreach__title { font-size: 1.2rem; line-height: 1.3; }
-.outreach__note p { margin-top: 0.3rem; font-size: var(--size-small); color: var(--color-text-muted); }
+.outreach--outreach { align-items: center; }
+.outreach__note { padding-left: var(--space-s); border-left: 1px solid var(--rule); }
+.outreach__title { font-size: 1.3rem; line-height: 1.3; }
+.outreach__note p { margin-top: 0.4rem; font-size: var(--size-small); color: var(--color-text-muted); }
 .album--outreach { margin-top: 0; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
-.album--outreach .album__item:nth-child(2) { margin-top: 2.5rem; }
+.album--outreach .album__item:nth-child(2) { margin-top: 4.25rem; }   /* below the hanging key */
+/* What DCG taught: the reading column first and wide, the photograph larger */
+.outreach--operations { grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); align-items: center; }
+.outreach--operations .outreach__note p { max-width: 58ch; }
+.outreach--operations .album--outreach { grid-template-columns: minmax(0, 1fr); }
 
 /* Experience: memberships beside one photograph */
 .xp-memberships__layout {
@@ -158,7 +171,8 @@
   .album-group--family { margin-inline-start: 0; }
   .record__pair { grid-template-columns: minmax(0, 1fr); }
   .record__photo { margin-top: 0; max-width: 20rem; }
-  .outreach { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+  .outreach, .outreach--operations { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
+  .outreach--operations .album--outreach { max-width: 22rem; }
   .outreach__note { padding-right: calc(7% + 2.9rem); }   /* clear of the ribbon hanging from the ledger */
   .xp-memberships__layout { grid-template-columns: minmax(0, 1fr); }
   .xp-memberships__keepsake { max-width: 22rem; }
@@ -174,7 +188,7 @@
   .album--team .album__item:nth-child(n),
   .album--outreach .album__item:nth-child(n) { margin-top: 0; }
   .album-set--swamphacks .album__item:first-child .album__caption { margin-top: calc(10.7% + 0.4rem); }
-  .abroad-note { grid-template-columns: minmax(0, 1fr); max-width: 22rem; }
+  .abroad-leaf { margin-left: 0; }
   .album--outreach { max-width: 20rem; }
   .album__flower { width: 4.75rem; right: -0.75rem; top: -2.2rem; }
   .album__fern { width: 4.5rem; left: -0.75rem; top: -2rem; }

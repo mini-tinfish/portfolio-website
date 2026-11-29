@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { caseStudyPath, plateNumeral } from '../../data/projects.js';
 import { DateRange, DraftNote } from './Text.jsx';
+import { hasMount } from '../../data/media.js';
 import { awardFor, ProjectMount } from './Works.jsx';
 
 /** A position in the Professional Chronicle. */
@@ -19,28 +20,35 @@ export function ExperienceEntry({ position, headingLevel = 3 }) {
 }
 
 /**
- * A featured project on the homepage: a mounted screenshot with a short label
- * beneath (the balanced `brief`, the kind and three key technologies); the
- * detail lives in the case study. `decoration` is an optional layer of
- * supplied artwork (lace, a fern…) arranged around the mount by page styles.
+ * A featured project on the homepage: its mount (a video keeps only its
+ * title line and a link to the description) with a short label beneath (the
+ * balanced `brief`, the kind and three key technologies); the detail lives
+ * in the case study. `decoration` is an optional layer of supplied artwork
+ * (lace, a fern…) arranged around the mount by page styles. Without a mount
+ * (a release build before media is cleared) the label stands alone on paper.
  */
 export function WorkEntry({ project, decoration = null, headingLevel = 3 }) {
   const Heading = `h${headingLevel}`;
   const award = awardFor(project);
+  const mounted = hasMount(project);
   return (
-    <li className="work">
-      <ProjectMount project={project} decoration={decoration} sizes="(max-width: 47.99em) 90vw, 22rem" className="work__mount" />
-      <p className="work__number">No. {plateNumeral(project)}</p>
-      <Heading className="work__title">
-        <Link to={caseStudyPath(project)}>{project.title}</Link>
-      </Heading>
-      <p className="work__meta">{[project.kind, project.materials?.slice(0, 3).join(' · ')].filter(Boolean).join(' — ')}</p>
-      {award && (
-        <p className="work__award">
-          {award.title}, {award.event}
-        </p>
+    <li className={mounted ? 'work' : 'work work--label'}>
+      {mounted && (
+        <ProjectMount project={project} decoration={decoration} sizes="(max-width: 47.99em) 90vw, 22rem" className="work__mount" compact />
       )}
-      <p className="work__summary">{project.brief}</p>
+      <div className={mounted ? 'work__label' : 'work__label paper-sheet'}>
+        <p className="work__number">No. {plateNumeral(project)}</p>
+        <Heading className="work__title">
+          <Link to={caseStudyPath(project)}>{project.title}</Link>
+        </Heading>
+        <p className="work__meta">{[project.kind, project.materials?.slice(0, 3).join(' · ')].filter(Boolean).join(' — ')}</p>
+        {award && (
+          <p className="work__award">
+            {award.title}, {award.event}
+          </p>
+        )}
+        <p className="work__summary">{project.brief}</p>
+      </div>
     </li>
   );
 }

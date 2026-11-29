@@ -35,7 +35,7 @@ function installOnePlayer() {
  * `describe` shows the description in words (the text alternative of a
  * silent video); elsewhere `describedAt` links to it.
  */
-export function VideoMount({ video, className, decoration = null, note, describe = false, describedAt, id }) {
+export function VideoMount({ video, className, decoration = null, note, describe = false, compact = false, describedAt, id }) {
   const ref = useRef(null);
   const captionId = useId();
   const [failed, setFailed] = useState(false);
@@ -113,7 +113,7 @@ export function VideoMount({ video, className, decoration = null, note, describe
           {formatDuration(video.duration)}
           {video.silent && ' · silent'}
         </span>
-        {video.caption && <span className="shot__text">{video.caption}</span>}
+        {video.caption && !compact && <span className="shot__text">{video.caption}</span>}
         {note && <span className="shot__note">{note}</span>}
         {!describe && describedAt && video.description?.length > 0 && (
           <Link className="shot__more" to={describedAt}>

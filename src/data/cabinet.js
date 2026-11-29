@@ -5,6 +5,17 @@
  * questions live in drafts/private-content.js.
  */
 
+/* The Cabinet's entries, in order: its contents tag, and the homepage index */
+export const cabinetContents = [
+  { id: 'travels', label: 'Travels & Adventures' },
+  { id: 'reading', label: 'The Literary Corner' },
+  { id: 'music', label: 'Musical Notes' },
+  { id: 'pursuits', label: 'Creative Pursuits' },
+  { id: 'hackathons', label: 'Hackathon Albums' },
+  { id: 'campus', label: 'Life on Campus' },
+  { id: 'curiosities', label: 'Little Curiosities' },
+];
+
 export const cabinetIntro = [
   'This is the part of my portfolio that isn’t about work. It’s a collection of the things I enjoy outside of class and my job: a summer studying in England, the books I read, music, baking and knitting, life on campus, and a few smaller curiosities.',
 ];

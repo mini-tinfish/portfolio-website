@@ -10,6 +10,7 @@ export const distinctions = [
     detail: 'for StudySync AI',
     date: { label: 'November 2026', iso: '2026-11' },
     project: 'studysync-ai',
+    photo: 'studysync',
     points: [
       'Built StudySync AI, an AI-assisted study tool that transforms uploaded study materials into interactive learning resources, with Google Gemini as its AI integration.',
     ],
@@ -22,6 +23,7 @@ export const distinctions = [
     track: 'Health Tech Track',
     date: { label: 'March 2026', iso: '2026-03' },
     project: 'uvie',
+    photo: 'vandyhacks1',
     points: [
       'Developed Uvie during a 24-hour hackathon through collaborative full-stack development, frontend design, and API integration.',
       'The team continued developing the application after the competition.',

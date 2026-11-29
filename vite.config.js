@@ -38,8 +38,18 @@ function productionCsp() {
   };
 }
 
+/*
+ * The "Screenshot forthcoming" boards are for local review only: a release
+ * build (PUBLISH_MODE=release) leaves them out, so a project without cleared
+ * media shows its label alone. PLACEHOLDERS=off previews that locally.
+ */
+const SHOW_PLACEHOLDERS = process.env.PUBLISH_MODE !== 'release' && process.env.PLACEHOLDERS !== 'off';
+
 export default defineConfig({
   base: BASE,
+  define: {
+    __SHOW_PLACEHOLDERS__: JSON.stringify(SHOW_PLACEHOLDERS),
+  },
   plugins: [react(), productionCsp()],
   build: {
     // Keep every font and image a real file (no base64 inlining), so the

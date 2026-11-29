@@ -12,12 +12,20 @@
  * Something is shown only when it is cleared AND described (alt text for an
  * image, a title for a video); alt text alone never publishes anything.
  * mediaFor() chooses the presentation from what is ready: a video, a
- * carousel of several images, a single image, or a plain placeholder.
+ * carousel of several images, a single image, or a plain placeholder (the
+ * placeholder only in development and preview builds: see vite.config.js).
  */
 import register from '../assets/img/published.json';
 
 const images = import.meta.glob('../assets/img/projects/*.webp', { eager: true, import: 'default' });
 const videos = import.meta.glob('../assets/img/videos/*.mp4', { eager: true, query: '?url', import: 'default' });
+
+/* global __SHOW_PLACEHOLDERS__ */
+/** False in release builds: a project without cleared media then shows no board at all. */
+export const showPlaceholders = typeof __SHOW_PLACEHOLDERS__ === 'undefined' ? true : __SHOW_PLACEHOLDERS__;
+
+/** True when a project has something to show in its mount (media, or a placeholder board). */
+export const hasMount = (project) => showPlaceholders || mediaFor(project).type !== 'none';
 
 /** The screenshots of a project that are ready to show, with their files and size. */
 export function screenshotsFor(project) {

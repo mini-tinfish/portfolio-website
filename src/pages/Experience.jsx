@@ -29,12 +29,14 @@ function When({ start, end, date }) {
  * arranged for scanning. Five parts on alternating materials:
  *
  *   opening       introduction and an index card                          (leather)
- *   technical     the GRC role on a ruled ledger sheet with its figures and
- *                 the ribbon and key; the internship as a plain entry      (green cloth)
+ *   technical     the GRC role on a ruled ledger sheet: its duties grouped by
+ *                 function, its figures, the ribbon and key; two notes with
+ *                 photographs beneath; the internship as a plain entry     (green cloth)
  *   additional    condensed rows of other employment                       (leather)
- *   leadership    leadership and operational roles; the recruitment
+ *   leadership    Girls Who Code first, with a photograph; the recruitment
  *                 logistics role clipped as a working sheet; memberships    (green cloth)
- *   competitions  results with what the work involved, heralded by the rabbit (dark leather)
+ *   competitions  results with what the work involved, two with their team or
+ *                 award photograph, heralded by the rabbit                 (dark leather)
  *
  * Dates sit in a restrained timeline column; nothing essential is hidden.
  */
@@ -76,11 +78,23 @@ export default function Experience() {
                 <p className="record__rank">{grc.rank}</p>
                 <p className="record__org">{grc.organisation} · {grc.location}</p>
                 <div className="record__columns">
-                  <ul className="record__duties">
-                    {grc.duties.map((duty) => (
-                      <li key={duty}>{duty}</li>
-                    ))}
-                  </ul>
+                  <div className="record__work">
+                    <p className="record__overview">{grc.overview}</p>
+                    <dl className="duty-groups">
+                      {grc.dutyGroups.map((group) => (
+                        <div className="duty-group" key={group.title}>
+                          <dt className="duty-group__title">{group.title}</dt>
+                          <dd className="duty-group__duties">
+                            <ul className="record__duties">
+                              {group.duties.map((duty) => (
+                                <li key={duty}>{duty}</li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
                   <dl className="record__tallies" aria-label="Figures to date">
                     {grc.tallies.map((tally) => (
                       <div key={tally.label}>
@@ -156,10 +170,20 @@ export default function Experience() {
         <div className="timeline">
           <article className="record record--lead" aria-labelledby={`${featuredRole.id}-title`}>
             <When start={featuredRole.start} end={featuredRole.end} />
-            <div className="record__body">
-              <h3 className="record__title" id={`${featuredRole.id}-title`}>{featuredRole.title}</h3>
-              <p className="record__org">{featuredRole.organisation} · {featuredRole.detail}</p>
-              <p className="record__summary">{featuredRole.summary}</p>
+            <div className={photos[featuredRole.photo] ? 'record__body record__body--photo' : 'record__body'}>
+              <div className="record__text">
+                <h3 className="record__title" id={`${featuredRole.id}-title`}>{featuredRole.title}</h3>
+                <p className="record__org record__org--lead">{featuredRole.organisation} · {featuredRole.detail}</p>
+                <p className="record__summary">{featuredRole.summary}</p>
+              </div>
+              {photos[featuredRole.photo] && (
+                <PhotoAlbum
+                  photos={[photos[featuredRole.photo]]}
+                  label={`${featuredRole.organisation}: a photograph`}
+                  className="album--single record__keepsake record__keepsake--lead"
+                  sizes="(max-width: 47.99em) 85vw, 19rem"
+                />
+              )}
             </div>
           </article>
 
@@ -244,17 +268,27 @@ export default function Experience() {
           {distinctions.map((competition) => (
             <article className="record" key={competition.id} aria-labelledby={`${competition.id}-title`}>
               <When date={competition.date} />
-              <div className="record__body">
-                <h3 className="record__title" id={`${competition.id}-title`}>{competition.event}</h3>
-                <p className="record__award">
-                  {competition.title}
-                  {competition.detail && <span className="record__award-detail"> · {competition.detail}</span>}
-                </p>
-                <ul className="record__duties">
-                  {competition.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+              <div className={photos[competition.photo] ? 'record__body record__body--photo' : 'record__body'}>
+                <div className="record__text">
+                  <h3 className="record__title" id={`${competition.id}-title`}>{competition.event}</h3>
+                  <p className="record__award">
+                    {competition.title}
+                    {competition.detail && <span className="record__award-detail"> · {competition.detail}</span>}
+                  </p>
+                  <ul className="record__duties">
+                    {competition.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+                {photos[competition.photo] && (
+                  <PhotoAlbum
+                    photos={[photos[competition.photo]]}
+                    label={`${competition.event}: a photograph`}
+                    className="album--single album--title-only record__keepsake"
+                    sizes="(max-width: 47.99em) 80vw, 15rem"
+                  />
+                )}
               </div>
             </article>
           ))}

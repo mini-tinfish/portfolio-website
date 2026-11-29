@@ -23,14 +23,33 @@ export const positions = [
     featured: true,
     summary:
       'Supporting cybersecurity awareness, security policy, risk management, and compliance activities, and developing GRC reporting automation using Excel, VBA, and PowerPoint.',
-    duties: [
+    // The résumé's duties, word for word, grouped by function for scanning.
+    overview:
       'Support Governance, Risk, and Compliance operations across risk management, security reviews, cybersecurity awareness and training, audits, compliance, and information security policy.',
-      'Conducted 80+ Security Risk Reviews of software, hardware, and services to identify security, compliance, and enterprise risk concerns prior to implementation.',
-      'Drafted and reviewed 20+ Standard Device Configuration Exception to Policy memos, alongside Multi-Factor Authentication and Data Storage exceptions.',
-      'Maintain and update the ServiceNow risk register, documenting identified risks, affected assets, remediation status, supporting evidence, and stakeholder follow-up.',
-      'Support KnowBe4 phishing campaigns and cybersecurity awareness initiatives, including organization-wide and role-based security training.',
-      'Assist with information security policy reviews and compliance activities involving requirements such as HIPAA, FERPA, GLBA, and PCI DSS.',
-      'Delivered 15+ Security Operations Center tours, explaining cybersecurity risk management, compliance, security reviews, policies, and awareness initiatives.',
+    dutyGroups: [
+      {
+        title: 'Security risk management',
+        duties: [
+          'Conducted 80+ Security Risk Reviews of software, hardware, and services to identify security, compliance, and enterprise risk concerns prior to implementation.',
+          'Drafted and reviewed 20+ Standard Device Configuration Exception to Policy memos, alongside Multi-Factor Authentication and Data Storage exceptions.',
+        ],
+      },
+      {
+        title: 'Policy and compliance',
+        duties: ['Assist with information security policy reviews and compliance activities involving requirements such as HIPAA, FERPA, GLBA, and PCI DSS.'],
+      },
+      {
+        title: 'Security awareness',
+        duties: ['Support KnowBe4 phishing campaigns and cybersecurity awareness initiatives, including organization-wide and role-based security training.'],
+      },
+      {
+        title: 'Risk register documentation and reporting',
+        duties: ['Maintain and update the ServiceNow risk register, documenting identified risks, affected assets, remediation status, supporting evidence, and stakeholder follow-up.'],
+      },
+      {
+        title: 'Operational exposure and outreach',
+        duties: ['Delivered 15+ Security Operations Center tours, explaining cybersecurity risk management, compliance, security reviews, policies, and awareness initiatives.'],
+      },
     ],
     tallies: [
       { figure: 80, label: 'Security Risk Reviews conducted' },
@@ -120,6 +139,7 @@ export const leadership = [
     start: { label: 'May 2025', iso: '2025-05' },
     end: null,
     featured: true,
+    photo: 'gwc-clubfest',   // recruiting at Club Fest with the exec board
     summary:
       'Help lead initiatives supporting women pursuing careers in technology. Organize chapter meetings, technical workshops, and outreach events while promoting technical skill development, professional growth, and industry readiness.',
   },

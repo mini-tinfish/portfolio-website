@@ -89,11 +89,24 @@
 .record__sheet .record__org { color: var(--ink-muted); }
 .record__sheet .record__rank { color: var(--ink-red); }
 .record__sheet .record__duties li::marker { color: var(--ink-red); }
-.record__columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 14rem); gap: var(--space-l); align-items: start; }
+.record__columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 13rem); gap: var(--space-l); align-items: start; }
+.record__overview { margin-top: var(--space-s); max-width: 62ch; }
+/* Duties grouped by function: a ruled ledger, the function in the margin */
+.duty-groups { margin: var(--space-s) 0 0; }
+.duty-group {
+  display: grid;
+  grid-template-columns: minmax(8rem, 10.5rem) minmax(0, 1fr);
+  gap: 0.15rem var(--space-m);
+  padding-block: 0.6rem 0.5rem;
+  border-top: 1px solid rgb(92 70 50 / 0.3);
+}
+.duty-group__title { padding-top: 0.2rem; font-family: var(--font-display); font-size: var(--size-small); line-height: 1.3; color: var(--ink-red); }
+.duty-group__duties { margin: 0; }
+.duty-group .record__duties { margin-top: 0; }
 .record__tallies { margin: var(--space-xs) 0 0; padding-left: var(--space-m); border-left: 1px solid rgb(92 70 50 / 0.3); }
 .record__tallies div { display: flex; flex-direction: column-reverse; padding-block: 0.45rem; }
 .record__tallies div + div { border-top: 1px solid rgb(92 70 50 / 0.25); }
-.record__tallies dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--ink); }
+.record__tallies dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 2.35rem; line-height: 1; color: var(--ink-red); }
 .record__tallies dt { font-size: var(--size-caption); line-height: 1.35; color: var(--ink-muted); }
 .record__ribbon {                     /* tucked into the sheet, hanging below its right side */
   z-index: 0;
@@ -103,8 +116,22 @@
   filter: drop-shadow(3px 6px 6px rgb(0 0 0 / 0.6));
 }
 
-/* Leadership */
+/* Leadership: Girls Who Code first and largest, with a photograph */
 .record--lead .record__title { font-size: var(--size-h2); }
+.record__org--lead { font-family: var(--font-display); font-size: var(--size-small); color: var(--gold); }
+/* A record with its photograph beside it (Girls Who Code, two competitions) */
+.record__body--photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+  gap: var(--space-m) clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: start;
+  max-width: 62rem;
+}
+.record__body--photo .record__summary,
+.record__body--photo .record__duties { max-width: 60ch; }
+.record__keepsake { margin-top: 0.35rem; }
+.record--lead .record__body--photo { grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); }
+.record__keepsake .album__caption { margin-top: var(--space-2xs); }
 .record__sheet--clipped { padding-top: var(--space-l); max-width: 46rem; }
 .record__clip { z-index: 2; top: -1.4rem; right: 2.5rem; width: 4.25rem; transform: rotate(4deg); filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.55)); }
 .record__strengths { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; margin-top: var(--space-xs); }
@@ -120,7 +147,7 @@
 .xp-memberships__name { font-family: var(--font-display); font-weight: 700; color: var(--ivory); }
 .xp-memberships__detail { font-weight: 400; color: var(--color-text-muted); }
 .xp-memberships__role { font-size: var(--size-small); color: var(--gold); }
-.xp-memberships__summary { margin-top: 0.15rem; font-size: var(--size-small); color: var(--color-text-muted); }
+.xp-memberships__summary { margin-top: 0.15rem; max-width: 62ch; font-size: var(--size-small); color: var(--color-text-muted); }
 
 /* Additional experience: condensed ledger rows */
 .ledger-rows { display: grid; gap: 0; max-width: 64rem; }
@@ -134,7 +161,7 @@
 .ledger-rows__row .record__when::after { display: none; }
 .ledger-rows__title { font-size: 1.15rem; line-height: 1.35; color: var(--ivory); }
 .ledger-rows__org { font-family: var(--font-body); font-weight: 400; font-size: var(--size-small); color: var(--color-text-muted); }
-.ledger-rows__summary { margin-top: 0.15rem; font-size: var(--size-small); color: var(--color-text-muted); max-width: 70ch; }
+.ledger-rows__summary { margin-top: 0.15rem; font-size: var(--size-small); color: var(--color-text-muted); max-width: 60ch; }
 
 /* Competitions */
 .xp-competitions__herald { right: var(--page-pad); top: 1.75rem; width: clamp(5.5rem, 4.5rem + 2.5vw, 7.5rem); }
@@ -142,6 +169,8 @@
 /* ---- Narrow screens ---------------------------------------------------------- */
 @media (max-width: 63.99em) {
   .record__columns { grid-template-columns: minmax(0, 1fr); }
+  .duty-group { grid-template-columns: minmax(0, 1fr); }
+  .record__body--photo, .record--lead .record__body--photo { grid-template-columns: minmax(0, 1fr) minmax(0, 13rem); }
   .record__tallies { display: flex; flex-wrap: wrap; gap: 0 var(--space-l); padding-left: 0; border-left: 0; border-top: 1px solid rgb(92 70 50 / 0.3); }
   .record__tallies div + div { border-top: 0; }
   .record__tallies div { flex: 1 1 9rem; }
@@ -151,6 +180,8 @@
   .timeline::before { display: none; }
   .record, .ledger-rows__row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .record__when { text-align: left; }
+  .record__body--photo, .record--lead .record__body--photo { grid-template-columns: minmax(0, 1fr); }
+  .record__keepsake { max-width: 17rem; }
   .record__when::after { display: none; }
   .record__sheet { padding: var(--space-s) var(--space-s) var(--space-s) calc(var(--space-s) + 1.3rem); }
   .record__sheet::before { left: 1rem; }

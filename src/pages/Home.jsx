@@ -5,10 +5,14 @@ import { positions } from '../data/experience.js';
 import { distinctions } from '../data/distinctions.js';
 import { homeProjects } from '../data/projects.js';
 import { curiosities } from '../data/curiosities.js';
+import { cabinetContents } from '../data/cabinet.js';
+import { photos } from '../data/photos.js';
 import { publicUrl } from '../lib/site.js';
 import PortraitFrame from '../components/content/PortraitFrame.jsx';
 import Ledger from '../components/content/Ledger.jsx';
 import { SectionHeader } from '../components/content/Headings.jsx';
+import { PhotoAlbum } from '../components/content/Album.jsx';
+import { Link } from 'react-router';
 import { AwardEntry, ChapterLink, WorkEntry } from '../components/content/Entries.jsx';
 import { DateRange } from '../components/content/Text.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
@@ -29,13 +33,16 @@ const WORK_DECORATIONS = {
  *             with the dragon on top and the ribbon and key hanging below
  *   cloth     Selected Works: photographs in brass-cornered mounts on dark
  *             green book cloth, one resting on lace, one under a fern
- *   leather   Awards (heralded by the rabbit) and Curiosities (specimen
- *             labels, with the fox walking along the frieze)
+ *   leather   Awards (heralded by the rabbit) beside the award photograph,
+ *             and Curiosities: an index card of pastimes, each pointing to its
+ *             place in the Cabinet (the fox walking along the frieze)
  */
 export default function Home() {
   const grc = positions.find((position) => position.id === 'grc');
   const degree = education.find((entry) => entry.id === 'bs-it');
   const professionalLinks = links.filter((link) => link.professional);
+  const awardPhoto = distinctions.map((distinction) => photos[distinction.photo]).find(Boolean);
+  const cabinetLabel = (id) => cabinetContents.find((entry) => entry.id === id)?.label;
 
   return (
     <div className="study">
@@ -138,27 +145,48 @@ export default function Home() {
         <Ambience dust="quiet" light="high" />
         <section className="awards" aria-labelledby="awards-title">
           <Marginalia art="rabbit" sizes="8rem" className="awards__herald" />
-          <SectionHeader id="awards-title" title="Awards" />
-          <ul className="awards__list" role="list">
-            {distinctions.map((distinction) => (
-              <AwardEntry key={distinction.id} distinction={distinction} />
-            ))}
-          </ul>
+          <SectionHeader id="awards-title" title="Awards" ornament="rule" />
+          <div className={awardPhoto ? 'awards__layout' : undefined}>
+            <ul className="awards__list" role="list">
+              {distinctions.map((distinction) => (
+                <AwardEntry key={distinction.id} distinction={distinction} />
+              ))}
+            </ul>
+            {awardPhoto && (
+              <PhotoAlbum
+                photos={[awardPhoto]}
+                label="Awards: a photograph"
+                className="album--single album--title-only awards__photo"
+                sizes="(max-width: 47.99em) 60vw, 12rem"
+              />
+            )}
+          </div>
         </section>
 
         <section className="curios" aria-labelledby="curios-title">
           <SectionHeader
             id="curios-title"
             title="Curiosities"
+            ornament="rule"
             link={{ to: '/beyond/', label: 'Beyond the Desk' }}
           />
-          <ul className="curios__labels" role="list">
-            {curiosities.map((curio) => (
-              <li className="specimen-label paper-sheet" key={curio.id}>
-                {curio.label}
-              </li>
-            ))}
-          </ul>
+          <nav className="curio-index paper-sheet" aria-labelledby="curio-index-title">
+            <p className="curio-index__title" id="curio-index-title">An index of pastimes, and where to find them</p>
+            <ol className="curio-index__list" role="list">
+              {curiosities.map((curio) => (
+                <li key={curio.id}>
+                  <Link className="curio-index__entry" to={`/beyond/#${curio.cabinet}`}>
+                    <span className="curio-index__name">{curio.label}</span>
+                    <span className="curio-index__leader" aria-hidden="true" />
+                    <span className="curio-index__where">
+                      <span className="visually-hidden">: in </span>
+                      {cabinetLabel(curio.cabinet)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
           <Marginalia art="fox" sizes="11rem" className="curios__fox" />
         </section>
       </div>

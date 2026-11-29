@@ -143,10 +143,10 @@
 .ledger__list { margin: 0; }
 .ledger__row {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-columns: 5.6rem minmax(0, 1fr);
   align-items: baseline;
   column-gap: var(--space-s);
-  padding-block: 0.55rem;
+  padding-block: 0.6rem;
   border-bottom: 1px solid rgb(92 70 50 / 0.28);
 }
 .ledger__row:last-child { border-bottom: 0; }
@@ -155,15 +155,16 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.2rem);
+  font-size: clamp(2.2rem, 1.8rem + 1.2vw, 2.9rem);
   line-height: 1;
-  color: var(--ink);
+  color: var(--ink-red);
 }
+.ledger__plus { margin-left: 0.04em; font-size: 0.62em; vertical-align: 0.42em; color: var(--ink); }
 .ledger__entry { font-size: var(--size-small); line-height: 1.45; color: var(--ink); }
 @media (max-width: 40em) {
   .ledger { padding: var(--space-xs) var(--space-xs) var(--space-xs) 2rem; }
   .ledger::before { left: 1rem; }
-  .ledger__row { grid-template-columns: 3.3rem minmax(0, 1fr); column-gap: var(--space-2xs); }
+  .ledger__row { grid-template-columns: 4.4rem minmax(0, 1fr); column-gap: var(--space-2xs); }
 }
 
 /* ---- Drolleries and other supplied artwork placed in the margins ----------- */

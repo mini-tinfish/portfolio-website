@@ -1,6 +1,6 @@
 import { pages } from '../data/pages.js';
 import { profile } from '../data/profile.js';
-import { cabinetIntro, campus, littleCuriosities, music, pursuits, reading, travels } from '../data/cabinet.js';
+import { cabinetContents, cabinetIntro, campus, littleCuriosities, music, pursuits, reading, travels } from '../data/cabinet.js';
 import { albumById, albumPhotos, albums, photos } from '../data/photos.js';
 import { caseStudyPath, projects } from '../data/projects.js';
 import { books as libraryBooks } from '../data/library.js';
@@ -10,15 +10,7 @@ import { AlbumSet, PhotoAlbum } from '../components/content/Album.jsx';
 import { MountedPhoto } from '../components/ornament/Ornaments.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
 
-const ENTRIES = [
-  { id: 'travels', label: 'Travels & Adventures' },
-  { id: 'reading', label: 'The Literary Corner' },
-  { id: 'music', label: 'Musical Notes' },
-  { id: 'pursuits', label: 'Creative Pursuits' },
-  { id: 'hackathons', label: 'Hackathon Albums' },
-  { id: 'campus', label: 'Life on Campus' },
-  { id: 'curiosities', label: 'Little Curiosities' },
-];
+const ENTRIES = cabinetContents;
 
 /**
  * Cabinet of Curiosities: the scrapbook itself. Unlike the other chapters,
