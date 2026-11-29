@@ -43,7 +43,7 @@ export default function Home() {
         <aside className="author" aria-label="About Ericka">
           <div className="author__portrait">
             <Marginalia art="flower" sizes="9rem" className="author__flower" eager />
-            <PortraitFrame sizes="(max-width: 47.99em) 14rem, 17rem" />
+            <PortraitFrame sizes="(max-width: 47.99em) 14rem, 17rem" photoSizes="(max-width: 47.99em) 24rem, 29rem" />
           </div>
 
           <div className="note-stack">

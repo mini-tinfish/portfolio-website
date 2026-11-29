@@ -35,7 +35,8 @@ JOBS = {
     "textures/paper-manuscript.png":     ([400, 735], 84, True, 0),   # handwritten letter
     "ornaments/botanical-fern.png":      ([300, 600], 86, True),
     "ornaments/botanical-flower2.png":   ([300, 600], 86, True),      # burgundy roses (for Contact)
-    "portraits/hero-portrait.jpg":       ([640, 1000], 84, False),
+    # The homepage portrait is published through scripts/approved-assets.json
+    # ("hero-portrait", kind "portrait"): see publish_approved.
     "ornaments/frame-gilt.png":          ([700, 1100], 86, False),
     "vignettes/vignette-medieval.png":   ([400, 800], 86, True),
     "vignettes/vignette-2.png":          ([300, 600], 86, True),   # rabbit with trumpet
@@ -228,8 +229,9 @@ MANIFEST = ROOT / "scripts" / "approved-assets.json"
 BLOCKED = ROOT / "scripts" / "blocked-assets.json"
 REGISTER = OUT / "published.json"
 PUBLISHABLE = {"approved", "preview"}
-WIDTHS = {"photo": [600, 1200], "screenshot": [800, 1600, 1920], "cover": [180, 360]}
-QUALITY = {"photo": 82, "screenshot": 88, "cover": 80}
+WIDTHS = {"photo": [600, 1200], "screenshot": [800, 1600, 1920], "cover": [180, 360], "portrait": [640, 1000]}
+QUALITY = {"photo": 82, "screenshot": 88, "cover": 80, "portrait": 84}
+FOLDERS = {"screenshot": "projects", "cover": "covers", "portrait": "portraits"}   # photos go to photos/<album>/
 VIDEO_EXTENSIONS = {".mp4", ".mov", ".m4v", ".webm"}
 
 # How a video derivative is made. Without redaction the original streams are
@@ -332,7 +334,7 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
     blocked = set(json.loads(BLOCKED.read_text(encoding="utf-8"))["sha256"])
     previous = json.loads(REGISTER.read_text(encoding="utf-8")) if REGISTER.exists() else {}
 
-    for folder in ("photos", "projects", "covers"):
+    for folder in ("photos", "projects", "covers", "portraits"):
         if (OUT / folder).exists():
             shutil.rmtree(OUT / folder)
     register = {}
@@ -407,7 +409,7 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
         if 0x8825 in im.getexif():
             print("  note: the original contains GPS location data (removed from the web copies)")
         im = to_srgb(flatten(ImageOps.exif_transpose(im)))
-        folder = OUT / "photos" / entry["album"] if kind == "photo" else OUT / "projects"
+        folder = OUT / "photos" / entry["album"] if kind == "photo" else OUT / FOLDERS[kind]
         folder.mkdir(parents=True, exist_ok=True)
         for w in sorted({min(w, im.width) for w in WIDTHS[kind]}):
             out = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
@@ -431,7 +433,7 @@ def publish_approved(manifest_path: Path = MANIFEST) -> None:
     print(f"published.json: {len(register)} derivative(s)")
 
     # Anything supplied but not cleared stays private: say so.
-    for root in (MASTERS / "photos", MASTERS / "projects", MASTERS / "videos"):
+    for root in (MASTERS / "photos", MASTERS / "projects", MASTERS / "videos", MASTERS / "portraits"):
         for f in sorted(root.rglob("*")) if root.exists() else []:
             if f.is_file() and f.suffix.lower() in PHOTO_EXTENSIONS | VIDEO_EXTENSIONS | {".heic"}:
                 rel = f.relative_to(ROOT).as_posix()

@@ -109,7 +109,8 @@ and thoughtful composition, not from generated ornament.
   once per page; elsewhere use clean-cut paper (`.paper-sheet`: a seamless tile mirrored from the
   parchment's centre) for ledger leaves, labels, index cards and plates.
 - **Home ("The Study") — approved, November 2026 (tag `homepage-approved`):** an opening
-  spread on leather. Left: portrait in the oval frame with a pressed flower behind; the
+  spread on leather. Left: portrait in the oval frame (the photograph replaced on 28 November 2026; CSS crop to
+  head and shoulders, scale 1.7) with a pressed flower behind; the
   at-a-glance note held by the brass clip over the tucked-in manuscript; Résumé/GitHub/LinkedIn.
   Right: the welcome letter (signed and sealed) and the accomplishments ledger leaf, with the
   dragon on top and the ribbon and key hanging below its right side. Then Selected Works on green
@@ -164,7 +165,7 @@ and thoughtful composition, not from generated ornament.
   slides are shown, each linked to its full-size copy), a single screenshot, or the placeholder.
   Decorations must not cover the video, the visible slide or the controls (probe at 320–1440px;
   over a video the homepage fern is tucked behind the mount).
-- **Photographs, screenshots and videos are private by default.** Nothing reaches the site because it is
+- **Photographs (including the homepage portrait, `hero-portrait`), screenshots and videos are private by default.** Nothing reaches the site because it is
   in `masters/`, has a filename, or has alt text: only an entry in `scripts/approved-assets.json`
   with status `approved` (Ericka cleared it) or `preview` (development/preview builds only)
   publishes it. Never set `approved` without Ericka's explicit word. See "Publishing a photograph

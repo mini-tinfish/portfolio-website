@@ -1,4 +1,18 @@
 {
+  "portraits/hero-portrait-640.webp": {
+    "asset": "hero-portrait",
+    "kind": "portrait",
+    "width": 640,
+    "height": 800,
+    "sha256": "14b155530f39acaa9e785d8d2f32918980393b347ad8701519297a2aad9349a4"
+  },
+  "portraits/hero-portrait-1000.webp": {
+    "asset": "hero-portrait",
+    "kind": "portrait",
+    "width": 1000,
+    "height": 1250,
+    "sha256": "cf82746d82c552e6dd603ce22a418d117d60f752f08f0502e5f3836b9ad06025"
+  },
   "photos/university/wind-ensemble-600.webp": {
     "asset": "wind-ensemble",
     "kind": "photo",

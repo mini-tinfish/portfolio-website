@@ -96,7 +96,7 @@ for (const file of await walk(dist)) {
 console.log('checked dist/ against blocked assets: none found');
 
 // Publication check: every image and video in dist/ must be one of
-//   - design artwork (src/assets/img/ outside photos/, projects/, covers/ and videos/),
+//   - design artwork (src/assets/img/ outside photos/, projects/, covers/, videos/ and portraits/),
 //   - a photo/screenshot derivative recorded in src/assets/img/published.json
 //     (or video derivative) whose asset is cleared in scripts/approved-assets.json and whose file
 //     still matches its recorded fingerprint, or
@@ -115,7 +115,7 @@ const cleared = (id) => {
 
 const allowed = new Map();   // sha256 -> why it may be published
 const img = path.join(root, 'src', 'assets', 'img');
-const managed = ['photos', 'projects', 'covers', 'videos'];   // made only by tools/optimize_images.py
+const managed = ['photos', 'projects', 'covers', 'videos', 'portraits'];   // made only by tools/optimize_images.py
 for (const file of await walk(img)) {
   const rel = path.relative(img, file).replaceAll('\\', '/');
   if (managed.some((folder) => rel.startsWith(`${folder}/`)) || !/\.(webp|png|jpe?g|svg|avif|gif)$/i.test(rel)) continue;

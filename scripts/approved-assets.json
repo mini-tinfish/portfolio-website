@@ -6,6 +6,14 @@
     "private": "Never processed or published. The default for anything not listed."
   },
   "assets": {
+    "hero-portrait": {
+      "kind": "portrait",
+      "source": "masters/portraits/hero-portrait.jpg",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "Homepage portrait, replaced 28 November 2026 (1600x2000; SHA-256 3e51e7bd…, the previous portrait was ac0e5599…). Outdoors beside a tree, in a sleeveless gingham shirt; a small round event-logo sticker on the shirt carries no name. Shown in the oval frame by CSS cropping and scaling only. Photographer credit to confirm."
+    },
     "wind-ensemble": {
       "kind": "photo",
       "album": "university",

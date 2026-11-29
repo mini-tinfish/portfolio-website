@@ -31,6 +31,6 @@ export const profile = {
   email: null, // a working mailto: link only after Ericka approves a public address
 
   portrait: {
-    alt: 'Portrait of Ericka Mae Tyndall, smiling, with long dark hair, wearing a black blazer over a striped shirt.',
+    alt: 'Portrait of Ericka Mae Tyndall, smiling, with long dark hair, wearing a sleeveless blue gingham shirt, standing outdoors beside a tree.',
   },
 };
