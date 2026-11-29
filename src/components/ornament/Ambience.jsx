@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { DUST, DUST_PRESETS, currentAmbience, onAmbienceChange, setAmbience } from '../../lib/ambience.js';
+import { DUST, DUST_LIGHTS, DUST_PRESETS, currentAmbience, onAmbienceChange, setAmbience } from '../../lib/ambience.js';
 import { cx } from '../../lib/ui.js';
 
 /**
  * The air of the room behind a section's contents: a faint warm light
  * (`light`: where the afternoon sun falls, a static gradient) and, if `dust`
- * names a preset from DUST_PRESETS, motes drifting through it.
+ * names a preset from DUST_PRESETS, motes drifting through it, brighter where
+ * that light falls.
  *
  * Place it as the FIRST child of an element with the class `ambient-host`
  * (position: relative; isolation: isolate). It paints above that element's own
@@ -20,8 +21,8 @@ export function Ambience({ dust, light, className }) {
 
   useEffect(() => {
     if (!dust || !canvasRef.current) return undefined;
-    return startDust(canvasRef.current, { ...DUST, ...(DUST_PRESETS[dust] ?? {}) });
-  }, [dust]);
+    return startDust(canvasRef.current, { ...DUST, ...(DUST_PRESETS[dust] ?? {}), light: DUST_LIGHTS[light] ?? null });
+  }, [dust, light]);
 
   return (
     <div className={cx('ambience', light && `ambience--light-${light}`, className)} aria-hidden="true">
@@ -62,7 +63,7 @@ export function AmbienceToggle() {
 /* The dust: a few dozen soft motes on a 2D canvas (no library).            */
 /* ------------------------------------------------------------------------ */
 
-const TINTS = ['233 217 180', '243 231 207', '217 184 119'];   // champagne, cream, warm gold
+const TINTS = ['232 212 170', '238 220 188', '217 184 119'];   // champagne, warm cream, muted gold (never white)
 
 function sprite(rgb, stops) {
   const size = 64;
@@ -81,13 +82,15 @@ function startDust(canvas, options) {
   const ctx = canvas.getContext('2d');
   if (!ctx || lowPower) return () => {};
 
-  const cores = TINTS.map((rgb) => sprite(rgb, [[0, 1], [0.32, 0.8], [0.62, 0.22], [1, 0]]));
-  const halos = TINTS.map((rgb) => sprite(rgb, [[0, 0.55], [0.25, 0.22], [0.6, 0.05], [1, 0]]));
+  // A bright core with a soft edge, and a wide faint halo for the motes that glow
+  const cores = TINTS.map((rgb) => sprite(rgb, [[0, 1], [0.38, 0.86], [0.7, 0.28], [1, 0]]));
+  const halos = TINTS.map((rgb) => sprite(rgb, [[0, 0.6], [0.25, 0.26], [0.6, 0.07], [1, 0]]));
   const random = (low, high) => low + Math.random() * (high - low);
 
   let width = 0;
   let height = 0;
   let motes = [];
+  let dirty = [];      // [x, y, size] of each sprite drawn last frame: only those are cleared
   let frame = 0;
   let timer = 0;
   let last = 0;
@@ -119,17 +122,28 @@ function startDust(canvas, options) {
     canvas.width = Math.max(1, Math.round(width * ratio));
     canvas.height = Math.max(1, Math.round(height * ratio));
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    dirty = [];          // resizing a canvas clears it
     const narrow = window.matchMedia('(max-width: 47.99em)').matches;
     const target = Math.round(((width * height) / 1e6) * options.density * (narrow ? options.narrowFactor : 1));
     while (motes.length < target) motes.push(mote(true));
     motes.length = Math.min(motes.length, target);
   };
 
+  // Brighter where the section's light falls (1 - sunlit/2 far from it, up to 1 + sunlit/2 in it)
+  const light = options.light;
+  const sunlight = (x, y) => {
+    if (!light || !options.sunlit) return 1;
+    const d = Math.hypot(x - light.x * width, y - light.y * height) / (Math.hypot(width, height) || 1);
+    return 1 - options.sunlit / 2 + options.sunlit * Math.exp(-((d / light.reach) ** 2));
+  };
+
   const draw = (time) => {
     frame = 0;
     const dt = last ? Math.min(0.1, (time - last) / 1000) : 0;
     last = time;
-    ctx.clearRect(0, 0, width, height);
+    // Clear only where motes were: far less for the browser to repaint than the whole canvas
+    for (const [x, y, size] of dirty) ctx.clearRect(x - 1, y - 1, size + 2, size + 2);
+    dirty = [];
     for (let i = 0; i < motes.length; i += 1) {
       let m = motes[i];
       m.age += dt;
@@ -151,16 +165,18 @@ function startDust(canvas, options) {
         lift = 1 + 1.5 * Math.sin((Math.PI * m.glint) / 2.6);
         if (m.glint > 2.6) m.glint = -1;
       }
-      const alpha = m.alpha * fade * Math.min(lift, 2.2);
+      const alpha = m.alpha * fade * Math.min(lift, 2.2) * sunlight(m.x, m.y);
       if (alpha <= 0.004) continue;
       if (m.halo || m.glint >= 0) {
         const s = m.r * 9;
         ctx.globalAlpha = Math.min(1, alpha * 0.45);
         ctx.drawImage(halos[m.tint], m.x - s / 2, m.y - s / 2, s, s);
+        dirty.push([m.x - s / 2, m.y - s / 2, s]);
       }
       const s = m.r * 2.6;
       ctx.globalAlpha = Math.min(1, alpha);
       ctx.drawImage(cores[m.tint], m.x - s / 2, m.y - s / 2, s, s);
+      if (!(m.halo || m.glint >= 0)) dirty.push([m.x - s / 2, m.y - s / 2, s]);
     }
     ctx.globalAlpha = 1;
     schedule();
@@ -186,6 +202,7 @@ function startDust(canvas, options) {
       frame = 0;
       timer = 0;
       ctx.clearRect(0, 0, width, height);
+      dirty = [];
     }
   };
 

@@ -7,31 +7,53 @@
  * setting <html data-ambient="on|off">; CSS and the dust canvas read that.
  *
  * To make the dust stronger or quieter, change DUST (all pages) or a preset
- * in DUST_PRESETS (one kind of page). Conservative on purpose.
+ * in DUST_PRESETS (one kind of page). The light each section stands in
+ * (<Ambience light="…">) also decides where its motes catch the sun: see
+ * DUST_LIGHTS.
  */
 
 export const AMBIENCE_KEY = 'emt-ambient';
 
-/** Default dust: values for a viewport-sized canvas on a desktop screen. */
+/**
+ * Default dust: values for a viewport-sized canvas on a desktop screen.
+ * Raised on 29 November 2026 (it was barely visible): density 26 → 48,
+ * size 0.8–2.3 → 1–2.8 px, opacity 0.36 → 0.56, speed 5 → 5.5, glow
+ * 0.3 → 0.5, glimmer 0.004 → 0.006, and drawn at full resolution (at 60% a
+ * 2 px mote was smeared into a dim blur). Still 20 frames a second: 24 cost
+ * a fifth more for no visible difference at this speed. Motes are brighter
+ * where their section's light falls (`sunlit`, DUST_LIGHTS).
+ */
 export const DUST = {
-  density: 26,          // particles per million CSS px² of canvas (≈28 on a 1200 × 900 view)
-  size: [0.8, 2.3],     // particle radius range, CSS px
-  opacity: 0.36,        // peak opacity of an ordinary mote (0–1)
-  speed: 5,             // drift, CSS px per second
-  glow: 0.3,            // share of motes with a soft halo (0–1)
-  glimmer: 0.004,       // chance per mote per second of a slow glimmer
-  narrowFactor: 0.55,   // density multiplier below 48em
+  density: 48,          // particles per million CSS px² of canvas (≈52 on a 1200 × 900 view)
+  size: [1, 2.8],       // particle radius range, CSS px
+  opacity: 0.56,        // peak opacity of an ordinary mote (0–1)
+  speed: 5.5,           // drift, CSS px per second
+  glow: 0.5,            // share of motes with a soft halo (0–1)
+  glimmer: 0.006,       // chance per mote per second of a slow glimmer
+  sunlit: 0.7,          // how much brighter motes are where the light falls (0 = evenly lit)
+  narrowFactor: 0.7,    // density multiplier below 48em (phones: fewer, smaller canvases)
   maxDpr: 1.5,          // cap on canvas resolution
-  resolution: 0.6,      // drawn at 60% of that (the motes are soft: no visible loss, far less to paint)
+  resolution: 1,        // share of that resolution actually drawn
   fps: 20,              // frames a second (slow drift needs no more)
 };
 
 /** Per-page variations (merged over DUST). */
 export const DUST_PRESETS = {
-  study: {},
-  quiet: { density: 12, opacity: 0.24, glimmer: 0.002 },
-  cabinet: { density: 30, glimmer: 0.005 },
-  library: { density: 34, opacity: 0.34, glow: 0.38, glimmer: 0.006 },
+  study: {},                                                                  // Home: the opening spread
+  quiet: { density: 22, opacity: 0.42, glow: 0.35, glimmer: 0.003, sunlit: 0.5 },   // About, Home's awards
+  cabinet: { density: 54, size: [1, 3], glow: 0.55, glimmer: 0.008 },          // a little more whimsical
+  library: { density: 62, size: [1, 3], opacity: 0.6, glow: 0.6, glimmer: 0.008, sunlit: 0.9 },   // the strongest
+};
+
+/**
+ * Where each kind of light (the static glow in ambience.css) comes from, as a
+ * share of the canvas: motes near it are brighter, so the dust reads as dust
+ * drifting through afternoon light rather than an even scatter of specks.
+ */
+export const DUST_LIGHTS = {
+  window: { x: 0.1, y: -0.05, reach: 0.85 },   // sun through a window to the upper left
+  high: { x: 0.8, y: -0.05, reach: 0.8 },      // light from above, falling to the right
+  lamp: { x: 0.5, y: 0.08, reach: 0.75 },      // a reading lamp above the bookcase
 };
 
 const root = () => document.documentElement;

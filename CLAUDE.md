@@ -319,7 +319,8 @@ and thoughtful composition, not from generated ornament.
   at widths from 320 to 1440px after any change to their placement.
 - **Ambience (November 2026):** the study in afternoon light. All decoration, all switchable:
   `src/lib/ambience.js` (the preference, and the dust settings `DUST` / `DUST_PRESETS`: density per
-  million px², size, opacity, speed, glow, glimmer, frame rate, resolution), `Ambience` and
+  million px², size, opacity, speed, glow, glimmer, sunlit, frame rate, resolution; raised on
+  29 November 2026 after the first version proved barely visible), `Ambience` and
   `AmbienceToggle` in `src/components/ornament/Ambience.jsx`, `src/styles/ambience.css`, and
   `public/ambient-init.js` (a tiny same-origin head script that sets `<html data-ambient="on|off">`
   before the first paint: the visitor's choice from localStorage, else off under reduced motion).
@@ -327,7 +328,9 @@ and thoughtful composition, not from generated ornament.
   light="…" />` goes first inside an `.ambient-host` section: z-index -1 in the host's stacking
   context puts it above the host's material and beneath everything else, so it can never cover
   text, photographs, video controls or links (pointer-events none, aria-hidden); the canvas is
-  sticky and viewport-sized, drawn at reduced resolution about 20 times a second, and runs only
+  sticky and viewport-sized, drawn at full resolution (capped at 1.5× the device pixel ratio)
+  about 20 times a second, clearing only where motes were, with motes brighter near their
+  section's light (`DUST_LIGHTS`, matching the CSS light variants), and runs only
   while on screen, in a visible tab and switched on. Placed: Home (study dust and window light in
   the opening; quiet dust in Awards), About opening (quiet), Cabinet (whole page), Library (lamp
   light, the most dust), Contact (light only). Experience, Selected Works and case studies have no

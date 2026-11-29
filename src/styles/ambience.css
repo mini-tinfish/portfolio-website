@@ -28,17 +28,22 @@
 }
 :root:not([data-ambient="on"]) .ambience__dust { display: none; }
 
-/* Afternoon light: static and faint (ivory text stays above 11:1 on leather) */
+/* Afternoon light: static, faint and diffused, from an unseen window (ivory
+   text stays above 10:1 on leather even where it is brightest). Raised a
+   little on 29 November 2026 so the dust has light to drift through. */
 .ambience--light-window {             /* sun through a window to the upper left */
   background:
-    radial-gradient(ellipse 62rem 30rem at 8% -4rem, rgb(255 216 160 / 0.085), rgb(255 216 160 / 0.03) 48%, transparent 72%),
-    radial-gradient(ellipse 30rem 18rem at 30% 2rem, rgb(255 226 180 / 0.035), transparent 70%);
+    radial-gradient(ellipse 64rem 32rem at 8% -4rem, rgb(255 216 160 / 0.11), rgb(255 216 160 / 0.04) 48%, transparent 72%),
+    radial-gradient(ellipse 30rem 18rem at 30% 2rem, rgb(255 226 180 / 0.045), transparent 70%),
+    radial-gradient(ellipse 34rem 20rem at 96% -3rem, rgb(255 220 170 / 0.035), transparent 70%);   /* reflected in the far corner */
 }
 .ambience--light-high {               /* light from above, falling to the right */
-  background: radial-gradient(ellipse 56rem 26rem at 78% -3rem, rgb(255 216 160 / 0.07), rgb(255 216 160 / 0.025) 50%, transparent 74%);
+  background: radial-gradient(ellipse 58rem 28rem at 78% -3rem, rgb(255 216 160 / 0.09), rgb(255 216 160 / 0.032) 50%, transparent 74%);
 }
 .ambience--light-lamp {               /* a reading lamp above the bookcase */
-  background: radial-gradient(ellipse 48rem 30rem at 50% 6rem, rgb(255 205 140 / 0.09), rgb(255 205 140 / 0.03) 50%, transparent 76%);
+  background:
+    radial-gradient(ellipse 52rem 32rem at 50% 6rem, rgb(255 205 140 / 0.12), rgb(255 205 140 / 0.045) 50%, transparent 76%),
+    radial-gradient(ellipse 26rem 12rem at 50% 4rem, rgb(255 220 170 / 0.05), transparent 70%);
 }
 
 /* ---- Pages settle into place (short; never hides content without JS) ------ */

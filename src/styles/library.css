@@ -72,7 +72,8 @@
     #2C211B var(--img-walnut) center / 900px auto;
   box-shadow:
     0 30px 44px -22px rgb(0 0 0 / 0.95),
-    0 0 110px -20px rgb(255 196 120 / 0.09),            /* lamplight on the wall around it */
+    0 0 140px -18px rgb(255 196 120 / 0.14),            /* lamplight on the wall around it */
+    0 -40px 120px -40px rgb(255 206 140 / 0.1),         /* stronger above, nearer the lamp */
     inset 0 0 0 1px rgb(255 230 190 / 0.08),
     inset 3px 0 0 rgb(255 230 190 / 0.05), inset -3px 0 0 rgb(0 0 0 / 0.3);
 }
