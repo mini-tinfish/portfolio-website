@@ -98,7 +98,7 @@ retired emblem), `drafts/` (private notes, screenshots, import report),
   AI co-author trailer. None of them are on the remote. History is left as it
   is; new commits carry no such trailer.
 - Preview derivatives and older versions of private files are in this
-  branch's history (see "Deployment" in `docs/deployment.md` once written).
+  branch's history (see [deployment.md](deployment.md)).
   The branch must not be pushed to the public repository.
 
 ### Kept as they are, deliberately
@@ -109,3 +109,20 @@ retired emblem), `drafts/` (private notes, screenshots, import report),
   `videos/`: names are meaningful and wired into the pipeline, the manifest
   and `published.json`.
 - `masters/` keeps its own names (the external backup mirrors them).
+
+## Outcome (29 November 2026)
+
+| Finding | What was done | Commit |
+|---|---|---|
+| Unused code | `ChapterStub`, `ExperienceEntry`, `DraftNote` and `presently` removed | `54e72b3` |
+| Components mixed in `content/` | `media/` (Album, ImageViewer split out, VideoMount and Carousel split from Media.jsx) and `projects/` (Works, Catalogue); `cx`/`largestFile` shared from `src/lib/ui.js` | `54e72b3` |
+| Shared CSS in page files; dead rules | `components.css` and `media.css`; surfaces into `ornament.css`; keepsakes into their pages' files; `pages.css` → `not-found.css`; seven dead rules removed. Every element's computed style and box on all pages at 390 and 1440 px unchanged | `54e72b3` |
+| Non-descriptive artwork names | `drolleries/drollery-dragon/-rabbit/-fox`, `botanicals/botanical-fern/-pressed-flower/-roses`, through the pipeline (`OUTPUT_NAMES`) | `54e72b3` |
+| Photograph sources in `public/` | moved to `masters/photos/` (git-ignored); full-size originals no longer copied into `dist/` | `54e72b3` |
+| The previous site | retired from `public/` (backed up outside the repository); `archive.html` is a redirect to the catalogue | `54e72b3` |
+| Retired alias | removed from `package.json` and the type specimen | `54e72b3` |
+| `.gitignore` gaps | personal settings, logs, environment files, editor and OS clutter | `f98f5a6` |
+| Documentation | README rewritten; architecture, media pipeline and deployment moved from `CLAUDE.md` into `docs/` | this commit |
+
+History was not rewritten: the files removed here remain in earlier commits, which is why the
+branch must not be pushed publicly (see [deployment.md](deployment.md)).

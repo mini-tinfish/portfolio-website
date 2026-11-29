@@ -391,49 +391,23 @@ and thoughtful composition, not from generated ornament.
 
 ## Architecture (React + Vite, statically pre-rendered)
 
-```
-index.html                 Vite HTML template (placeholders filled by the pre-renderer)
-vite.config.js             base '/portfolio-website/'; adds the CSP meta at build time only
-scripts/prerender.js       renders every page in src/data/pages.js to dist/<page>/index.html + 404.html
-src/main.jsx               browser entry: hydrates pre-rendered HTML (or renders, in dev)
-src/entry-server.jsx       build-time entry used by the pre-renderer
-src/App.jsx                routes (mirror src/data/pages.js)
-src/data/                  ALL content: pages, profile, links, education (+ coursework, skills),
-                           experience (+ leadership, memberships), distinctions, projects
-                           (+ categories; feeds Home, Projects and case studies), media
-                           (screenshots, slides and videos) and photos (resolve cleared
-                           derivatives via published.json), albums
-                           (photo captions/alt), cabinet (Beyond the Desk), curiosities (pastimes)
-src/components/layout/     FolioLayout, Masthead, OrnamentalNav, Colophon
-src/components/ornament/   Ornaments (Cornice, Corners, MountedPhoto), Marginalia (every supplied
-                           piece of artwork: dragon, rabbit, fox, flowers, roses, fern, seal,
-                           ribbon, clip, lace, manuscript), Ambience (dust, light, the switch)
-src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader), Ledger,
-                           Entries (WorkEntry, AwardEntry, ChapterLink), Text (ExternalLink, DateRange)
-src/components/media/      Album (PhotoAlbum, AlbumSet), ImageViewer (the shared <dialog>),
-                           VideoMount, Carousel
-src/components/projects/   Works (ProjectMount: the media chooser, ScreenshotMount, Materials,
-                           ProjectLinks), Catalogue
-src/components/library/    Bookshelf, BookCover
-src/lib/                   site (base path helpers), ambience (preference and dust settings),
-                           ui (cx, largestFile)
-src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond, Library, Contact,
-                           NotFound
-src/styles/                tokens · base (incl. accessibility utilities) · ornament (artwork and
-                           materials) · layout · components (headings, buttons, ledger, notes) ·
-                           media (mounts, albums, video, carousel, viewer) · home · about ·
-                           experience · works · cabinet · albums (album placements) · library
-                           (+ generated library-books) · correspondence · not-found · ambience
-                           (index.css imports all, in that order, and explains it)
-src/assets/fonts/          woff2 + OFL licences
-src/assets/img/<group>/    metadata-free derivatives (banners, drolleries, botanicals, ornaments,
-                           textures, portraits, photos, projects, covers, videos)
-public/                    published verbatim: résumé PDF, favicons, ambient-init.js, archive.html
-                           (redirect from the previous site's archive page)
-masters/                   supplied originals (git-ignored, never published)
-tools/optimize_images.py   regenerates derivatives, favicons and video web copies from masters/
-tools/specimen/            local typography specimen (not published)
-```
+Read [docs/architecture.md](docs/architecture.md) for the build, the directory map, where each
+kind of content lives and the stylesheet order. In short:
+
+- `src/data/` holds all content (one source of truth per subject); `src/pages/` the pages;
+  `src/components/` is grouped by responsibility: `layout/`, `content/` (headings, entries,
+  ledger, portrait, text helpers), `media/` (albums, the shared ImageViewer, VideoMount,
+  Carousel), `projects/` (Works, Catalogue), `library/`, `ornament/` (Marginalia, Ornaments,
+  Ambience); `src/lib/` the small helpers (`site`, `ambience`, `ui`).
+- `src/styles/index.css` imports, in order: tokens, base, ornament, layout, components, media,
+  the page files, albums, library (+ generated library-books), correspondence, not-found,
+  ambience. Put a rule in the file of its responsibility; page files only place and size shared
+  components. Moving rules between files changes the cascade: compare computed styles before
+  and after.
+- `src/assets/img/`: design artwork (banners, drolleries, botanicals, ornaments, textures) and the
+  managed derivatives (portraits, photos, projects, covers, videos), all made by
+  `tools/optimize_images.py`.
+- `public/` is copied verbatim: résumé, favicons, `ambient-init.js`, `archive.html` (redirect).
 
 Git checkpoints (local tags): `phase1-static-prototype` (plain HTML prototype),
 `react-folio-v1` (first React homepage, with the retired fonts and generated ornaments),
@@ -460,43 +434,21 @@ and `homepage-approved` (the approved homepage, before the About page).
 
 ## Deployment (not yet changed — needs Ericka's approval)
 
-**Before any deployment of this branch:**
-- NCAE photographs (29 November 2026): both are local previews (`ncae-precomp`, `ncae-postcomp`,
-  the latter with the projected chat covered). Before approval: teammates' consent, a photographer
-  credit, NCAE's rules on sharing competition photographs (none found in its public rules, which
-  only forbid publishing challenge write-ups before release), and confirmation from the teammate
-  who wrote the whiteboard passwords that they are not used anywhere else. The original stays
-  blocked by fingerprint (`scripts/prerender.js` fails the build if it reaches `dist/`); it is
-  still public on the live site and in `main`'s history, which need Ericka's decision.
-- `public/resume_ericka.pdf` is outdated and contains a phone number: replace with the approved
-  public-safe résumé, then set `resume.publicSafe` in `src/data/links.js`. (The navigation, the
-  homepage and the colophon still link the current file.)
-- Public email address: none until Ericka approves one (`profile.email`).
-- Book covers ("book-covers", Open Library) are `preview`: confirm the artwork rights first.
-- Uvie video ("uvie-demo") and Outfit Darling slides ("outfit-darling-*") are `preview`: Ericka to
-  confirm the email redaction, the trimmed opening, the "Nashville" profile location, teammates'
-  consent and rights.
-- The 24 November 2026 photographs are `preview`: approval, redactions, other
-  people's consent, organisational permissions and credits (see `photoChecklist`). Devpost text for both case studies is still to be supplied (the site refused automated
-  reading).
-- Every photograph and public image is still `preview` in `scripts/approved-assets.json`: a
-  release build (`PUBLISH_MODE=release`) fails until Ericka approves them and confirms rights.
-- Artwork licences (CREDITS.md), photography permissions, public contact details and final
-  accessibility testing.
-- **Branch contents (29 November 2026):** the release guard only checks `dist/`. Every preview
-  derivative is tracked in git on this branch (55 photograph copies, the Uvie video, 12 slide
-  copies, the portrait, 145 book covers, about 22 MB), and the history also holds the untrimmed
-  Uvie video (`1db22ed`: email redacted, phone home screen visible) and the original NCAE
-  photograph (`8d66858`, until `956ecab` replaced it). Pushing `react-revamp` anywhere public
-  publishes all of it. Decide on a clean deployment branch or build-only deployment first; never
-  rewrite history without Ericka's word.
+Read [docs/deployment.md](docs/deployment.md) before anything goes live. The essentials:
 
-GitHub Pages currently serves `main` as plain files. The React site must be **built**, so going
-live will need either a GitHub Actions workflow that builds and deploys `dist/` (recommended;
-the Pages source changes to "GitHub Actions") or a committed build. Merging `react-revamp` into
-`main` without changing deployment at the same time would break the live site. Pre-rendered
-pages are real folders (`/about/` etc.), so no single-page-app 404 redirect is needed;
-`dist/404.html` handles unknown addresses.
+- Never push `react-revamp` to the public repository: it tracks every preview derivative, and its
+  history holds the untrimmed Uvie video (`1db22ed`), the original NCAE photograph (`8d66858`)
+  and automatic AI co-author trailers. Deploy from a clean orphan branch or a build-only
+  workflow, committed under Ericka's name with no such trailers. Never rewrite history without
+  her word.
+- Everything published is still `preview`: a release build (`PUBLISH_MODE=release`) fails until
+  Ericka approves each asset and confirms rights, consent and credits (NCAE: also its sharing
+  rules and the whiteboard-password question).
+- `public/resume_ericka.pdf` is outdated and contains a phone number: replace it before going
+  live, then set `resume.publicSafe`. No public email until Ericka approves one.
+- GitHub Pages serves `main` as plain files today; the React site must be built (GitHub
+  Actions recommended). Merging into `main` without changing the Pages source would break the
+  live site.
 
 ## Local development
 
@@ -511,29 +463,10 @@ To regenerate images after adding or replacing a master in `masters/`:
 
 ### Publishing a photograph, screenshot or video
 
-1. Put the original in `masters/photos/<album>/` or `masters/projects/` (git-ignored; back it up).
-   It is private: re-running the image script lists it as "private" and makes nothing from it.
-2. Review it at full size: screens, whiteboards, papers, badges, other people, location data.
-3. Add an entry to `scripts/approved-assets.json` under `assets`, keyed by a short id:
-   `{ "kind": "photo" | "screenshot" | "video", "album": "<album>" (photos), "source": "masters/…",
-   "status": "approved", "approved": "<date>", "rights": "own-work" | "confirmed" | "to-confirm",
-   "notes": "…" }`. Only Ericka decides `approved`; use `preview` for local review.
-4. Run `python tools/optimize_images.py`. It deletes every previous photo/screenshot derivative,
-   then writes clean WebP copies (no metadata) for publishable entries only and records them in
-   `src/assets/img/published.json`. A video becomes one fast-start MP4 without metadata in
-   `src/assets/img/videos/<id>.mp4`: the streams are copied untouched, or, when the entry lists
-   `redact` patches (`{ "frames": [first, last], "box": [x, y, w, h] }`, 0-based frames, painted in
-   `redactColor`), re-encoded (H.264 CRF 20, a keyframe every 10 s, AAC copied). It is re-made only
-   when the source, the patches or `VIDEO_RECIPE` change.
-5. Describe it: a photo in `src/data/albums.js` (`photoDetails[id]`: album, title, alt, optional
-   date, location, credit, caption); a screenshot in its project's `screenshots` in
-   `projects.js` (`file: id`, title, alt, caption, materials; several make a carousel); a video as
-   the project's `video` (`file: id`, title, silent, caption, description). Nothing shows without
-   alt text (a title for a video).
-6. `npm run build`. The build fails if any image or video in `dist/` is not design artwork, a recorded
-   derivative of a cleared asset, or a cleared `public/` file; if a derivative was placed or
-   changed by hand; or if a blocked file (the original NCAE photo, the unredacted Uvie video) appears.
-   `PUBLISH_MODE=release` (PowerShell: `$env:PUBLISH_MODE='release'; npm.cmd run build`) also
-   rejects `preview` assets and unconfirmed rights: use it before any deployment.
-
-To withdraw an image: set its status to `private` (or remove the entry) and re-run step 4.
+Follow [docs/media-pipeline.md](docs/media-pipeline.md). The rules that never change: masters
+stay in `masters/` (git-ignored, backed up); review at full size before proposing anything;
+redact with solid patches (`tools/redact_photos.py`) and block the original's fingerprint; an
+entry in `scripts/approved-assets.json` is the only way anything is published, and only Ericka
+sets `approved`; derivatives come only from `python tools/optimize_images.py` (deterministic:
+a re-run on unchanged masters leaves `git status` clean), never by hand; alt text never
+identifies people.
