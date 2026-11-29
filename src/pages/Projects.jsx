@@ -4,6 +4,7 @@ import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
 import { awardFor, Materials, ProjectLinks, ProjectMount, projectMeta } from '../components/content/Works.jsx';
 import Catalogue from '../components/content/Catalogue.jsx';
+import { hasMount } from '../data/media.js';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
 
 const INTRO =
@@ -13,7 +14,9 @@ const INTRO =
 function PlateHead({ project, award = awardFor(project) }) {
   return (
     <header className="plate__head">
-      <p className="plate__number">Plate {plateNumeral(project)}</p>
+      <p className="plate__number">
+        Plate <span className="plate__numeral">{plateNumeral(project)}</span>
+      </p>
       <h3 className="plate__title" id={`${project.id}-title`}>{project.title}</h3>
       <p className="plate__meta">{projectMeta(project)}</p>
       {award && (
@@ -57,6 +60,8 @@ function ItemList({ title, items, className }) {
 export default function Projects() {
   const page = pages.find((entry) => entry.id === 'projects');
   const [grc, studysync, uvie, outfit] = featuredProjects;
+  // A plate without cleared media (release builds) keeps its label alone
+  const plateClass = (project, base) => (hasMount(project) ? base : `${base} plate--unmounted`);
 
   return (
     <div className="works-page">
@@ -92,7 +97,7 @@ export default function Projects() {
         <SectionHeader id="featured-title" kicker="Featured" title="Featured Works" />
 
         {/* Plate I: the professional work, given the most room */}
-        <article className="plate plate--grand" id={`plate-${grc.id}`} aria-labelledby={`${grc.id}-title`}>
+        <article className={plateClass(grc, 'plate plate--grand')} id={`plate-${grc.id}`} aria-labelledby={`${grc.id}-title`}>
           <ProjectMount project={grc} sizes="(max-width: 63.99em) 92vw, 44rem" className="plate__figure" note={grc.notice} />
           <div className="plate__label paper-sheet">
             <Marginalia art="clip" sizes="4.25rem" className="plate__clip" />
@@ -106,7 +111,7 @@ export default function Projects() {
 
         {/* Plates II and III: a facing pair */}
         <div className="plate-pair">
-          <article className="plate plate--fern" id={`plate-${studysync.id}`} aria-labelledby={`${studysync.id}-title`}>
+          <article className={plateClass(studysync, 'plate plate--fern')} id={`plate-${studysync.id}`} aria-labelledby={`${studysync.id}-title`}>
             <ProjectMount
               project={studysync}
               sizes="(max-width: 63.99em) 92vw, 34rem"
@@ -120,7 +125,7 @@ export default function Projects() {
             <ProjectLinks project={studysync} />
           </article>
 
-          <article className="plate plate--lace" id={`plate-${uvie.id}`} aria-labelledby={`${uvie.id}-title`}>
+          <article className={plateClass(uvie, 'plate plate--lace')} id={`plate-${uvie.id}`} aria-labelledby={`${uvie.id}-title`}>
             <ProjectMount
               project={uvie}
               sizes="(max-width: 63.99em) 92vw, 34rem"
@@ -136,7 +141,7 @@ export default function Projects() {
         </div>
 
         {/* Plate IV: label to the left, a smaller mount with a pressed flower */}
-        <article className="plate plate--flower" id={`plate-${outfit.id}`} aria-labelledby={`${outfit.id}-title`}>
+        <article className={plateClass(outfit, 'plate plate--flower')} id={`plate-${outfit.id}`} aria-labelledby={`${outfit.id}-title`}>
           <div className="plate__text">
             <PlateHead project={outfit} />
             <p className="plate__summary">{outfit.summary}</p>
@@ -155,7 +160,7 @@ export default function Projects() {
 
       {/* ----------------------------------------------------- catalogue */}
       <section id="catalogue" className="catalogue surface-leather surface-leather--deep" aria-labelledby="catalogue-title">
-        <SectionHeader id="catalogue-title" kicker="Catalogue" title="The Complete Catalogue" />
+        <SectionHeader id="catalogue-title" kicker="Catalogue" title="The Complete Catalogue" ornament="rule" />
         <p className="catalogue__intro">
           Every project, numbered and filed by subject. Some works are filed under more than one heading.
         </p>

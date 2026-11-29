@@ -93,6 +93,7 @@ export default function Catalogue() {
           return (
             <li className="entry" key={project.id} hidden={enhanced && !matches(project)}>
               <p className="entry__number" aria-hidden="true">
+                <span className="entry__no">No.</span>
                 {String(index + 1).padStart(2, '0')}
               </p>
               <article className="entry__body" aria-labelledby={`entry-${project.id}`}>
@@ -105,7 +106,13 @@ export default function Catalogue() {
                 {(project.brief ?? project.summary) && <p className="entry__summary">{project.brief ?? project.summary}</p>}
                 {project.materials?.length > 0 && <p className="entry__materials">{project.materials.join(' · ')}</p>}
                 <p className="entry__filed">
-                  <span className="entry__filed-label">Filed under</span> {project.categories.map((id) => labelFor[id]).join(', ')}
+                  <span className="entry__filed-label">Filed under</span>{' '}
+                  {project.categories.map((id, i) => (
+                    <span className="entry__subject" key={id}>
+                      {labelFor[id]}
+                      {i < project.categories.length - 1 && ', '}
+                    </span>
+                  ))}
                 </p>
                 <ProjectLinks project={project} className="entry__links" />
               </article>

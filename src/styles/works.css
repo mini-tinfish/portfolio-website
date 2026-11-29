@@ -66,7 +66,8 @@
 .plate-pair, .plate--flower { margin-top: calc(var(--space-2xl) * 1.35); }
 .plate__figure .mount { z-index: 1; }
 .plate__head { margin-top: var(--space-m); }
-.plate__number { font-family: var(--font-display); font-size: var(--size-small); color: var(--brass); }
+.plate__number { font-family: var(--font-display); font-size: var(--size-small); line-height: 1.2; color: var(--brass); }
+.plate__numeral { margin-left: 0.15em; font-weight: 700; font-size: 1.45em; letter-spacing: 0.02em; }
 .plate__title { font-size: var(--size-h3); line-height: 1.25; }
 .plate__meta { margin-top: 0.1rem; font-family: var(--font-display); font-size: var(--size-small); color: var(--color-text-muted); }
 .plate__award { margin-top: 0.35rem; font-family: var(--font-display); font-weight: 700; color: var(--gold); }
@@ -104,6 +105,11 @@
 .plate__clip { z-index: 2; top: -1.5rem; right: 2.2rem; width: 4.25rem; transform: rotate(5deg); filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.55)); }
 .plate__ledger { grid-column: 1 / -1; padding-top: var(--space-m); border-top: 1px solid var(--rule); }
 .plate__ledger .plate__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-xl); }
+
+/* A plate without cleared media (release builds): its label alone */
+.plate--grand.plate--unmounted { grid-template-columns: minmax(0, 40rem); }
+.plate--grand.plate--unmounted .plate__label { margin-top: var(--space-s); }
+.plate--unmounted > .plate__head { margin-top: 0; }
 
 /* Plates II and III: a facing pair, the second set lower */
 .plate-pair {
@@ -240,23 +246,50 @@
   gap: 0 clamp(2rem, 1rem + 4vw, 5rem);
   margin-top: var(--space-m);
 }
+/* Each entry an index record: the number large in a ruled margin, the title
+   strong, the subjects quiet, and the links on one line across the row */
 .entry {
+  position: relative;
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  gap: var(--space-s);
-  padding-block: var(--space-m);
-  border-top: 1px solid var(--rule-faint);
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--space-m);
+  padding-block: var(--space-l) var(--space-m);
+  border-top: 1px solid var(--rule);
 }
-.entry__number { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; line-height: 1.1; color: var(--brass); }
-.entry__title { font-size: 1.2rem; line-height: 1.3; }
+.entry::before {                      /* a brass lozenge where the rule begins */
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--brass);
+  transform: rotate(45deg);
+}
+.entry__number {
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  padding-right: var(--space-s);
+  border-right: 3px double var(--rule);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.05rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--brass);
+}
+.entry__no { font-weight: 400; font-size: 0.8rem; line-height: 1.4; color: var(--ivory-muted); }
+.entry__body { display: flex; flex-direction: column; min-width: 0; }
+.entry__title { font-size: 1.35rem; line-height: 1.25; }
 .entry__plate { font-weight: 400; font-size: var(--size-small); color: var(--color-text-muted); }
 .entry__meta { margin-top: 0.1rem; font-family: var(--font-display); font-size: var(--size-small); color: var(--color-text-muted); }
 .entry__award { font-family: var(--font-display); font-size: var(--size-small); color: var(--gold); }
 .entry__summary { margin-top: 0.35rem; max-width: 60ch; font-size: var(--size-small); }
 .entry__materials { margin-top: 0.35rem; font-size: var(--size-caption); color: var(--color-text-muted); }
-.entry__filed { margin-top: 0.15rem; font-size: var(--size-caption); color: var(--color-text-muted); }
-.entry__filed-label { font-family: var(--font-display); color: var(--brass); }
-.entry__links { margin-top: 0; }
+.entry__filed { margin-top: 0.3rem; font-family: var(--font-display); font-size: var(--size-caption); line-height: 1.5; color: var(--ivory-muted); }
+.entry__filed-label { font-family: var(--font-body); font-style: italic; color: var(--brass); }
+.entry__links { margin-top: auto; padding-top: 0.2rem; }   /* links share one line across a row */
 
 /* ---- Case studies --------------------------------------------------------------- */
 .breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; font-family: var(--font-display); font-size: var(--size-small); color: var(--color-text-muted); }
@@ -309,7 +342,11 @@
 .stages__tools { font-family: var(--font-display); font-size: var(--size-caption); color: var(--ink-muted); }
 .stages__detail { margin-top: 0.2rem; font-size: var(--size-small); color: var(--ink); }
 
-/* The catalogue record: a paper label of the essentials */
+/* The catalogue record: a paper label of the essentials, kept beside the
+   reading on wide, tall screens */
+@media (min-width: 64em) and (min-height: 46em) {
+  .case-record { position: sticky; top: calc(62px + var(--space-m)); }
+}
 .case-record {
   padding: var(--space-m) var(--space-l) var(--space-s);
   color: var(--ink);
@@ -327,12 +364,22 @@
 .case-turn {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  gap: var(--space-2xs) var(--space-m);
+  gap: var(--space-s) var(--space-m);
   align-items: center;
   padding: var(--space-l) var(--page-pad);
 }
-.case-turn p:nth-child(2) { text-align: center; }
-.case-turn p:last-child { text-align: right; }
+.case-turn__all { text-align: center; }
+.case-turn__side--next { text-align: right; }
+.case-turn__link {
+  display: inline-grid;
+  gap: 0.1rem;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  text-decoration: none;
+}
+.case-turn__kicker { font-family: var(--font-display); font-size: var(--size-small); color: var(--ivory-muted); }
+.case-turn__title { font-family: var(--font-display); font-weight: 700; font-size: var(--size-h3); line-height: 1.2; color: var(--gold); }
+.case-turn__link:hover .case-turn__title { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
 
 /* ---- Project media: demonstration videos ----------------------------------------- */
 /* A wider board, so the brass corners grip the board and never cover the
@@ -474,13 +521,16 @@
 }
 @media (max-width: 47.99em) {
   .works-opening__manuscript { display: none; }   /* no room beside the card */
+  .plate__flower { top: -12%; right: -4%; width: 20%; }   /* clear of the plate above */
   .case-part .stages { padding: var(--space-s) var(--space-s) var(--space-s) calc(var(--space-s) + 1.3rem); }
   .plate__label { padding: var(--space-l) var(--space-s) var(--space-s); }
   .plate__clip { width: 3.4rem; right: 1.2rem; top: -1.3rem; }
   .plate__ledger .plate__items { grid-template-columns: minmax(0, 1fr); }
   .finder { grid-template-columns: minmax(0, 1fr); padding: var(--space-s); }
   .catalogue__list { grid-template-columns: minmax(0, 1fr); }
-  .entry { grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--space-xs); }
   .case-turn { grid-template-columns: minmax(0, 1fr); }
-  .case-turn p:nth-child(2), .case-turn p:last-child { text-align: left; }
+  .case-turn__all, .case-turn__side--next { text-align: left; }
+  .case-turn__all { order: 3; }
+  .entry { grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-s); }
+  .entry__number { font-size: 1.6rem; padding-right: var(--space-xs); }
 }

@@ -220,7 +220,7 @@ export default function CaseStudy() {
         <div className="case-body__parts">
           {parts.map((part) => (
             <section className="case-part" key={part.id} id={part.id} aria-labelledby={`${part.id}-title`}>
-              <SectionHeader id={`${part.id}-title`} title={titleOf(part, project)} />
+              <SectionHeader id={`${part.id}-title`} title={titleOf(part, project)} ornament="rule" />
               {part.body(project)}
             </section>
           ))}
@@ -272,9 +272,25 @@ export default function CaseStudy() {
       </div>
 
       <nav className="case-turn surface-leather surface-leather--deep" aria-label="More featured works">
-        <p>{previous && <Link className="link-arrow" to={caseStudyPath(previous)}><span className="link-arrow__mark" aria-hidden="true">←</span> Plate {plateNumeral(previous)} · {previous.title}</Link>}</p>
-        <p><Link className="link-arrow" to="/projects/#catalogue">The complete catalogue</Link></p>
-        <p>{next && <Link className="link-arrow" to={caseStudyPath(next)}>Plate {plateNumeral(next)} · {next.title} <span className="link-arrow__mark" aria-hidden="true">→</span></Link>}</p>
+        <p className="case-turn__side">
+          {previous && (
+            <Link className="case-turn__link" to={caseStudyPath(previous)} rel="prev">
+              <span className="case-turn__kicker"><span aria-hidden="true">← </span>Previous plate · {plateNumeral(previous)}</span>
+              <span className="case-turn__title">{previous.title}</span>
+            </Link>
+          )}
+        </p>
+        <p className="case-turn__all">
+          <Link className="link-arrow" to="/projects/#catalogue">The complete catalogue</Link>
+        </p>
+        <p className="case-turn__side case-turn__side--next">
+          {next && (
+            <Link className="case-turn__link" to={caseStudyPath(next)} rel="next">
+              <span className="case-turn__kicker">Next plate · {plateNumeral(next)}<span aria-hidden="true"> →</span></span>
+              <span className="case-turn__title">{next.title}</span>
+            </Link>
+          )}
+        </p>
       </nav>
     </div>
   );
