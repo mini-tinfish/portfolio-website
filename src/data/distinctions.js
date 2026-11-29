@@ -44,6 +44,7 @@ export const distinctions = [
     id: 'ncae',
     title: 'Team MVP & Third Place',
     event: 'NCAE Cyber Games',
+    photo: 'ncae-postcomp',
     detail: 'Southeast Region 1 · Augusta University, Team B',
     date: { label: 'February 2026', iso: '2026-02' },
     points: [

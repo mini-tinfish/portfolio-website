@@ -204,8 +204,16 @@ and thoughtful composition, not from generated ornament.
   university, hackathons, leadership, personal), `masters/projects/` and `masters/videos/`; HEIC must be exported as
   JPEG first. Screenshots are never cropped or rotated more than slightly (GRC: fictional data only).
 - **Redaction:** `tools/redact_photos.py` paints solid patches (never blur) over listed regions and
-  writes redacted copies to `masters/photos/redacted/`. `ncae2026_postComp.jpg` must never be used
-  unredacted (its whiteboard shows credentials); redacted copies exist. Videos are redacted in the
+  writes redacted copies to `masters/photos/redacted/`. `ncae2026_postComp.jpg` (the NCAE
+  closing ceremony) must never be used unredacted: its projected Discord chat shows other
+  competitors' names and messages. Reassessed 29 November 2026 with Ericka's context: the NCAE Cyber
+  Games are a simulated competition environment, so the whiteboard (the team's competition notes
+  and passwords for the competition machines, not Augusta University systems) is not treated as
+  sensitive; only the chat and voice-channel names are covered (`ncae2026_postComp-chat` in
+  `redact_photos.py`, published as `ncae-postcomp`). Do not classify competition-only technical
+  material as confidential by default; do check it for real-world credentials, personal details
+  and the competition's publication rules. The original stays in `masters/photos/originals/`
+  (protected: the pipeline refuses to publish from it) and stays blocked by fingerprint. Videos are redacted in the
   pipeline instead: solid patches listed by frame number in the asset's `redact` entry. The Uvie
   master (`masters/videos/VandyHacks26.mp4`) shows Ericka's personal email in the iOS keyboard bar
   (6.7-8.3 s): it is blocked by fingerprint and only its redacted web copy may be published. The
@@ -230,11 +238,13 @@ and thoughtful composition, not from generated ornament.
   (a photograph at most twice, except an award or team photograph, which may also stand beside its
   award on Home and Experience): Cabinet — the travel album (Hampton Court first across two columns
   with a pressed flower, Museum of Brands across two in the last row, a fern behind the Science
-  Museum print), a "Hackathon Albums" entry (the Uvie team large beside two smaller moments and the
-  wider group; the Outfit Darling team on lace across its album with three smaller beneath; the
-  mini hackathon award photograph on a parchment backing), the ZTA album in Life on Campus;
+  Museum print), a "Hackathon & Competition Albums" entry (the Uvie team large beside two smaller
+  moments and the wider group; the Outfit Darling team on lace across its album with three smaller
+  beneath; the mini hackathon award photograph on a parchment backing; the NCAE Cyber Games before,
+  as an old print, and after, side by side, linking to the Experience record), the ZTA album in
+  Life on Campus;
   Home — the Best Use of AI photograph beside Awards; Experience — gwc-clubfest beside Girls Who
-  Code, studysync and vandyhacks1 beside their competitions; About — abroad5 on the study-abroad
+  Code, studysync, vandyhacks1 and ncae-postcomp beside their competitions; About — abroad5 on the study-abroad
   album leaf under Education; Experience — grcsoc1/2 as "Awareness outreach"
   beneath the GRC ledger, grcsoc3 under "Learning the Operational Impact Behind SRRs"
   (`supplements` in experience.js); zta6 (the logistics team at philanthropy round, with the
@@ -448,11 +458,13 @@ and `homepage-approved` (the approved homepage, before the About page).
 ## Deployment (not yet changed — needs Ericka's approval)
 
 **Before any deployment of this branch:**
-- NCAE photograph: done on this branch. `public/images/ncae2026_postComp.jpg` is now the redacted
-  copy; the original is only in `masters/photos/originals/` (git-ignored, excluded from the photo
-  pipeline) and the external backup. `scripts/prerender.js` fails the build if any file whose
-  SHA-256 is listed in `scripts/blocked-assets.json` reaches `dist/`. The already-public original
-  (live site, `main`, history) still needs Ericka's decision.
+- NCAE photographs (29 November 2026): both are local previews (`ncae-precomp`, `ncae-postcomp`,
+  the latter with the projected chat covered). Before approval: teammates' consent, a photographer
+  credit, NCAE's rules on sharing competition photographs (none found in its public rules, which
+  only forbid publishing challenge write-ups before release), and confirmation from the teammate
+  who wrote the whiteboard passwords that they are not used anywhere else. The original stays
+  blocked by fingerprint (`scripts/prerender.js` fails the build if it reaches `dist/`); it is
+  still public on the live site and in `main`'s history, which need Ericka's decision.
 - `public/resume_ericka.pdf` is outdated and contains a phone number: replace with the approved
   public-safe résumé, then set `resume.publicSafe` in `src/data/links.js`. (The navigation, the
   homepage and the colophon still link the current file.)

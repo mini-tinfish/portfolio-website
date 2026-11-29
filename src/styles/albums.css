@@ -44,17 +44,17 @@
    backed  mounted in corners on a parchment sheet laid askew behind it        */
 :is(.album-set--travel .album__item:nth-child(2), .album-set--travel .album__item:nth-child(7),
     .album--campus .album__item:nth-child(3), .album-set--swamphacks .album__item:nth-child(3),
-    .album-group--recruitment .album__item:nth-child(2)) .album__link {
+    .album-group--recruitment .album__item:nth-child(2), .album-set--ncae .album__item:first-child) .album__link {
   padding: 0.6rem 0.6rem 1.5rem;
   background: #EADFC6 var(--img-paper-tile) center / 520px auto;
   box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 16px 26px -16px rgb(0 0 0 / 0.9);
 }
 :is(.album-set--travel .album__item:nth-child(2), .album-set--travel .album__item:nth-child(7),
     .album--campus .album__item:nth-child(3), .album-set--swamphacks .album__item:nth-child(3),
-    .album-group--recruitment .album__item:nth-child(2)) .album__link::after { display: none; }
+    .album-group--recruitment .album__item:nth-child(2), .album-set--ncae .album__item:first-child) .album__link::after { display: none; }
 :is(.album-set--travel .album__item:nth-child(2), .album-set--travel .album__item:nth-child(7),
     .album--campus .album__item:nth-child(3), .album-set--swamphacks .album__item:nth-child(3),
-    .album-group--recruitment .album__item:nth-child(2)) .mount__photo { outline: 1px solid rgb(43 31 22 / 0.35); }
+    .album-group--recruitment .album__item:nth-child(2), .album-set--ncae .album__item:first-child) .mount__photo { outline: 1px solid rgb(43 31 22 / 0.35); }
 :is(.album-set--travel .album__item:nth-child(4), .album-set--gwc-mini-hackathon .album__item:first-child,
     .album--campus .album__item:nth-child(1), .album-group--family .album__item:first-child) .album__mount::before {
   content: "";
@@ -68,7 +68,7 @@
 :is(.album-set--travel .album__item:nth-child(4), .album-set--gwc-mini-hackathon .album__item:first-child,
     .album--campus .album__item:nth-child(1), .album-group--family .album__item:first-child) .album__caption { margin-top: calc(var(--space-s) + 0.8rem); }
 
-/* ---- Hackathon albums: three sets, each laid differently ---------------------- */
+/* ---- Hackathon and competition albums: four sets, each laid differently ------- */
 .hackathons__shelf {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -94,6 +94,10 @@
 .album-set--gwc-mini-hackathon { margin-top: calc(var(--space-xl) + 3rem); }
 .album-set--gwc-mini-hackathon .album { grid-template-columns: minmax(0, 24rem); }
 .album-set--gwc-mini-hackathon .album__item .album__link { transform: rotate(1.3deg); }
+/* NCAE Cyber Games: before (an old print) and after, side by side, the second set lower */
+.album-set--ncae { grid-column: 1 / -1; }
+.album-set--ncae .album { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); max-width: 54rem; }
+.album-set--ncae .album__item:nth-child(2) { margin-top: 2.5rem; }
 
 /* ---- Zeta Tau Alpha: small sets of memories, each under a handwritten label ------ */
 .album-group { margin-top: var(--space-xl); }
@@ -143,7 +147,8 @@
   .album-set--travel .album,
   .album-group .album,
   .album-set--vandyhacks .album,
-  .album-set--swamphacks .album { grid-template-columns: minmax(0, 1fr); }
+  .album-set--swamphacks .album,
+  .album-set--ncae .album { grid-template-columns: minmax(0, 1fr); }
   .album-set--travel .album__item:nth-child(6) { grid-column: auto; }
   .album-set--travel .album__item:nth-child(6) .album__photo { width: 100%; }
   .album-set--swamphacks .album__item:first-child .album__photo { width: 100%; }

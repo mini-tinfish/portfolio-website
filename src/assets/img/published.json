@@ -83,6 +83,20 @@
     "height": 1113,
     "sha256": "f9f9d6a587b51d7ad57ae11679519e68930d90de15b9089e5eceaa8228ff227e"
   },
+  "photos/competitions/ncae/ncae-precomp-600.webp": {
+    "asset": "ncae-precomp",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "0bd60d956f8e67d195430a25ac51775d5527bae7fb2c8c2fee7e836bcce2bfb3"
+  },
+  "photos/competitions/ncae/ncae-precomp-1200.webp": {
+    "asset": "ncae-precomp",
+    "kind": "photo",
+    "width": 1200,
+    "height": 900,
+    "sha256": "27a16bbf47a9ccd92b9bfe30b71c782b59598b247216fafc756f018d910f89ec"
+  },
   "photos/study-abroad/abroad1-600.webp": {
     "asset": "abroad1",
     "kind": "photo",
@@ -1506,5 +1520,19 @@
     "width": 1920,
     "height": 1080,
     "sha256": "f1c358dc5e2231d0151f1438df7960d39dae9f322b051635875ca4523e15e6ee"
+  },
+  "photos/competitions/ncae/ncae-postcomp-600.webp": {
+    "asset": "ncae-postcomp",
+    "kind": "photo",
+    "width": 600,
+    "height": 450,
+    "sha256": "298a460d6cef4bccfddfb0f0ce9036afe0c3fe0237cb0cc8d7025fce21daf53e"
+  },
+  "photos/competitions/ncae/ncae-postcomp-1200.webp": {
+    "asset": "ncae-postcomp",
+    "kind": "photo",
+    "width": 1200,
+    "height": 900,
+    "sha256": "25508f76562a925c0bf1afb2bae5b5e220d4c41472a404889d325384389f5786"
   }
 }

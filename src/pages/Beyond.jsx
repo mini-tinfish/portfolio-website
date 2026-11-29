@@ -31,10 +31,11 @@ const ENTRIES = cabinetContents;
  *   music      the Wind Ensemble photograph and a short musical journal
  *   pursuits   three notes of different kinds: a recipe card with a pressed
  *              flower, a small note trimmed with lace, a plain paragraph
- *   hackathons three albums laid differently: VandyHacks XII at staggered
+ *   hackathons four albums laid differently: VandyHacks XII at staggered
  *              heights, SwampHacks XII on lace, the Girls Who Code mini
- *              hackathon as a single photograph; each links
- *              to its case study
+ *              hackathon as a single photograph, each linking to its case
+ *              study; then the NCAE Cyber Games, before and after, linking
+ *              to the competition in the Professional Chronicle
  *   campus     an album of mounted photographs at different heights, the
  *              dragon perched on one; then the Zeta Tau Alpha album
  *   curios     museum-style specimen labels on a small cloth board,
@@ -255,7 +256,7 @@ export default function Beyond() {
 
       {/* ---------------------------------------------------- hackathons */}
       <section id="hackathons" className="cabinet__entry hackathons" aria-labelledby="hackathons-title">
-        <SectionHeader id="hackathons-title" title="Hackathon Albums" />
+        <SectionHeader id="hackathons-title" title="Hackathon & Competition Albums" />
         <div className="hackathons__shelf">
           {hackathonAlbums.map((album) => {
             const project = projectFor(album);
@@ -266,8 +267,8 @@ export default function Beyond() {
                 title={album.title}
                 photos={albumPhotos(album.id)}
                 className={`album-set--${album.id}`}
-                link={project && { to: caseStudyPath(project), label: `The ${project.title} case study` }}
-                sizes={album.id === 'gwc-mini-hackathon' ? '(max-width: 47.99em) 90vw, 26rem' : '(max-width: 47.99em) 90vw, 19rem'}
+                link={project ? { to: caseStudyPath(project), label: `The ${project.title} case study` } : album.link}
+                sizes={['gwc-mini-hackathon', 'ncae'].includes(album.id) ? '(max-width: 47.99em) 90vw, 26rem' : '(max-width: 47.99em) 90vw, 19rem'}
                 decorations={
                   album.id === 'swamphacks'
                     ? { 0: <Marginalia art="lace" sizes="22rem" className="album__lace" /> }

@@ -27,6 +27,12 @@ export const albums = [
   { id: 'swamphacks', title: 'SwampHacks XII', group: 'hackathons', project: 'outfit-darling' },
   { id: 'gwc-mini-hackathon', title: 'Girls Who Code Mini Hackathon', group: 'hackathons', project: 'studysync-ai' },
   {
+    id: 'ncae',
+    title: 'NCAE Cyber Games 2026',
+    group: 'hackathons',
+    link: { to: '/experience/#competitions', label: 'The NCAE Cyber Games record' },
+  },
+  {
     id: 'zeta-tau-alpha',
     title: 'Zeta Tau Alpha',
     group: 'campus',
@@ -211,6 +217,23 @@ export const photoDetails = {
     date: 'November 2026',
     caption: 'Receiving Best Use of AI for StudySync AI at the Girls Who Code Mini Hackathon, November 2026.',
     alt: 'Two students holding small boxed prizes in front of the projected title slide of StudySync AI.'
+  },
+
+  // ---- NCAE Cyber Games (a simulated competition environment; reviewed 29 Nov 2026) ----
+  // Captions in Ericka's words from the previous site.
+  'ncae-precomp': {
+    album: 'ncae',
+    title: 'Before the competition',
+    date: 'February 2026',
+    caption: 'My first time competing at NCAE.',
+    alt: 'Students at rows of computer workstations in a classroom lab, smiling and giving a thumbs up to the camera.'
+  },
+  'ncae-postcomp': {
+    album: 'ncae',
+    title: 'After placing third',
+    date: 'February 2026',
+    caption: 'Our team placed 3rd in Southeast Region 1, and I was voted MVP by my teammates.',
+    alt: 'Nine students standing in front of a whiteboard and a projected screen showing the NCAE Cyber Games congratulations slide.'
   },
 
   // ---- Zeta Tau Alpha: confirmed descriptions (no event dates) -----------------

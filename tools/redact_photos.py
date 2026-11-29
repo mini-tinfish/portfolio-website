@@ -29,12 +29,17 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "masters" / "photos" / "redacted"
 
 # source -> {"regions": [(left, top, right, bottom, sample_box)], "crop": box or None}
-# Coordinates are in each original image's own pixels.
+# Coordinates are in each original image's own pixels. A key may instead be a
+# name for a second redaction of the same original: give the original as
+# "source", and the copy is called <key>-redacted.
 CREAM = (226, 221, 210)     # a blank badge or card
 PAPER = (230, 230, 226)     # blank paper where a QR code was
+CHAT = (2205, 640, 2240, 700)   # NCAE: blank projected chat panel, right of the messages
+SIDEBAR = (1050, 640, 1080, 700)   # NCAE: blank projected channel list
 REDACTIONS = {
-    # NCAE Cyber Games, after the regional results: a whiteboard behind the team
-    # shows credentials (above and either side of the left-hand team member).
+    # NCAE Cyber Games, after the regional results (November 2026 review): the
+    # whiteboard's competition passwords covered as well as everything below.
+    # Superseded on 29 Nov 2026 by the chat-only copy below; kept for reference.
     "masters/photos/originals/ncae2026_postComp.jpg": {
         "regions": [
             (290, 465, 810, 682, (120, 470, 280, 680)),   # main block above the heads
@@ -43,6 +48,22 @@ REDACTIONS = {
             (549, 762, 680, 832, (690, 760, 790, 830)),   # right of the first head (lower)
         ],
         "crop": (0, 560, 2880, 2160),                    # also offer a tighter crop
+    },
+    # Reassessed 29 Nov 2026 with Ericka's context: the whiteboard holds the
+    # team's notes for the simulated competition environment, not real systems,
+    # so it stays. Covered instead: other competitors' names and messages in the
+    # Discord chat projected on the screen, and the names in its voice channel.
+    "ncae2026_postComp-chat": {
+        "source": "masters/photos/originals/ncae2026_postComp.jpg",
+        "regions": [
+            (1862, 430, 2245, 765, CHAT),      # chat: names, avatars and messages above the heads
+            (1898, 765, 1960, 905, CHAT),      # chat: the lines left of the team member's head
+            (1958, 766, 1967, 794, CHAT),      # the end of a reply line beside the hair
+            (2108, 765, 2245, 880, CHAT),      # chat: the lines right of it
+            (895, 343, 1012, 368, SIDEBAR),    # "<name> and others" under the stage title
+            (930, 637, 1035, 742, SIDEBAR),    # the voice channel's participant names
+        ],
+        "format": "png",
     },
 
     # ---- November 2026 photographs (reviewed at full resolution, 28 Nov 2026) ----
@@ -99,7 +120,7 @@ REDACTIONS = {
 
 
 def redact(path: str, spec: dict) -> None:
-    src = ROOT / path
+    src = ROOT / spec.get("source", path)
     im = to_srgb(Image.open(src))                   # pixel data only: no EXIF/ICC/XMP
     mask = Image.new("L", im.size, 0)
     painted = im.copy()

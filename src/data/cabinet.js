@@ -11,7 +11,7 @@ export const cabinetContents = [
   { id: 'reading', label: 'The Literary Corner' },
   { id: 'music', label: 'Musical Notes' },
   { id: 'pursuits', label: 'Creative Pursuits' },
-  { id: 'hackathons', label: 'Hackathon Albums' },
+  { id: 'hackathons', label: 'Hackathon & Competition Albums' },
   { id: 'campus', label: 'Life on Campus' },
   { id: 'curiosities', label: 'Little Curiosities' },
 ];

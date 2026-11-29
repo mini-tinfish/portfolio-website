@@ -61,13 +61,13 @@
     },
     "ncae-precomp": {
       "kind": "photo",
-      "album": "hackathons",
+      "album": "competitions/ncae",
       "source": "masters/photos/competitions/ncae/ncae2026_preComp.jpg",
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "legacyOnly": true,
-      "notes": "Previous site photo, used only by the preserved legacy page. NOT used on the new pages: laptop screens (one showing a terminal) and printed sheets are visible. Review at full size before any use."
+      "notes": "NCAE Cyber Games 2026 (Southeast Region 1), before the competition; from the previous site, where it was published. Reassessed at full resolution 29 Nov 2026 with Ericka's context (a simulated competition environment): laptop and monitor screens show lock screens, a terminal and documents, none legible; printed sheets and a published operator handbook on the desks, not legible; one visitor-style lanyard badge, not legible; no location data. Nothing to redact. To confirm: teammates' consent, photographer credit, and that NCAE allows competition photographs to be shared.",
+      "sha256": "1dc0d585ee1e946f580620d3e017495c2aedc9299763f79febc0085d49783fc5"
     },
     "ncae-postcomp-redacted": {
       "kind": "photo",
@@ -76,7 +76,7 @@
       "status": "private",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Redacted review copy. Awaiting Ericka's review."
+      "notes": "Review copy from November 2026 with the whiteboard covered as well (the earlier, stricter redaction). Superseded on 29 Nov 2026 by ncae-postcomp; kept private for reference."
     },
     "ncae-postcomp-redacted-cropped": {
       "kind": "photo",
@@ -85,7 +85,7 @@
       "status": "private",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Redacted review copy (tighter crop). Awaiting Ericka's review."
+      "notes": "Tighter crop of the November 2026 review copy (whiteboard covered). Superseded on 29 Nov 2026 by ncae-postcomp; kept private for reference."
     },
     "favicon": {
       "kind": "design",
@@ -669,6 +669,16 @@
       "approved": null,
       "rights": "to-confirm",
       "notes": "Outfit Darling presentation slide 4, Lookbook. Reviewed 28 November 2026: interface and sample looks; nothing personal. Team slide: rights to confirm."
+    },
+    "ncae-postcomp": {
+      "kind": "photo",
+      "album": "competitions/ncae",
+      "source": "masters/photos/redacted/ncae2026_postComp-chat-redacted.png",
+      "status": "preview",
+      "approved": null,
+      "rights": "to-confirm",
+      "notes": "NCAE Cyber Games 2026, after placing third (the regional closing ceremony on the projector). Made by tools/redact_photos.py (ncae2026_postComp-chat) from the protected original. Reassessed 29 Nov 2026 with Ericka's context: the whiteboard holds the team's notes for the simulated competition environment (service passwords for the competition machines, the defend/harden/detect/isolate/evict plan, Team B) and is no longer covered; it relates to the competition, not to Augusta University systems. Covered with solid patches: other competitors' full names and messages in the projected Discord chat, and the names in the voice channel list. Left: the NCAE congratulations slide, the organisers' small webcam thumbnails (the public closing-ceremony stream), a sports image in the chat, one team member's lanyard badge (not legible). Two whiteboard passwords share a personal-looking pattern: confirm with the teammate who wrote them that they are not used anywhere else. Also to confirm: teammates' consent, photographer credit, NCAE publication rules.",
+      "sha256": "20263dbdf470734a771011c781f8c563cb9e82bb24404aa5d726764e05c99460"
     }
   }
 }
