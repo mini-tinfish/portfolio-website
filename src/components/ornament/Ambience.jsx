@@ -90,6 +90,7 @@ function startDust(canvas, options) {
   let height = 0;
   let motes = [];
   let frame = 0;
+  let timer = 0;
   let last = 0;
   let onScreen = false;
   let enabled = currentAmbience() === 'on';
@@ -113,7 +114,7 @@ function startDust(canvas, options) {
 
   const resize = () => {
     const box = canvas.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, options.maxDpr);
+    const ratio = Math.min(window.devicePixelRatio || 1, options.maxDpr) * options.resolution;
     width = box.width;
     height = box.height;
     canvas.width = Math.max(1, Math.round(width * ratio));
@@ -127,7 +128,6 @@ function startDust(canvas, options) {
 
   const draw = (time) => {
     frame = 0;
-    if (time - last < 30) { schedule(); return; }  // about 30 frames a second is plenty for slow dust
     const dt = last ? Math.min(0.1, (time - last) / 1000) : 0;
     last = time;
     ctx.clearRect(0, 0, width, height);
@@ -168,8 +168,14 @@ function startDust(canvas, options) {
   };
 
   const running = () => enabled && onScreen && !document.hidden;
+  // A gentle frame rate is plenty for slow dust: wait on a timer, then draw in
+  // the next animation frame, so the page is not asked for a frame it will not use.
   function schedule() {
-    if (running() && !frame) frame = requestAnimationFrame(draw);
+    if (!running() || frame || timer) return;
+    timer = setTimeout(() => {
+      timer = 0;
+      if (running()) frame = requestAnimationFrame(draw);
+    }, Math.max(0, 1000 / options.fps - 8));
   }
   const update = () => {
     if (running()) {
@@ -177,7 +183,9 @@ function startDust(canvas, options) {
       schedule();
     } else {
       if (frame) cancelAnimationFrame(frame);
+      clearTimeout(timer);
       frame = 0;
+      timer = 0;
       ctx.clearRect(0, 0, width, height);
     }
   };
@@ -193,6 +201,7 @@ function startDust(canvas, options) {
 
   return () => {
     if (frame) cancelAnimationFrame(frame);
+    clearTimeout(timer);
     sizes.disconnect();
     sight.disconnect();
     document.removeEventListener('visibilitychange', onVisibility);

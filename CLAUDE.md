@@ -96,12 +96,16 @@ and thoughtful composition, not from generated ornament.
   plate keeps its proportions; text inside it is sized in container units (`cqw`) so it stays in
   the measured clear area (middle 70% of the width, 25–67% of the height). The plate overlaps
   the frieze slightly. Name and the subtitle only (no alias, no emblem). About 230px tall on desktop.
+- **Colophon:** the Ex Libris bookplate with a pressed flower slipped behind it, the professional
+  links, "© year name", and the ambient switch. Type and artwork credits stay in CREDITS.md.
 - **Navigation:** small leather book labels with one gilt tooling line on a walnut rail; the
   current page is a cream index label inked in oxblood; Résumé an oxblood leather label. Sticky
   from 48em up; static (wrapping) on phones.
-- **Section headings:** an optional kicker, the Almendra Bold title, and the centrepiece of the
-  supplied engraved divider beneath (`--img-frieze-centre`, about 1.65rem tall so its detail
-  survives; never the full strip squeezed small). No chapter numbers on the homepage; inner pages
+- **Section headings:** an optional kicker, the Almendra Bold title, and an ornament beneath:
+  the centrepiece of the supplied engraved divider (`--img-frieze-centre`, about 1.65rem tall so
+  its detail survives; never the full strip squeezed small), or `ornament="rule"` (a fine engraved
+  double rule with a brass lozenge: Awards, Curiosities, the catalogue, case-study parts), so one
+  device is not stamped under every heading. No chapter numbers on the homepage; inner pages
   may use "Chapter II" kickers or category kickers (Academic, Technical, Personal, Community).
   Section links sit in the heading row or at the end of a section.
 - **Materials** vary by section rather than repeating one surface: softened leather (album board: a
@@ -115,27 +119,33 @@ and thoughtful composition, not from generated ornament.
   spread on leather. Left: portrait in the oval frame (the photograph replaced on 28 November 2026; CSS crop to
   head and shoulders, scale 1.7) with a pressed flower behind; the
   at-a-glance note held by the brass clip over the tucked-in manuscript; Résumé/GitHub/LinkedIn.
-  Right: the welcome letter (signed and sealed) and the accomplishments ledger leaf, with the
-  dragon on top and the ribbon and key hanging below its right side. Then Selected Works on green
-  cloth: mounts with brass photo corners, one resting on lace, one under the fern (Uvie's
-  demonstration video, the fern tucked behind it; screenshot placeholders for the other two until
-  Ericka supplies them). Then, on leather, Awards (the rabbit) beside
-  Curiosities (specimen labels, the fox walking along the frieze). Only small refinements from
-  here on.
+  Right: the welcome letter (signed and sealed) and the accomplishments ledger leaf (80+ / 20+ /
+  15+ large in oxblood ink), with the dragon on top and the ribbon and key hanging below its right
+  side. Then Selected Works on green cloth: three mounts resting on one line, their labels starting
+  on the next (subgrid), one on lace, one under the fern (Uvie's video keeps only its title line and
+  a link to the description in the case study; screenshot placeholders for the other two only
+  outside release builds). Then, on leather, Awards (the rabbit) beside the Best Use of AI
+  photograph, and Curiosities as an index card of pastimes with dotted leaders to their place in
+  the Cabinet (the fox walking along the frieze). Only small refinements from here on.
 - **About ("Behind the Folio"):** a personal journal in five entries on alternating materials:
   opening (introduction, an "In this chapter" index card, the Wind Ensemble photograph with a
-  manuscript behind and a fern across it); Academic on cloth (degree on a transcript leaf, the
-  intended MS on a clipped torn note, coursework in a native `<details>` list grouped by area);
-  Technical on leather (interests; tools by category on a ruled leaf); Personal on dark leather
-  ("Away from the Desk": pastimes with her notes, signed "Ericka Mae" beside a pressed flower);
+  manuscript behind and a fern slipped under the mount, never across the photograph); Academic on
+  cloth as a collection of records (transcript leaf with coursework in a native `<details>` list
+  beneath; beside it the intended MS on a clipped torn note and the study-abroad programme as an
+  album leaf with its photograph); Technical on leather (interests on a ruled card laid over the
+  ruled leaf of tools); Personal on dark leather ("Away from the Desk": the pastimes in brief, each
+  linking into the Cabinet, signed "Ericka Mae" beside a pressed flower);
   Leadership & Involvement on cloth (a short overview of roles and memberships, linking to the
   Experience page; the Girls Who Code board photograph resting on lace).
 - **Experience ("The Professional Chronicle"):** opening and index; Cybersecurity & Technical
-  Experience on cloth (the GRC role as a ruled ledger sheet with duties, its three figures and the
-  ribbon and key; the internship as a plain entry); Additional Experience as condensed rows on
-  leather; Leadership & Operational Experience on cloth (Girls Who Code first, the recruitment
-  logistics role as a clipped working sheet, then memberships); Competitions & Distinctions on
-  dark leather (rabbit herald). Dates run in a restrained timeline column. Never imply
+  Experience on cloth (the GRC role as a ruled ledger sheet: the overview line, then the résumé's
+  duties word for word grouped by function in `dutyGroups`, its three figures and the ribbon and
+  key; the awareness-outreach and DCG notes beneath with wide reading columns; the internship as a
+  plain entry); Additional Experience as condensed rows on leather; Leadership & Operational
+  Experience on cloth (Girls Who Code first with the Club Fest photograph, the recruitment logistics
+  role as a clipped working sheet, then memberships); Competitions & Distinctions on dark leather
+  (rabbit herald; the award and team photographs beside two of them: `photo` in distinctions.js).
+  The most restrained page: no ambient motion here. Dates run in a restrained timeline column. Never imply
   independent ownership of enterprise security or compliance programmes; competition work was in
   simulated environments.
 - **Projects ("Selected Works"):** an illustrated catalogue. Opening on leather (introduction; an
@@ -144,16 +154,19 @@ and thoughtful composition, not from generated ornament.
   contributions ruled beneath; II (StudySync) a mount with a fern tucked behind; III (Uvie) its
   demonstration video resting on lace, its award under the title, set lower as a facing pair with
   II; IV (Outfit Darling) the label to the left of a carousel of its four presentation slides with
-  a pressed flower. The Complete Catalogue on dark
-  leather: numbered index entries filed by subject (`categories` in `projects.js`, several per
-  project), with a subject filter and search that appear only with JavaScript (every entry is in
-  the pre-rendered HTML).
+  a pressed flower. A plate without cleared media in a release build keeps its label alone
+  (`plate--unmounted`). The Complete Catalogue on dark leather: numbered index records (the
+  number large in a ruled margin, a brass lozenge where each rule begins, links on one line across
+  each row) filed by subject (`categories` in `projects.js`, several per project), with a subject
+  filter and search that appear only with JavaScript (every entry is in the pre-rendered HTML).
 - **Case studies** (`/projects/<id>/`, `src/pages/CaseStudy.jsx`, pre-rendered for each plate via
   `caseStudyPages` in `pages.js`): breadcrumb, plate number and title (h1), overview, an index of
   the parts present, the principal media; then on cloth only the parts with content (context,
   inspiration & motivation, contributions, features, how it works, screenshots, challenges &
   lessons, outcomes, what's next) beside a paper "catalogue record" (kind, dates, event, team,
-  recognition, technologies, links); then links to the neighbouring plates. All from `projects.js`.
+  recognition, technologies, links; sticky beside the reading on wide, tall screens); then the
+  previous and next plates as page-turn links. Part headings take the fine engraved rule, not the
+  frieze. All from `projects.js`.
   Team work and Ericka's own part are kept apart: "My Contributions" is hers only; `featuresIntro`
   says when features are the team's.
 - **Project media** (`ProjectMount` in `Works.jsx`, `mediaFor` in `src/data/media.js`): every page
@@ -162,10 +175,14 @@ and thoughtful composition, not from generated ornament.
   cover its controls, kept upright; nothing fetched until it nears the viewport, then only the
   index and opening frame; one video plays at a time; a direct-link note if it fails; the case
   study shows its description in words, a silent video's text alternative, and other pages link
-  to it), a carousel of several `screenshots` (each slide a mounted plate with its own catalogue
+  to it; `compact` on the homepage keeps only its title line and that link), a carousel of several `screenshots` (each slide a mounted plate with its own catalogue
   caption; Previous/Next, brass lozenge indicators, "01 / 04", arrow keys/Home/End, swipe, Enlarge
   into the shared `ImageViewer` from `Album.jsx`; never advances by itself; without JavaScript all
   slides are shown, each linked to its full-size copy), a single screenshot, or the placeholder.
+  The "Screenshot forthcoming" placeholder appears only in development and preview builds:
+  `__SHOW_PLACEHOLDERS__` (vite.config.js) is false when `PUBLISH_MODE=release` (or
+  `PLACEHOLDERS=off`, to preview that locally); `hasMount()` in media.js tells pages whether a
+  project has anything to mount.
   Decorations must not cover the video, the visible slide or the controls (probe at 320–1440px;
   over a video the homepage fern is tucked behind the mount).
 - **Photographs (including the homepage portrait, `hero-portrait`), screenshots and videos are private by default.** Nothing reaches the site because it is
@@ -201,19 +218,28 @@ and thoughtful composition, not from generated ornament.
   VandyHacks XII, SwampHacks XII, Girls Who Code Mini Hackathon (`group: 'hackathons'`, each
   linked to its case study), Zeta Tau Alpha, plus the earlier ones. `AlbumSet` (Album.jsx) is a
   titled album with an anchor (`#album-<id>`); `PhotoAlbum` takes per-photo `sizes`. Placements
-  (no photo repeated more than twice): Cabinet — the travel album (Hampton Court first, two columns,
-  a pressed flower), a "Hackathon Albums" entry (VandyHacks staggered, SwampHacks on lace, the mini
-  hackathon alone), the ZTA album in Life on Campus (Think Pink first, a fern); About — abroad5
-  with the programme and a link under Education; Experience — grcsoc1/2 as "Awareness outreach"
+  (a photograph at most twice, except an award or team photograph, which may also stand beside its
+  award on Home and Experience): Cabinet — the travel album (Hampton Court first across two columns
+  with a pressed flower, Museum of Brands across two in the last row, a fern behind the Science
+  Museum print), a "Hackathon Albums" entry (the Uvie team large beside two smaller moments and the
+  wider group; the Outfit Darling team on lace across its album with three smaller beneath; the
+  mini hackathon award photograph on a parchment backing), the ZTA album in Life on Campus;
+  Home — the Best Use of AI photograph beside Awards; Experience — gwc-clubfest beside Girls Who
+  Code, studysync and vandyhacks1 beside their competitions; About — abroad5 on the study-abroad
+  album leaf under Education; Experience — grcsoc1/2 as "Awareness outreach"
   beneath the GRC ledger, grcsoc3 under "Learning the Operational Impact Behind SRRs"
   (`supplements` in experience.js); zta6 (the logistics team at philanthropy round, with the
   handwritten "Until one in eight is none in eight.") beside the Logistics Team Member sheet; zta1
   and the Hoops for Hope ledger entry ($10,697, raised by the chapter: never an individual total)
   beside the ZTA membership; the Cabinet ZTA album in handwritten groups (Philanthropy &
-  Community, Recruitment & Sisterhood, Big & Twins: `groups` on the album, `group` per photo;
-  a photo's `note` is a short handwritten annotation); case studies — a `teamSection` part (Team & Development for
+  Community with Big & Twins beside it, Recruitment & Sisterhood across beneath: `groups` on the
+  album, `group` per photo; a photo's `note` is a short handwritten annotation); case studies — a `teamSection` part (Team & Development for
   Uvie and Outfit Darling, Team & Recognition for StudySync, no award claimed). Photographs keep
-  their proportions (upright ones are mounted narrower); no filters. Styles in `albums.css`.
+  their proportions (upright ones are mounted narrower); no filters. Mounts vary (albums.css):
+  brass corners on a dark board (default), an old print with its own cream border (`print`), or
+  corners on a parchment sheet laid askew (`backed`), chosen per album position, so not every
+  photograph wears the same corners. Styles in `albums.css`. Titles "Working on Uvie"
+  (vandyhacks3) and "Outdoors at SwampHacks XII" (swamphacks3) replace "At work" and "Outside".
 - **Unconfirmed content** is kept out of the site and listed in `drafts/private-content.js`
   (course statuses, open dates, project details: `projectChecklist`; photographs: `photoChecklist`; personal details and
   photographs still to supply: `cabinetChecklist`).
@@ -223,23 +249,31 @@ and thoughtful composition, not from generated ornament.
   along its top edge; a clipped contents tag). Travels (England 2026: an open journal on a cloth
   board, programme and courses on the left page, places on the right with Edinburgh and the Lake
   District in Pinyon as "further afield", a manuscript tucked behind and a fern slipped under the
-  board; the study-abroad album beneath once cleared). The Literary Corner (a ruled reading record
-  with the ribbon and key as bookmark; favourites, currently reading, recommendations and
-  reflections appear only when supplied) beside Musical Notes (the Wind Ensemble photograph and a
-  short journal), set lower. Creative Pursuits (a recipe card with a pressed flower, a knitting
-  note on lace, a plain paragraph on design). Life on Campus (an album at staggered heights, the
-  dragon perched on one; photos open in an accessible viewer). Little Curiosities (specimen labels
-  on a small cloth board, the rabbit heralding). Content in `src/data/cabinet.js`; the roses and
+  board; the study-abroad album beneath). The Literary Corner (a ruled reading record with the
+  ribbon and key as bookmark, then the Personal Library as a catalogue card with five real covers
+  from the reading table and its counts from library.json; favourites, currently reading,
+  recommendations and reflections appear only when supplied) beside Musical Notes (the Wind
+  Ensemble photograph and a short journal), set lower. Creative Pursuits (a recipe card with a
+  pressed flower, a small knitting note with lace trim along its lower edge, a plain paragraph on
+  design). Life on Campus (an album at staggered heights, the dragon perched on one; photos open in
+  an accessible viewer). Little Curiosities (museum labels pinned to a small cloth board, the
+  rabbit heralding). Content in `src/data/cabinet.js`; the roses and
   wax seal are kept for Contact.
 - **The Personal Library** (`/beyond/library/`, `src/pages/Library.jsx`, linked from the Literary
-  Corner; keeps the Beyond the Desk tab current): breadcrumb and title; genre "drawer labels" (paper
-  in brass card-holders) and search (JS only); a walnut bookcase whose books are CSS-3D volumes
+  Corner; keeps the Beyond the Desk tab current): breadcrumb and title, "Welcome to my library." in
+  Pinyon; genre "drawer labels" (paper in brass card-holders) and search (JS only); a walnut
+  bookcase (crown moulding, plinth, lamplight inside and a faint glow around it; brass buttons at
+  either end move most of a shelf-width, JS only, hidden at the ends; shadow where the shelf goes
+  on) whose books are CSS-3D volumes
   (`src/components/library/Bookshelf.jsx`: spine in the cover's colour, front cover on the side
   face, page block on top; finishes and wear; lean/recede by position; native horizontal scroll,
   mouse drag, one tab stop with arrow keys/Home/End; hover/focus pull-out with a paper card; a
   modal detail view with the enlarged cover, Previous/Next, "Shelve it", Escape, focus returned to
-  the book); then On the Reading Table and the Reading Ledger on a cloth board; Favourite Volumes
-  and Reading Journal only when approved; a plain catalogue of every book (the no-JS fallback).
+  the book); then On the Reading Table (five across, a ribbon bookmark in each book in progress)
+  and the Reading Ledger on a cloth board; Favourite Volumes and Reading Journal only when
+  approved; a plain catalogue of every book (the no-JS fallback; the long "Read" list folds away in
+  a native `<details>`). A book without cleared cover artwork gets a cloth binding with a double
+  gilt rule and a paper title label (nothing invented).
 - **Library data:** Ericka's Goodreads export is private (`~/portfolio-private-references/`, never in
   the repo). `python tools/import_library.py` publishes only the fields switched on in
   `scripts/library-config.json` into `src/data/library.json` and `src/styles/library-books.css`
@@ -255,14 +289,34 @@ and thoughtful composition, not from generated ornament.
   writing desk on dark walnut. Left: the title, then Ericka's letter on the torn parchment
   (Alegreya; "Ericka Mae" in Pinyon with the wax seal; a manuscript tucked behind; the burgundy
   roses across its lower corner). Right: a small green cloth address book: "Where to Reach Me" on
-  a ruled leaf under the brass clip (LinkedIn first, GitHub), "Open to Connecting" (topics, not an
-  availability notice), and the Instagram accounts apart under "Elsewhere". Email appears only when
+  a ruled leaf under the brass clip (LinkedIn first, GitHub, as printed tabs: the clearest links on
+  the page), "Open to Connecting" (topics, not an availability notice), and the Instagram accounts
+  apart under "Elsewhere". "Return to the Study" sits under the letter, clear of the roses. Email appears only when
   `profile.email` is set; the résumé only when `resume.publicSafe` is true. No contact form (see
   `docs/future-integrations.md`).
 - **Layering rules:** decorative layers (artwork, ribbon, clip, lace, botanicals) may overlap
   mounts, papers and section edges, but must never cover essential text or links at any width.
   Check with a browser probe (elementsFromPoint over text-line rectangles, full-page viewport)
   at widths from 320 to 1440px after any change to their placement.
+- **Ambience (November 2026):** the study in afternoon light. All decoration, all switchable:
+  `src/lib/ambience.js` (the preference, and the dust settings `DUST` / `DUST_PRESETS`: density per
+  million px², size, opacity, speed, glow, glimmer, frame rate, resolution), `Ambience` and
+  `AmbienceToggle` in `src/components/ornament/Ambience.jsx`, `src/styles/ambience.css`, and
+  `public/ambient-init.js` (a tiny same-origin head script that sets `<html data-ambient="on|off">`
+  before the first paint: the visitor's choice from localStorage, else off under reduced motion).
+  Without JavaScript the attribute is never set and nothing moves or hides. `<Ambience dust="…"
+  light="…" />` goes first inside an `.ambient-host` section: z-index -1 in the host's stacking
+  context puts it above the host's material and beneath everything else, so it can never cover
+  text, photographs, video controls or links (pointer-events none, aria-hidden); the canvas is
+  sticky and viewport-sized, drawn at reduced resolution about 20 times a second, and runs only
+  while on screen, in a visible tab and switched on. Placed: Home (study dust and window light in
+  the opening; quiet dust in Awards), About opening (quiet), Cabinet (whole page), Library (lamp
+  light, the most dust), Contact (light only). Experience, Selected Works and case studies have no
+  dust. Motion: a breeze in the ribbon and key (a degree at most, long pauses; not on Experience),
+  two pressed flowers in the Cabinet stir, pages settle in (460 ms), the Contact letter arrives
+  once and its seal glints once; photographs lift a few px and straighten on hover, focus or touch;
+  gilt brightens on navigation labels, photo corners and the bookplate. "Ambient effects: On / Off"
+  in the colophon (JS only); the global reduced-motion rule yields only to an explicit "On".
 - **Inner pages** each get their own composition later. Suggested materials: About (journal
   spread; personal photographs, fern, manuscript scraps, botanicals); Experience (the most
   structured: leather, ledger paper, ribbon and key); Projects (mounted screenshots, photo
@@ -285,7 +339,9 @@ and thoughtful composition, not from generated ornament.
 
 ## Design system
 
-- Tokens live in `src/styles/tokens.css`. Approved palette: Ebony `#191612`, Dark Walnut
+- Tokens live in `src/styles/tokens.css`. Measured at 100% zoom (29 November 2026): the folio is
+  80rem (1280px) at most; body text 19px (17px on phones), navigation 18px, captions 16px, h1 48px,
+  h2 32px, h3 24px; the sticky navigation is 62px from 48em up (`scroll-padding-top` 72px). Approved palette: Ebony `#191612`, Dark Walnut
   `#2C211B`, English Forest `#303C30`, Oxblood `#632F36`, Antique Brass `#B89B65`, Aged Parchment
   `#E4D8BF`, Weathered Linen `#B7AA96`, plus derived shades.
 - **Reading colours:** warm ivory `#F2E9D6` for text (14.8:1), muted ivory `#CFC2AA` for
@@ -329,7 +385,8 @@ src/data/                  ALL content: pages, profile, links, education (+ cour
 src/components/layout/     FolioLayout, Masthead, OrnamentalNav, Colophon
 src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia (every supplied
                            piece of artwork: dragon, rabbit, fox, flowers, roses, fern, seal,
-                           ribbon, clip, lace, manuscript)
+                           ribbon, clip, lace, manuscript), Ambience (dust, light, the switch)
+src/lib/                   site (base path helpers), ambience (preference and dust settings)
 src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader), Ledger,
                            Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text,
                            Works (ProjectMount: the media chooser, ScreenshotMount, Materials,
@@ -338,12 +395,12 @@ src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader),
 src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond, Library, Contact;
                            ChapterStub (unused placeholder); NotFound
 src/styles/                tokens · base · ornament · layout · home · about · experience · works ·
-                           cabinet · albums · library (+ generated library-books) · correspondence · pages
-                           (index.css imports all)
+                           cabinet · albums · library (+ generated library-books) · correspondence ·
+                           pages · ambience (index.css imports all)
 src/assets/fonts/          woff2 + OFL licences
 src/assets/img/<group>/    metadata-free derivatives (banners, ornaments, portraits, photos,
                            projects, covers, videos, textures, vignettes)
-public/                    published verbatim: résumé PDF, favicons, the legacy site
+public/                    published verbatim: résumé PDF, favicons, ambient-init.js, the legacy site
 masters/                   supplied originals (git-ignored, never published)
 tools/optimize_images.py   regenerates derivatives, favicons and video web copies from masters/
 tools/specimen/            local typography specimen (not published)
@@ -390,13 +447,20 @@ and `homepage-approved` (the approved homepage, before the About page).
 - Uvie video ("uvie-demo") and Outfit Darling slides ("outfit-darling-*") are `preview`: Ericka to
   confirm the email redaction, the trimmed opening, the "Nashville" profile location, teammates'
   consent and rights.
-- The 24 November 2026 photographs are `preview` (grcsoc3 `private`): approval, redactions, other
+- The 24 November 2026 photographs are `preview`: approval, redactions, other
   people's consent, organisational permissions and credits (see `photoChecklist`). Devpost text for both case studies is still to be supplied (the site refused automated
   reading).
 - Every photograph and public image is still `preview` in `scripts/approved-assets.json`: a
   release build (`PUBLISH_MODE=release`) fails until Ericka approves them and confirms rights.
 - Artwork licences (CREDITS.md), photography permissions, public contact details and final
   accessibility testing.
+- **Branch contents (29 November 2026):** the release guard only checks `dist/`. Every preview
+  derivative is tracked in git on this branch (55 photograph copies, the Uvie video, 12 slide
+  copies, the portrait, 145 book covers, about 22 MB), and the history also holds the untrimmed
+  Uvie video (`1db22ed`: email redacted, phone home screen visible) and the original NCAE
+  photograph (`8d66858`, until `956ecab` replaced it). Pushing `react-revamp` anywhere public
+  publishes all of it. Decide on a clean deployment branch or build-only deployment first; never
+  rewrite history without Ericka's word.
 
 GitHub Pages currently serves `main` as plain files. The React site must be **built**, so going
 live will need either a GitHub Actions workflow that builds and deploys `dist/` (recommended;

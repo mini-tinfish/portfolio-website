@@ -22,6 +22,8 @@ export const DUST = {
   glimmer: 0.004,       // chance per mote per second of a slow glimmer
   narrowFactor: 0.55,   // density multiplier below 48em
   maxDpr: 1.5,          // cap on canvas resolution
+  resolution: 0.6,      // drawn at 60% of that (the motes are soft: no visible loss, far less to paint)
+  fps: 20,              // frames a second (slow drift needs no more)
 };
 
 /** Per-page variations (merged over DUST). */

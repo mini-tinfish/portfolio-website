@@ -50,17 +50,17 @@
 
 /* ---- A breeze in the ribbon and key: anchored at the top, a degree at most,
    long pauses between stirrings, never a steady pendulum ------------------ */
-@keyframes breeze {
-  0% { rotate: 0deg; }
-  8% { rotate: 0.9deg; }
-  15% { rotate: 0.35deg; }
-  23% { rotate: -0.6deg; }
-  31% { rotate: -0.15deg; }
-  37% { rotate: 0.3deg; }
-  44%, 100% { rotate: 0deg; }
+@keyframes breeze {                  /* the ribbons carry no other transform */
+  0% { transform: rotate(0deg); }
+  8% { transform: rotate(0.9deg); }
+  15% { transform: rotate(0.35deg); }
+  23% { transform: rotate(-0.6deg); }
+  31% { transform: rotate(-0.15deg); }
+  37% { transform: rotate(0.3deg); }
+  44%, 100% { transform: rotate(0deg); }
 }
 .drollery--breeze { transform-origin: 50% 0; }
-:root[data-ambient="on"] .drollery--breeze { animation: breeze 19s ease-in-out 3s infinite; }
+:root[data-ambient="on"] .drollery--breeze { animation: breeze 19s ease-in-out 3s infinite; will-change: transform; }   /* on the compositor */
 :root[data-ambient="on"] .drollery--breeze-late { animation-duration: 23s; animation-delay: 9s; }
 
 /* ---- A pressed flower stirring: from its stem, a degree, long stillness ----- */
@@ -72,7 +72,7 @@
   34%, 100% { rotate: 0deg; }
 }
 .drollery--stir { transform-origin: 50% 92%; }
-:root[data-ambient="on"] .drollery--stir { animation: stir 21s ease-in-out 5s infinite; }
+:root[data-ambient="on"] .drollery--stir { animation: stir 21s ease-in-out 5s infinite; will-change: rotate; }
 :root[data-ambient="on"] .drollery--stir-late { animation-duration: 26s; animation-delay: 12s; }
 
 /* ---- Paper nudged when you look closely: the manuscript behind a note or a

@@ -21,6 +21,20 @@ export default function FolioLayout() {
     document.title = page.title;
   }, [page]);
 
+  // Arriving with an anchor (/projects/#catalogue): once the page is interactive
+  // some parts settle to a different height (a carousel folds its slides into
+  // one), so bring the anchored section back into view after that.
+  useEffect(() => {
+    if (!window.location.hash) return undefined;
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (!target) return undefined;
+    const before = target.getBoundingClientRect().top;
+    const frame = requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (Math.abs(target.getBoundingClientRect().top - before) > 1 || before < 0) target.scrollIntoView();
+    }));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   // After in-app navigation, start at the top and move keyboard/screen-reader
   // focus to the new page's content (a full page load needs neither).
   useEffect(() => {
