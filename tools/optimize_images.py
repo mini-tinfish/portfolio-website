@@ -48,6 +48,18 @@ JOBS = {
     "ornaments/photo-corner.png":        ([300], 90, False),
 }
 
+# Web copies named after what they show rather than after the supplied file
+# (master path -> output folder/stem under src/assets/img/). The masters keep
+# their own names, as the external backup does.
+OUTPUT_NAMES = {
+    "vignettes/vignette-medieval.png":   "drolleries/drollery-dragon",
+    "vignettes/vignette-2.png":          "drolleries/drollery-rabbit",
+    "vignettes/vignette-3.png":          "drolleries/drollery-fox",
+    "ornaments/botanical-fern.png":      "botanicals/botanical-fern",
+    "ornaments/botanical-flower1.png":   "botanicals/botanical-pressed-flower",
+    "ornaments/botanical-flower2.png":   "botanicals/botanical-roses",
+}
+
 # Deckle-edged parchment, trimmed flush to its torn edge so CSS border-image
 # can slice the edges off and stretch only the paper in between.
 PAPER = "textures/paper-scrap.png"
@@ -154,7 +166,8 @@ def run() -> None:
             w = min(w, im.width)
             h = round(im.height * w / im.width)
             out = im.resize((w, h), Image.LANCZOS)
-            dest = dest_for(rel, f"{src.stem}-{w}.webp")
+            out_rel = OUTPUT_NAMES.get(rel, str(Path(rel).with_suffix("")))
+            dest = dest_for(out_rel, f"{Path(out_rel).name}-{w}.webp")
             out.save(dest, "WEBP", quality=quality, method=6)
             report(dest, out)
 

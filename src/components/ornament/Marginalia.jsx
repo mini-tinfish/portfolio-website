@@ -3,18 +3,18 @@
  * drolleries of a manuscript or the layers of a scrapbook. All purely
  * decorative (alt=""); position each with a className from the page styles.
  */
-import dragon400 from '../../assets/img/vignettes/vignette-medieval-400.webp';
-import dragon800 from '../../assets/img/vignettes/vignette-medieval-800.webp';
-import rabbit300 from '../../assets/img/vignettes/vignette-2-300.webp';
-import rabbit600 from '../../assets/img/vignettes/vignette-2-600.webp';
-import fox300 from '../../assets/img/vignettes/vignette-3-300.webp';
-import fox600 from '../../assets/img/vignettes/vignette-3-600.webp';
-import flower300 from '../../assets/img/ornaments/botanical-flower1-300.webp';
-import flower600 from '../../assets/img/ornaments/botanical-flower1-600.webp';
-import roses300 from '../../assets/img/ornaments/botanical-flower2-300.webp';
-import roses600 from '../../assets/img/ornaments/botanical-flower2-600.webp';
-import fern300 from '../../assets/img/ornaments/botanical-fern-300.webp';
-import fern600 from '../../assets/img/ornaments/botanical-fern-600.webp';
+import dragon400 from '../../assets/img/drolleries/drollery-dragon-400.webp';
+import dragon800 from '../../assets/img/drolleries/drollery-dragon-800.webp';
+import rabbit300 from '../../assets/img/drolleries/drollery-rabbit-300.webp';
+import rabbit600 from '../../assets/img/drolleries/drollery-rabbit-600.webp';
+import fox300 from '../../assets/img/drolleries/drollery-fox-300.webp';
+import fox600 from '../../assets/img/drolleries/drollery-fox-600.webp';
+import flower300 from '../../assets/img/botanicals/botanical-pressed-flower-300.webp';
+import flower600 from '../../assets/img/botanicals/botanical-pressed-flower-600.webp';
+import roses300 from '../../assets/img/botanicals/botanical-roses-300.webp';
+import roses600 from '../../assets/img/botanicals/botanical-roses-600.webp';
+import fern300 from '../../assets/img/botanicals/botanical-fern-300.webp';
+import fern600 from '../../assets/img/botanicals/botanical-fern-600.webp';
 import seal160 from '../../assets/img/ornaments/seal-wax-160.webp';
 import seal312 from '../../assets/img/ornaments/seal-wax-312.webp';
 import ribbon149 from '../../assets/img/ornaments/ribbon-bookmark-149.webp';

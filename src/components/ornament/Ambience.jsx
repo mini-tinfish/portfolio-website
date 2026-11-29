@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { DUST, DUST_PRESETS, currentAmbience, onAmbienceChange, setAmbience } from '../../lib/ambience.js';
-
-const cx = (...names) => names.filter(Boolean).join(' ');
+import { cx } from '../../lib/ui.js';
 
 /**
  * The air of the room behind a section's contents: a faint warm light

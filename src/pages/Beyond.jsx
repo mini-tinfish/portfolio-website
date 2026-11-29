@@ -6,7 +6,7 @@ import { caseStudyPath, projects } from '../data/projects.js';
 import { books as libraryBooks, ledger as libraryLedger, readingNow } from '../data/library.js';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
-import { AlbumSet, PhotoAlbum } from '../components/content/Album.jsx';
+import { AlbumSet, PhotoAlbum } from '../components/media/Album.jsx';
 import { MountedPhoto } from '../components/ornament/Ornaments.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
 import { Ambience } from '../components/ornament/Ambience.jsx';

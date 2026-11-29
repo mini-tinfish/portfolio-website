@@ -1,9 +1,5 @@
-/* Small text-level helpers shared by every page. */
-
-/** Visible placeholder for content Ericka has not yet supplied. */
-export function DraftNote({ children = 'To be supplied.', className = '' }) {
-  return <p className={`draft-note ${className}`.trim()}>{children}</p>;
-}
+/* Small text-level helpers shared by every page. Missing content is simply
+   left out: no visible "to be supplied" notes in public copy. */
 
 /** Link to another site, opening in a new tab, announced to screen readers. */
 export function ExternalLink({ href, children, className }) {

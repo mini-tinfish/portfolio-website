@@ -29,8 +29,11 @@ https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-
   is published as is).
 - Do not download decorative artwork or stock imagery without discussing it with Ericka first.
   Never retouch, regenerate or AI-alter her portrait (CSS cropping/scaling only).
-- Keep `public/legacy.html`, `public/archive.html`, `public/styles.css`, `public/main.js` and
-  `public/images/` (the previous site) until the content migration phase has moved everything.
+- **The previous site** was retired on 29 November 2026 (everything on it had moved into `src/data/`):
+  its files are backed up in `C:\Users\Ericka\portfolio-masters-backup\2026-11-29-legacy-site\`, its
+  photographs are masters in `masters/photos/`, and `public/archive.html` (its only page with a
+  live URL besides the home page) is now a static redirect to the Complete Catalogue. `main` and the
+  live site are untouched.
 
 ## Content rules
 
@@ -389,24 +392,31 @@ src/data/                  ALL content: pages, profile, links, education (+ cour
                            derivatives via published.json), albums
                            (photo captions/alt), cabinet (Beyond the Desk), curiosities (pastimes)
 src/components/layout/     FolioLayout, Masthead, OrnamentalNav, Colophon
-src/components/ornament/   Ornaments (Cornice, Corners, PhotoMount), Marginalia (every supplied
+src/components/ornament/   Ornaments (Cornice, Corners, MountedPhoto), Marginalia (every supplied
                            piece of artwork: dragon, rabbit, fox, flowers, roses, fern, seal,
                            ribbon, clip, lace, manuscript), Ambience (dust, light, the switch)
-src/lib/                   site (base path helpers), ambience (preference and dust settings)
 src/components/content/    PortraitFrame, Headings (ChapterHead, SectionHeader), Ledger,
-                           Entries (ExperienceEntry, WorkEntry, AwardEntry, ChapterLink), Text,
-                           Works (ProjectMount: the media chooser, ScreenshotMount, Materials,
-                           ProjectLinks), Media (VideoMount, Carousel), Catalogue,
-                           Album (PhotoAlbum: mounted photos; ImageViewer: the shared <dialog>)
-src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond, Library, Contact;
-                           ChapterStub (unused placeholder); NotFound
-src/styles/                tokens · base · ornament · layout · home · about · experience · works ·
-                           cabinet · albums · library (+ generated library-books) · correspondence ·
-                           pages · ambience (index.css imports all)
+                           Entries (WorkEntry, AwardEntry, ChapterLink), Text (ExternalLink, DateRange)
+src/components/media/      Album (PhotoAlbum, AlbumSet), ImageViewer (the shared <dialog>),
+                           VideoMount, Carousel
+src/components/projects/   Works (ProjectMount: the media chooser, ScreenshotMount, Materials,
+                           ProjectLinks), Catalogue
+src/components/library/    Bookshelf, BookCover
+src/lib/                   site (base path helpers), ambience (preference and dust settings),
+                           ui (cx, largestFile)
+src/pages/                 Home, About, Experience, Projects, CaseStudy, Beyond, Library, Contact,
+                           NotFound
+src/styles/                tokens · base (incl. accessibility utilities) · ornament (artwork and
+                           materials) · layout · components (headings, buttons, ledger, notes) ·
+                           media (mounts, albums, video, carousel, viewer) · home · about ·
+                           experience · works · cabinet · albums (album placements) · library
+                           (+ generated library-books) · correspondence · not-found · ambience
+                           (index.css imports all, in that order, and explains it)
 src/assets/fonts/          woff2 + OFL licences
-src/assets/img/<group>/    metadata-free derivatives (banners, ornaments, portraits, photos,
-                           projects, covers, videos, textures, vignettes)
-public/                    published verbatim: résumé PDF, favicons, ambient-init.js, the legacy site
+src/assets/img/<group>/    metadata-free derivatives (banners, drolleries, botanicals, ornaments,
+                           textures, portraits, photos, projects, covers, videos)
+public/                    published verbatim: résumé PDF, favicons, ambient-init.js, archive.html
+                           (redirect from the previous site's archive page)
 masters/                   supplied originals (git-ignored, never published)
 tools/optimize_images.py   regenerates derivatives, favicons and video web copies from masters/
 tools/specimen/            local typography specimen (not published)
@@ -447,8 +457,6 @@ and `homepage-approved` (the approved homepage, before the About page).
   public-safe résumé, then set `resume.publicSafe` in `src/data/links.js`. (The navigation, the
   homepage and the colophon still link the current file.)
 - Public email address: none until Ericka approves one (`profile.email`).
-- The preserved old site (`public/legacy.html`, `archive.html`, `styles.css`, `main.js`,
-  `images/`) still carries the retired branding: decide whether to drop it before publishing.
 - Book covers ("book-covers", Open Library) are `preview`: confirm the artwork rights first.
 - Uvie video ("uvie-demo") and Outfit Darling slides ("outfit-darling-*") are `preview`: Ericka to
   confirm the email redaction, the trimmed opening, the "Nashville" profile location, teammates'

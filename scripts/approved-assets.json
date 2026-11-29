@@ -17,67 +17,57 @@
     "wind-ensemble": {
       "kind": "photo",
       "album": "university",
-      "source": "public/images/band2025_performance.jpg",
+      "source": "masters/photos/university/band2025_performance.jpg",
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Previous site photo. Reviewed November 2026: nothing sensitive. Photographer credit and consent of the other performers to confirm."
+      "notes": "Previous site photo. Reviewed November 2026: nothing sensitive. Photographer credit and consent of the other performers to confirm. Source moved from public/images/ to masters/ on 29 Nov 2026 (the previous site was retired; the full-size original is no longer copied into dist/)."
     },
     "gwc-board": {
       "kind": "photo",
       "album": "leadership",
-      "source": "public/images/gwc2025_execBoard.jpg",
+      "source": "masters/photos/leadership/gwc2025_execBoard.jpg",
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Previous site photo. Reviewed November 2026: nothing sensitive. Photographer credit and consent of the other board members to confirm."
+      "notes": "Previous site photo. Reviewed November 2026: nothing sensitive. Photographer credit and consent of the other board members to confirm. Source moved from public/images/ to masters/ on 29 Nov 2026 (the previous site was retired; the full-size original is no longer copied into dist/)."
     },
     "gwc-clubfest": {
       "kind": "photo",
       "album": "leadership",
-      "source": "public/images/gwc2025_clubFest.png",
+      "source": "masters/photos/leadership/gwc2025_clubFest.png",
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Previous site photo. Reviewed 28 November 2026: outdoor club table, a sign-up sheet with a QR code; no screens or personal data. Photographer credit and consent to confirm."
+      "notes": "Previous site photo. Reviewed 28 November 2026: outdoor club table, a sign-up sheet with a QR code; no screens or personal data. Photographer credit and consent to confirm. Source moved from public/images/ to masters/ on 29 Nov 2026 (the previous site was retired; the full-size original is no longer copied into dist/)."
     },
     "jagathon": {
       "kind": "photo",
       "album": "university",
-      "source": "public/images/gwc2026_jagathon.jpg",
+      "source": "masters/photos/university/gwc2026_jagathon.jpg",
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Previous site photo. Reviewed 28 November 2026: event badges carry no names; a blank projector screen. Consent of the other three people to confirm."
+      "notes": "Previous site photo. Reviewed 28 November 2026: event badges carry no names; a blank projector screen. Consent of the other three people to confirm. Source moved from public/images/ to masters/ on 29 Nov 2026 (the previous site was retired; the full-size original is no longer copied into dist/)."
     },
     "sccs-breakfast": {
       "kind": "photo",
       "album": "university",
-      "source": "public/images/sccs2026_employerBreakfast.PNG",
+      "source": "masters/photos/university/sccs2026_employerBreakfast.png",
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Previous site photo. Reviewed 28 November 2026: an employer's public introduction slide and lanyard badges (not legible at web size). An employer representative appears: confirm consent."
+      "notes": "Previous site photo. Reviewed 28 November 2026: an employer's public introduction slide and lanyard badges (not legible at web size). An employer representative appears: confirm consent. Source moved from public/images/ to masters/ on 29 Nov 2026 (the previous site was retired; the full-size original is no longer copied into dist/)."
     },
     "ncae-precomp": {
       "kind": "photo",
       "album": "hackathons",
-      "source": "public/images/ncae2026_preComp.jpg",
+      "source": "masters/photos/competitions/ncae/ncae2026_preComp.jpg",
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
       "legacyOnly": true,
       "notes": "Previous site photo, used only by the preserved legacy page. NOT used on the new pages: laptop screens (one showing a terminal) and printed sheets are visible. Review at full size before any use."
-    },
-    "ncae-postcomp-public": {
-      "kind": "photo",
-      "album": "hackathons",
-      "source": "public/images/ncae2026_postComp.jpg",
-      "status": "preview",
-      "approved": null,
-      "rights": "to-confirm",
-      "legacyOnly": true,
-      "notes": "The REDACTED copy that replaced the original on this branch (legacy page only). The original is blocked by scripts/blocked-assets.json."
     },
     "ncae-postcomp-redacted": {
       "kind": "photo",
@@ -112,42 +102,6 @@
       "approved": null,
       "rights": "own-work",
       "notes": "EMT monogram (generated)."
-    },
-    "social-discord": {
-      "kind": "design",
-      "source": "public/images/social/discord.png",
-      "status": "preview",
-      "approved": null,
-      "rights": "to-confirm",
-      "legacyOnly": true,
-      "notes": "Previous site icon."
-    },
-    "social-github": {
-      "kind": "design",
-      "source": "public/images/social/github.png",
-      "status": "preview",
-      "approved": null,
-      "rights": "to-confirm",
-      "legacyOnly": true,
-      "notes": "Previous site icon."
-    },
-    "social-instagram": {
-      "kind": "design",
-      "source": "public/images/social/instagram.png",
-      "status": "preview",
-      "approved": null,
-      "rights": "to-confirm",
-      "legacyOnly": true,
-      "notes": "Previous site icon."
-    },
-    "social-linkedin": {
-      "kind": "design",
-      "source": "public/images/social/linkedin.png",
-      "status": "preview",
-      "approved": null,
-      "rights": "to-confirm",
-      "legacyOnly": true,
-      "notes": "Previous site icon."
     },
     "abroad1": {
       "kind": "photo",

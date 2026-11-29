@@ -2,9 +2,9 @@ import { Link, useParams } from 'react-router';
 import { featuredProjects, plateNumeral, caseStudyPath } from '../data/projects.js';
 import { mediaFor, screenshotsFor } from '../data/media.js';
 import { albumById, photos } from '../data/photos.js';
-import { PhotoAlbum } from '../components/content/Album.jsx';
+import { PhotoAlbum } from '../components/media/Album.jsx';
 import { SectionHeader } from '../components/content/Headings.jsx';
-import { awardFor, Materials, ProjectLinks, ProjectMount, ScreenshotMount } from '../components/content/Works.jsx';
+import { awardFor, Materials, ProjectLinks, ProjectMount, ScreenshotMount } from '../components/projects/Works.jsx';
 import NotFound from './NotFound.jsx';
 
 /*

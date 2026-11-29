@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ORNAMENT — reusable materials and devices, built from Ericka's supplied
+   ORNAMENT — decorative artwork and materials, built from Ericka's supplied
    artwork (paper, photo corners, frieze, vine corner, drolleries). Original
    CSS is limited to structure: rules, mounts and simple labels.
    ========================================================================== */
@@ -57,7 +57,6 @@
   border-image: var(--img-paper) 40 fill / var(--paper-edge) / 0 round;
   color: var(--ink);
 }
-.paper--small { --paper-edge: 9px; }
 
 /* ---- Paper sheet: clean-cut paper (the centre of the same parchment,
    mirrored into a seamless tile), for ledger leaves, labels and the
@@ -73,100 +72,6 @@
 .paper a { color: var(--ink-red); text-decoration-color: rgb(107 42 49 / 0.45); }
 .paper a:hover { color: var(--ink); }
 
-/* ---- Photo mount: a dark board with the supplied brass photo corners ------- */
-.mount {
-  position: relative;
-  margin: 0;
-  padding: 0.55rem;
-  background: #2A221B;
-  box-shadow: 0 1px 0 rgb(255 240 210 / 0.06) inset, 0 16px 28px -18px rgb(0 0 0 / 0.9);
-}
-.mount__photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #3A3026; }
-.mount__photo img { width: 100%; height: 100%; object-fit: cover; }
-.mount::after {                     /* the four corners grip the photograph */
-  content: "";
-  position: absolute;
-  inset: -0.15rem;
-  border: 46px solid transparent;
-  border-image: var(--img-photo-corner) 128 / 46px / 0 stretch;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.6));
-}
-.mount__placeholder {               /* temporary, until a screenshot is supplied */
-  display: grid;
-  place-content: center;
-  height: 100%;
-  padding: var(--space-s);
-  text-align: center;
-  font-size: var(--size-caption);
-  font-style: italic;
-  color: var(--ivory-muted);
-  background:
-    radial-gradient(ellipse at 50% 45%, rgb(234 214 174 / 0.12), transparent 70%),
-    #4A3D30;
-}
-
-/* Screenshots keep their own aspect ratio: never cropped or distorted */
-.mount--screenshot { padding: 0.95rem; }    /* the corners grip the board more than the interface */
-.mount--screenshot::after { border-width: 36px; border-image-width: 36px; }
-.mount--screenshot .mount__photo { aspect-ratio: auto; background: #1F1A15; }
-.mount--screenshot .mount__photo img { height: auto; object-fit: contain; }
-.shot { position: relative; margin: 0; }
-.shot__mount { position: relative; }
-.shot__caption {
-  position: relative;
-  z-index: 1;
-  margin-top: var(--space-s);
-  font-size: var(--size-caption);
-  line-height: 1.5;
-  color: var(--color-text-muted);
-}
-.shot__text, .shot__note { display: block; }
-.shot__note { font-style: italic; }
-
-/* ---- Ledger: accomplishments entered on a ruled ledger leaf ---------------- */
-.ledger {
-  position: relative;
-  z-index: 1;
-  padding: var(--space-s) var(--space-m) var(--space-s) calc(var(--space-m) + 1.75rem);
-  border-top: 3px double rgb(150 52 60 / 0.55);   /* the ruled head of the page */
-}
-.ledger::before {                   /* twin red margin rules */
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 1.75rem;
-  width: 5px;
-  border-inline: 1px solid rgb(150 52 60 / 0.65);
-}
-.ledger__list { margin: 0; }
-.ledger__row {
-  display: grid;
-  grid-template-columns: 5.6rem minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: var(--space-s);
-  padding-block: 0.6rem;
-  border-bottom: 1px solid rgb(92 70 50 / 0.28);
-}
-.ledger__row:last-child { border-bottom: 0; }
-.ledger__tally {
-  order: -1;
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.2rem, 1.8rem + 1.2vw, 2.9rem);
-  line-height: 1;
-  color: var(--ink-red);
-}
-.ledger__plus { margin-left: 0.04em; font-size: 0.62em; vertical-align: 0.42em; color: var(--ink); }
-.ledger__entry { font-size: var(--size-small); line-height: 1.45; color: var(--ink); }
-@media (max-width: 40em) {
-  .ledger { padding: var(--space-xs) var(--space-xs) var(--space-xs) 2rem; }
-  .ledger::before { left: 1rem; }
-  .ledger__row { grid-template-columns: 4.4rem minmax(0, 1fr); column-gap: var(--space-2xs); }
-}
-
 /* ---- Drolleries and other supplied artwork placed in the margins ----------- */
 .drollery {
   position: absolute;
@@ -177,71 +82,26 @@
   filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.45));
 }
 
-/* ---- Buttons: flat book labels ------------------------------------------------ */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4em;
-  min-height: 46px;
-  padding: 0.35rem 1.2rem;
-  font-family: var(--font-display);
-  font-size: var(--size-nav);
-  line-height: 1.2;
-  text-decoration: none;
-  color: var(--ivory);
-  border: 1px solid var(--rule);
-  outline: 1px solid transparent;
-  outline-offset: -5px;
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+/* ---- Surfaces ---------------------------------------------------------------
+   The leather is a seamless tile made from the supplied texture
+   (tools/optimize_images.py), repeated at its own scale so it stays sharp
+   however tall a section is (stretched to cover, it blurred). Overlays are tuned for contrast: ivory text stays above 11:1 and
+   gold above 7:1 on the lightest patches of either material.             */
+.surface-leather {
+  background-color: #2A1E17;
+  background-image: linear-gradient(rgb(22 16 12 / 0.6), rgb(22 16 12 / 0.6)), var(--img-leather);
+  background-size: auto, var(--leather-size);
+  background-position: center;
 }
-.button:hover { color: var(--gold); border-color: var(--gold); }
-.button--primary {
-  background: var(--oxblood);
-  border-color: var(--oxblood);
-  outline-color: rgb(212 188 138 / 0.5);   /* a single gold tooling line */
+.surface-leather--deep {
+  background-image: linear-gradient(rgb(20 14 11 / 0.68), rgb(20 14 11 / 0.68)), var(--img-leather);
 }
-.button--primary:hover { background: var(--oxblood-deep); color: var(--ivory); border-color: var(--oxblood-deep); }
-.button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-
-/* ---- Text link with an arrow ------------------------------------------------- */
-.link-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  min-height: 44px;
-  font-family: var(--font-display);
-  font-size: var(--size-small);
-  text-decoration: none;
+/* Dark green book cloth: a quiet surface (the leather's grain, faintly, under green) */
+.surface-cloth {
+  background-color: #222C23;
+  background-image: linear-gradient(rgb(31 41 32 / 0.9), rgb(31 41 32 / 0.9)), var(--img-leather);
+  background-size: auto, var(--leather-size);
+  background-position: center;
+  border-block: 1px solid var(--brass-dim);
+  box-shadow: inset 0 16px 22px -16px rgb(0 0 0 / 0.75), inset 0 -16px 22px -16px rgb(0 0 0 / 0.75);
 }
-.link-arrow:hover { text-decoration: underline; text-decoration-color: var(--rule); }
-.link-arrow__mark { display: inline-block; transition: transform var(--dur-medium) var(--ease-out); }
-.link-arrow:hover .link-arrow__mark { transform: translateX(3px); }
-
-/* ---- Drop cap: a plain two-line initial in Almendra ------------------------ */
-.drop-cap::first-letter {
-  float: left;
-  margin: 0.06em 0.12em 0 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 3.5em;
-  line-height: 0.82;
-  color: var(--gold);
-}
-
-/* ---- Handwritten note (Pinyon Script): never for facts -------------------- */
-.handwritten {
-  font-family: var(--font-script);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--gold);
-}
-
-/* ---- Draft marker: visible note for content still awaiting input ----------- */
-.draft-note {
-  font-style: italic;
-  font-size: var(--size-caption);
-  color: var(--color-text-muted);
-}
-.draft-note::before { content: "\2014\00a0"; color: var(--brass-dim); }
-.paper .draft-note { color: var(--ink-muted); }

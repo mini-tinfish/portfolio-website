@@ -1,23 +1,8 @@
 import { Link } from 'react-router';
 import { caseStudyPath, plateNumeral } from '../../data/projects.js';
-import { DateRange, DraftNote } from './Text.jsx';
+import { DateRange } from './Text.jsx';
 import { hasMount } from '../../data/media.js';
-import { awardFor, ProjectMount } from './Works.jsx';
-
-/** A position in the Professional Chronicle. */
-export function ExperienceEntry({ position, headingLevel = 3 }) {
-  const Heading = `h${headingLevel}`;
-  return (
-    <article className="post">
-      <Heading className="post__title">{position.title}</Heading>
-      <p className="post__meta">
-        {[position.rank, position.organisation].filter(Boolean).join(' · ')} ·{' '}
-        <DateRange start={position.start} end={position.end} />
-      </p>
-      {position.summary ? <p className="post__summary">{position.summary}</p> : <DraftNote>Description to be supplied.</DraftNote>}
-    </article>
-  );
-}
+import { awardFor, ProjectMount } from '../projects/Works.jsx';
 
 /**
  * A featured project on the homepage: its mount (a video keeps only its

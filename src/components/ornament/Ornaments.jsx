@@ -1,10 +1,9 @@
+import { cx } from '../../lib/ui.js';
 /*
  * Structural ornament built from Ericka's supplied artwork. Every piece is
  * hidden from assistive technology: they carry atmosphere, not information.
  * Styles live in src/styles/ornament.css.
  */
-
-const cx = (...names) => names.filter(Boolean).join(' ');
 
 /** A walnut band holding the supplied engraved divider, repeated edge to edge. */
 export function Cornice({ slim = false, className }) {

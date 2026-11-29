@@ -2,10 +2,10 @@ import { Link } from 'react-router';
 import { distinctions } from '../../data/distinctions.js';
 import { caseStudyPath } from '../../data/projects.js';
 import { mediaFor, showPlaceholders } from '../../data/media.js';
-import { Carousel, VideoMount } from './Media.jsx';
-import { ExternalLink } from './Text.jsx';
-
-const cx = (...names) => names.filter(Boolean).join(' ');
+import { Carousel } from '../media/Carousel.jsx';
+import { VideoMount } from '../media/VideoMount.jsx';
+import { ExternalLink } from '../content/Text.jsx';
+import { cx } from '../../lib/ui.js';
 
 /** The award a project received, if any (from distinctions.js). */
 export const awardFor = (project) => project.distinction && distinctions.find((d) => d.id === project.distinction);

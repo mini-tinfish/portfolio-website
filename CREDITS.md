@@ -53,9 +53,13 @@ because they contain Canva export metadata. Verified backups are kept outside th
 | `ornaments/ribbon-bookmark.png` | Burgundy velvet ribbon with a bead and antique key | Hanging from the accomplishments ledger | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to be a product photograph; source and licence unknown. |
 | `ornaments/ornament-lace.png` | Scalloped cream lace trim | Beneath the second project mount | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
 | `ornaments/botanical-fern.png` | Pressed fern illustration | Across the corner of the third project mount | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
-| `ornaments/botanical-flower2.png` | Burgundy roses illustration | Reserved for the Contact page (derivatives prepared, not yet used) | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
+| `ornaments/botanical-flower2.png` | Burgundy roses illustration | Across the lower corner of the Contact letter | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Source and licence unknown. |
 | `vignettes/vignette-2.png` | Rabbit blowing a trumpet (manuscript drollery) | Heralding the awards | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
 | `vignettes/vignette-3.png` | Fox carrying a goose (manuscript drollery) | Lower margin, by the curiosities | Supplied by Ericka, November 2026; exported from Canva | **⚠ To confirm.** Appears to derive from a medieval manuscript; source and licence unknown. |
+
+Web copies of the drolleries and botanicals are named after what they show rather than after
+the supplied file: `drolleries/drollery-dragon`, `-rabbit`, `-fox` and `botanicals/botanical-fern`,
+`-pressed-flower`, `-roses` (see `OUTPUT_NAMES` in `tools/optimize_images.py`).
 
 The inner pages reuse several of these pieces (About, Experience, Selected Works: manuscript,
 clip, fern, lace, pressed flower, ribbon, rabbit), each at most once per page; their rights are as
@@ -68,9 +72,11 @@ master's licence.
 
 ### Photographs from the previous site
 
-The photographs in `public/images/` come from Ericka's previous site (already published). None
-contains location data. Clean, metadata-free copies of those used on the new pages are made into
-`src/assets/img/photos/` by `tools/optimize_images.py`.
+These photographs come from Ericka's previous site (already published there). None contains
+location data. Since 29 November 2026 their originals are kept with the other masters
+(`masters/photos/university/`, `leadership/`, `competitions/ncae/`; git-ignored) instead of in
+`public/`, so the full-size files are no longer copied into the build; only clean, metadata-free
+copies are made into `src/assets/img/photos/` by `tools/optimize_images.py`.
 
 | Photograph | Used on | Rights |
 |---|---|---|
@@ -78,7 +84,7 @@ contains location data. Clean, metadata-free copies of those used on the new pag
 | `gwc2025_execBoard.jpg` (Girls Who Code executive board, Fall 2025) | About, Beyond the Desk | **⚠ To confirm:** photographer credit; consent of the other board members. |
 | `gwc2025_clubFest.png` (Girls Who Code Club Fest, Fall 2025) | Beyond the Desk | **⚠ To confirm:** photographer credit; consent of the people shown. |
 | `gwc2026_jagathon.jpg` (Jagathon, 2026) | Beyond the Desk | **⚠ To confirm:** consent of the other three people. |
-| `sccs2026_employerBreakfast.PNG` (SCCS Employer Breakfast, 2026) | Beyond the Desk | **⚠ To confirm:** consent of the students and the employer representative. |
+| `sccs2026_employerBreakfast.png` (SCCS Employer Breakfast, 2026) | Beyond the Desk | **⚠ To confirm:** consent of the students and the employer representative. |
 | `ncae2026_postComp.jpg` | **Not used as it stands:** the whiteboard behind the team shows credentials. Redacted copies (solid patches over the writing; full frame and a tighter crop) are made by `tools/redact_photos.py` into `masters/photos/redacted/` (private in `scripts/approved-assets.json` until Ericka reviews them; no web copies are made). On this branch `public/images/ncae2026_postComp.jpg` is now the redacted copy; the original is kept only in `masters/photos/originals/` (git-ignored) and the build fails if it reaches `dist/`. The original remains public on the live site and in the repository history until Ericka decides on remediation. | **⚠ To confirm:** photographer credit; consent of the other team members. |
 
 Publication of every photograph is recorded in `scripts/approved-assets.json` (all currently `preview`: not yet cleared for a public release). `ncae2026_preComp.jpg` is used only by the legacy page: it shows laptop screens and printed sheets and needs review before any use.

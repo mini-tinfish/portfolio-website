@@ -2,7 +2,7 @@
   "name": "portfolio-website",
   "private": true,
   "version": "0.2.0",
-  "description": "The Study: portfolio of Ericka Mae Tyndall (mini tinfish)",
+  "description": "The Study: the portfolio of Ericka Mae Tyndall",
   "type": "module",
   "scripts": {
     "dev": "vite",

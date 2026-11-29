@@ -1,0 +1,239 @@
+/* ==========================================================================
+   MEDIA — the shared components that show photographs, screenshots and
+   video: the brass-cornered mount, the photo album, the project video and
+   carousel, and the accessible image viewer. Where each one sits on a page
+   is decided by that page's styles and albums.css.
+   ========================================================================== */
+
+/* ---- Photo mount: a dark board with the supplied brass photo corners ------- */
+.mount {
+  position: relative;
+  margin: 0;
+  padding: 0.55rem;
+  background: #2A221B;
+  box-shadow: 0 1px 0 rgb(255 240 210 / 0.06) inset, 0 16px 28px -18px rgb(0 0 0 / 0.9);
+}
+.mount__photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #3A3026; }
+.mount__photo img { width: 100%; height: 100%; object-fit: cover; }
+.mount::after {                     /* the four corners grip the photograph */
+  content: "";
+  position: absolute;
+  inset: -0.15rem;
+  border: 46px solid transparent;
+  border-image: var(--img-photo-corner) 128 / 46px / 0 stretch;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.6));
+}
+.mount__placeholder {               /* temporary, until a screenshot is supplied */
+  display: grid;
+  place-content: center;
+  height: 100%;
+  padding: var(--space-s);
+  text-align: center;
+  font-size: var(--size-caption);
+  font-style: italic;
+  color: var(--ivory-muted);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(234 214 174 / 0.12), transparent 70%),
+    #4A3D30;
+}
+
+/* Screenshots keep their own aspect ratio: never cropped or distorted */
+.mount--screenshot { padding: 0.95rem; }    /* the corners grip the board more than the interface */
+.mount--screenshot::after { border-width: 36px; border-image-width: 36px; }
+.mount--screenshot .mount__photo { aspect-ratio: auto; background: #1F1A15; }
+.mount--screenshot .mount__photo img { height: auto; object-fit: contain; }
+.shot { position: relative; margin: 0; }
+.shot__mount { position: relative; }
+.shot__caption {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--space-s);
+  font-size: var(--size-caption);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.shot__text, .shot__note { display: block; }
+.shot__note { font-style: italic; }
+
+/* ---- Photo album: mounted photographs, each opening the viewer ------------ */
+.album { display: grid; gap: var(--space-xl) var(--space-l); align-items: start; margin-top: var(--space-l); }
+.album__photo { margin: 0; }
+.album__mount { position: relative; }
+.album__link { position: relative; z-index: 1; display: block; text-decoration: none; transition: transform var(--dur-medium) var(--ease-out); }
+.album__item:nth-child(odd) .album__link { transform: rotate(-0.9deg); }
+.album__item:nth-child(even) .album__link { transform: rotate(0.8deg); }
+.album__link .mount__photo { display: block; aspect-ratio: auto; }
+.album__link .mount__photo img { height: auto; }
+.album__link:hover { transform: rotate(0deg) translateY(-2px); }
+.album__caption { margin-top: var(--space-s); font-size: var(--size-caption); line-height: 1.5; color: var(--color-text-muted); }
+.album__title { font-family: var(--font-display); font-weight: 700; color: var(--ivory); }
+.album__text, .album__credit { display: block; margin-top: 0.15rem; }
+.album__credit { font-style: italic; }
+/* A short handwritten annotation under a caption */
+.album__note { display: block; margin-top: 0.35rem; font-size: 1.55rem; line-height: 1.25; color: var(--gold); }
+/* Upright photographs are mounted narrower, so they do not tower over the rest */
+.album-set .album__item--portrait .album__photo { width: 78%; margin-inline: auto; }
+/* A keepsake whose story is told beside it (e.g. the philanthropy ledger): title only */
+.album--title-only .album__text { display: none; }
+
+/* ---- A themed album ---------------------------------------------------------- */
+.album-set { position: relative; margin-top: var(--space-2xl); }
+.album-set__title { font-size: var(--size-h3); line-height: 1.25; }
+.album-set__intro { margin-top: 0.2rem; max-width: 56ch; color: var(--color-text-muted); }
+.album-set .album { margin-top: var(--space-m); }
+.album-set__link { margin-top: var(--space-m); }
+
+/* ---- Project media: demonstration videos ----------------------------------------- */
+/* A wider board, so the brass corners grip the board and never cover the
+   video's own controls; kept upright (the controls are not decoration). */
+.mount--video { padding: 1.75rem; }
+.mount--video .mount__photo { aspect-ratio: 16 / 9; background: #0E0B08; }
+.shot.shot--video .mount.mount--video { transform: none; }
+.shot__video { display: block; width: 100%; height: 100%; background: #0E0B08; }
+.mount__placeholder--video { font-style: normal; font-size: var(--size-small); }
+.mount__placeholder--video a { color: var(--gold); }
+.shot__title { font-family: var(--font-display); font-weight: 700; color: var(--gold); }
+.shot__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  color: var(--gold);
+}
+.video-notes { margin-top: var(--space-s); padding: var(--space-2xs) var(--space-m) var(--space-s); color: var(--ink); }
+.video-notes summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink-red);
+  cursor: pointer;
+}
+.video-notes__list { padding-left: 1.2rem; font-size: var(--size-small); }
+.video-notes__list li + li { margin-top: 0.45rem; }
+.video-notes__list li::marker { color: var(--ink-red); }
+.case-part__intro { margin-bottom: var(--space-2xs); color: var(--color-text-muted); }
+
+/* ---- Project media: a carousel of mounted plates ---------------------------------- */
+/* Without JavaScript: every plate, one beneath the other. With it: one at a
+   time, sliding sideways; the slides keep their own colours and proportions. */
+.carousel { position: relative; }
+.carousel__stage { position: relative; }
+.carousel__viewport { position: relative; z-index: 1; }
+.carousel__track { display: grid; gap: var(--space-xl); }
+.carousel__slide { min-width: 0; }
+.carousel .mount { transform: none; }                     /* slides stay level: their text matters */
+.plate__figure.carousel .carousel__slide .mount { transform: none; }
+.carousel__link { display: block; color: inherit; text-decoration: none; }
+.carousel__link .mount__photo { display: block; }
+.carousel__link .mount__photo img { display: block; }
+.carousel__link:hover .mount__photo img { filter: brightness(1.03); }
+.carousel__caption { margin-top: var(--space-s); }
+.carousel__title { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--gold); }
+.carousel__shown { display: block; margin-top: 0.2rem; }
+.carousel__shown-label { font-family: var(--font-display); color: var(--ivory-muted); }
+
+.carousel--enhanced .carousel__viewport {
+  overflow: hidden;
+  padding: 8px;                                          /* room for the focus ring */
+  margin: -8px;
+  touch-action: pan-y;                                   /* vertical scrolling stays with the page */
+}
+.carousel--enhanced .carousel__track {
+  --gap: 2.5rem;
+  display: flex;
+  gap: var(--gap);
+  align-items: flex-start;
+  transform: translateX(calc(var(--slide, 0) * -1 * (100% + var(--gap))));
+  transition: transform 420ms cubic-bezier(0.25, 0.7, 0.2, 1);
+}
+.carousel--enhanced .carousel__slide { flex: 0 0 100%; }
+
+.carousel__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.4rem;
+  margin-top: var(--space-s);
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--rule);
+}
+.carousel__arrow, .carousel__enlarge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--gold);
+  background: rgb(18 12 8 / 0.45);
+  border: 1px solid var(--brass-dim);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.2);
+  cursor: pointer;
+}
+.carousel__arrow:hover, .carousel__enlarge:hover { color: var(--ivory); border-color: var(--gold); }
+.carousel__enlarge { margin-left: auto; font-size: var(--size-small); }
+.carousel__dots { display: flex; }
+.carousel__dot {                       /* a brass lozenge for each plate */
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.carousel__dot::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid var(--brass);
+  transform: rotate(45deg);
+  transition: background-color 200ms ease;
+}
+.carousel__dot:hover::before { background: rgb(184 155 101 / 0.45); }
+.carousel__dot[aria-current="true"]::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 3px rgb(212 188 138 / 0.2); }
+.carousel__count {
+  margin-left: 0.35rem;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel--enhanced .carousel__track, .carousel__dot::before { transition: none; }
+}
+
+/* ---- Image viewer ------------------------------------------------------------ */
+/* A modal dialog (JS only), shared by the albums and the carousels */
+.viewer {
+  width: min(94vw, 64rem);
+  max-height: 94vh;
+  padding: var(--space-s);
+  color: var(--ivory);
+  background: #1F1A15;
+  border: 1px solid var(--brass-dim);
+}
+.viewer { margin: auto; }   /* the global reset removes the dialog's own centring */
+.viewer::backdrop { background: rgb(10 7 5 / 0.86); }
+.viewer__figure { margin: 0; }
+.viewer__figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 72vh; margin-inline: auto; }
+.viewer__caption { display: block; margin-top: var(--space-xs); font-size: var(--size-small); color: var(--color-text-muted); }
+.viewer__count { display: block; margin-top: 0.2rem; font-size: var(--size-caption); }
+.viewer__controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-top: var(--space-xs); }
+.viewer__button {
+  min-height: 44px;
+  padding: 0.3rem 1rem;
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  color: var(--ivory);
+  background: transparent;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+}
+.viewer__button:hover { color: var(--gold); border-color: var(--gold); }

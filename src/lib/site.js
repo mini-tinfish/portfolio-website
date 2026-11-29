@@ -7,7 +7,7 @@ export const BASE_URL = import.meta.env.BASE_URL;
 /** React Router expects the base without its trailing slash. */
 export const ROUTER_BASENAME = BASE_URL.replace(/\/$/, '') || '/';
 
-/** URL of a file in public/ (résumé, favicon, legacy pages). */
+/** URL of a file in public/ (résumé, favicons, the archive redirect). */
 export const publicUrl = (file) => `${BASE_URL}${file}`;
 
 /** Year shown in the colophon. Fixed at build time so pages render identically on server and client. */

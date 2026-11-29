@@ -336,7 +336,8 @@
   border: 1px solid var(--brass-dim);
 }
 .volume::backdrop { background: rgb(10 7 5 / 0.86); }
-.volume, .viewer { margin: auto; }   /* the global reset removes the dialog's own centring */
+.volume { margin: auto; }   /* the global reset removes the dialog's own centring */
+
 .volume[open] { animation: volume-in 320ms var(--ease-out); }
 @keyframes volume-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
 .volume__layout { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-l); align-items: start; }

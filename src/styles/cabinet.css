@@ -210,52 +210,12 @@
 
 /* ---- Life on campus: mounted photographs at different heights --------------- */
 .campus__intro { max-width: 56ch; }
-.album { display: grid; gap: var(--space-xl) var(--space-l); align-items: start; margin-top: var(--space-l); }
 .album--campus { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: calc(var(--space-l) + 2.5rem); }
 .album--travel { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
 .album--campus .album__item:nth-child(4n + 2) { margin-top: 2.75rem; }
 .album--campus .album__item:nth-child(4n + 3) { margin-top: 0.75rem; }
 .album--campus .album__item:nth-child(4n + 4) { margin-top: 3.75rem; }
-.album__photo { margin: 0; }
-.album__mount { position: relative; }
-.album__link { position: relative; z-index: 1; display: block; text-decoration: none; transition: transform var(--dur-medium) var(--ease-out); }
-.album__item:nth-child(odd) .album__link { transform: rotate(-0.9deg); }
-.album__item:nth-child(even) .album__link { transform: rotate(0.8deg); }
-.album__link .mount__photo { display: block; aspect-ratio: auto; }
-.album__link .mount__photo img { height: auto; }
-.album__link:hover { transform: rotate(0deg) translateY(-2px); }
-.album__caption { margin-top: var(--space-s); font-size: var(--size-caption); line-height: 1.5; color: var(--color-text-muted); }
-.album__title { font-family: var(--font-display); font-weight: 700; color: var(--ivory); }
-.album__text, .album__credit { display: block; margin-top: 0.15rem; }
-.album__credit { font-style: italic; }
 .campus__dragon { z-index: 2; right: -0.75rem; top: -4.1rem; width: 7rem; }
-
-/* The viewer (a modal dialog, JS only) */
-.viewer {
-  width: min(94vw, 64rem);
-  max-height: 94vh;
-  padding: var(--space-s);
-  color: var(--ivory);
-  background: #1F1A15;
-  border: 1px solid var(--brass-dim);
-}
-.viewer::backdrop { background: rgb(10 7 5 / 0.86); }
-.viewer__figure { margin: 0; }
-.viewer__figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 72vh; margin-inline: auto; }
-.viewer__caption { display: block; margin-top: var(--space-xs); font-size: var(--size-small); color: var(--color-text-muted); }
-.viewer__count { display: block; margin-top: 0.2rem; font-size: var(--size-caption); }
-.viewer__controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-top: var(--space-xs); }
-.viewer__button {
-  min-height: 44px;
-  padding: 0.3rem 1rem;
-  font-family: var(--font-display);
-  font-size: var(--size-small);
-  color: var(--ivory);
-  background: transparent;
-  border: 1px solid var(--rule);
-  cursor: pointer;
-}
-.viewer__button:hover { color: var(--gold); border-color: var(--gold); }
 
 /* ---- Little curiosities: specimen labels on a small cloth board ------------- */
 .curios-board {

@@ -6,7 +6,7 @@ import { curiosities } from '../data/curiosities.js';
 import { photos } from '../data/photos.js';
 import { cabinetContents, travels } from '../data/cabinet.js';
 import { Link } from 'react-router';
-import { PhotoAlbum } from '../components/content/Album.jsx';
+import { PhotoAlbum } from '../components/media/Album.jsx';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
 import { DateRange } from '../components/content/Text.jsx';

@@ -11,7 +11,7 @@ import { publicUrl } from '../lib/site.js';
 import PortraitFrame from '../components/content/PortraitFrame.jsx';
 import Ledger from '../components/content/Ledger.jsx';
 import { SectionHeader } from '../components/content/Headings.jsx';
-import { PhotoAlbum } from '../components/content/Album.jsx';
+import { PhotoAlbum } from '../components/media/Album.jsx';
 import { Link } from 'react-router';
 import { AwardEntry, ChapterLink, WorkEntry } from '../components/content/Entries.jsx';
 import { DateRange } from '../components/content/Text.jsx';

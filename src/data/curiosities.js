@@ -19,11 +19,4 @@ export const curiosities = [
   { id: 'tinned-fish', label: 'Tinned-fish collector', cabinet: 'curiosities', note: 'Trying and collecting different kinds of gourmet tinned fish.' },
 ];
 
-/* "Currently" notes. Not yet supplied. */
-export const presently = [
-  { id: 'reading', label: 'Reading', value: null },
-  { id: 'learning', label: 'Learning', value: null },
-  { id: 'making', label: 'Making', value: null },
-];
-
 /* Photographs: captions and alt text live in albums.js; publication in scripts/approved-assets.json. */

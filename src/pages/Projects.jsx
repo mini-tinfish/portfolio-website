@@ -2,8 +2,8 @@ import { pages } from '../data/pages.js';
 import { featuredProjects, plateNumeral, projects } from '../data/projects.js';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
-import { awardFor, Materials, ProjectLinks, ProjectMount, projectMeta } from '../components/content/Works.jsx';
-import Catalogue from '../components/content/Catalogue.jsx';
+import { awardFor, Materials, ProjectLinks, ProjectMount, projectMeta } from '../components/projects/Works.jsx';
+import Catalogue from '../components/projects/Catalogue.jsx';
 import { hasMount } from '../data/media.js';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
 

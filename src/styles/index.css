@@ -1,8 +1,20 @@
-/* Stylesheet entry, imported once by src/main.jsx. Order matters. */
+/* Stylesheet entry, imported once by src/main.jsx. Order matters: later files
+   may refine earlier ones, never the reverse.
+
+   tokens       design tokens (colours, type scale, spacing, motion)
+   base         fonts, reset, typography, links, focus, accessibility utilities
+   ornament     decorative artwork and materials (frieze, corners, papers, leather, cloth)
+   layout       the folio, masthead, navigation, chapter openings, colophon
+   components   shared interface pieces (section headings, buttons, ledger, notes)
+   media        photo mounts and albums, project video and carousel, image viewer
+   pages        one file per page; albums.css places the photograph albums
+   ambience     light, dust and motion (all decorative, all switchable) */
 @import "./tokens.css";
 @import "./base.css";
 @import "./ornament.css";
 @import "./layout.css";
+@import "./components.css";
+@import "./media.css";
 @import "./home.css";
 @import "./about.css";
 @import "./experience.css";
@@ -12,5 +24,5 @@
 @import "./library.css";
 @import "./library-books.css";
 @import "./correspondence.css";
-@import "./pages.css";
+@import "./not-found.css";
 @import "./ambience.css";

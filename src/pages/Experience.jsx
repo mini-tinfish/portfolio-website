@@ -5,7 +5,7 @@ import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
 import { DateRange } from '../components/content/Text.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
-import { PhotoAlbum } from '../components/content/Album.jsx';
+import { PhotoAlbum } from '../components/media/Album.jsx';
 import { photos } from '../data/photos.js';
 
 const ENTRIES = [

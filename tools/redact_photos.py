@@ -35,7 +35,7 @@ PAPER = (230, 230, 226)     # blank paper where a QR code was
 REDACTIONS = {
     # NCAE Cyber Games, after the regional results: a whiteboard behind the team
     # shows credentials (above and either side of the left-hand team member).
-    "public/images/ncae2026_postComp.jpg": {
+    "masters/photos/originals/ncae2026_postComp.jpg": {
         "regions": [
             (290, 465, 810, 682, (120, 470, 280, 680)),   # main block above the heads
             (318, 682, 381, 805, (120, 690, 280, 800)),   # left of the first head
