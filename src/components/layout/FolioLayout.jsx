@@ -41,7 +41,10 @@ export default function FolioLayout() {
         <Cornice />
         <OrnamentalNav />
         <main id="main" className="folio__body" ref={mainRef} tabIndex={-1}>
-          <Outlet />
+          {/* a fresh leaf per page: it settles into place (ambience.css) */}
+          <div className="leaf" key={pathname}>
+            <Outlet />
+          </div>
         </main>
         <Cornice slim />
         <Colophon />

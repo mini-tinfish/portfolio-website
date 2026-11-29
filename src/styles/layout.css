@@ -246,6 +246,16 @@
   background-size: auto, 700px;
   color: var(--ivory-muted);
 }
+.colophon__plate { position: relative; }
+.colophon__flower {                  /* a pressed flower slipped behind the bookplate */
+  z-index: 0;
+  right: -1.5rem;
+  top: -2.1rem;
+  width: 3.4rem;
+  transform: rotate(24deg);
+  filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.55));
+}
+.colophon__plate .bookplate { position: relative; z-index: 1; }
 .bookplate {                         /* a printed bookplate, pasted in */
   width: 12rem;
   padding: 0.45rem;
@@ -290,6 +300,7 @@
 }
 .colophon__links a { display: inline-flex; align-items: center; min-height: 44px; }
 .colophon__imprint { margin-top: var(--space-2xs); font-size: var(--size-caption); line-height: 1.6; }
+.colophon__notes .ambience-toggle { margin-top: 0.1rem; margin-left: -0.4rem; }
 @media (max-width: 43.99em) {
   .colophon { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
   .colophon__links { justify-content: center; gap: 0 var(--space-m); }

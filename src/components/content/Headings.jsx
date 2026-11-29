@@ -15,11 +15,14 @@ export function ChapterHead({ page }) {
 }
 
 /**
- * A section heading: an optional "Chapter III" kicker, the title, and a short
- * piece of the supplied engraved divider beneath it; optionally a link to the
- * chapter that holds the rest.
+ * A section heading: an optional "Chapter III" kicker, the title, and an
+ * ornament beneath it; optionally a link to the chapter that holds the rest.
+ * Ornaments vary so the same device is not stamped under every heading:
+ *   'frieze'  the centrepiece of the supplied engraved divider (default)
+ *   'rule'    a fine engraved double rule with a brass lozenge
+ *   'none'    nothing (headings set on paper, or already ornamented)
  */
-export function SectionHeader({ id, title, kicker, link, level = 2 }) {
+export function SectionHeader({ id, title, kicker, link, level = 2, ornament = 'frieze' }) {
   const Heading = `h${level}`;
   return (
     <header className="section-header">
@@ -28,7 +31,9 @@ export function SectionHeader({ id, title, kicker, link, level = 2 }) {
         <Heading className="section-header__title" id={id}>
           {title}
         </Heading>
-        <span className="section-header__ornament" aria-hidden="true" />
+        {ornament !== 'none' && (
+          <span className={`section-header__ornament section-header__ornament--${ornament}`} aria-hidden="true" />
+        )}
       </div>
       {link && (
         <Link className="link-arrow" to={link.to}>

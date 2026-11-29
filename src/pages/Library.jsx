@@ -68,7 +68,7 @@ export default function Library() {
         )}
 
         <section className="reading-ledger" aria-labelledby="ledger-title">
-          <Marginalia art="ribbon" className="reading-ledger__ribbon" />
+          <Marginalia art="ribbon" className="reading-ledger__ribbon drollery--breeze" />
           <div className="reading-ledger__sheet paper-sheet">
             <h2 className="reading-ledger__title" id="ledger-title">The Reading Ledger</h2>
             <dl className="reading-ledger__figures">

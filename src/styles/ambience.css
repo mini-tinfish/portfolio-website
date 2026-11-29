@@ -1,0 +1,141 @@
+/* ==========================================================================
+   AMBIENCE — the study's atmosphere: afternoon light, drifting dust, a ribbon
+   stirring, photographs lifting from the page, gilt catching the light.
+   Everything here is decoration. Continuous motion runs only while
+   <html data-ambient="on"> (set by public/ambient-init.js and the colophon's
+   "Ambient effects: On / Off"); without JavaScript nothing moves and every
+   page is complete. Intensity of the dust: src/lib/ambience.js.
+   ========================================================================== */
+
+/* ---- The air behind a section's contents (<Ambience>) -------------------------
+   First child of an .ambient-host; z-index -1 inside the host's own stacking
+   context paints it above the host's material and beneath everything else. */
+.ambient-host { position: relative; isolation: isolate; }
+.ambience {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+.ambience__dust {                     /* never larger than the viewport */
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  max-height: 100%;
+}
+:root:not([data-ambient="on"]) .ambience__dust { display: none; }
+
+/* Afternoon light: static and faint (ivory text stays above 11:1 on leather) */
+.ambience--light-window {             /* sun through a window to the upper left */
+  background:
+    radial-gradient(ellipse 62rem 30rem at 8% -4rem, rgb(255 216 160 / 0.085), rgb(255 216 160 / 0.03) 48%, transparent 72%),
+    radial-gradient(ellipse 30rem 18rem at 30% 2rem, rgb(255 226 180 / 0.035), transparent 70%);
+}
+.ambience--light-high {               /* light from above, falling to the right */
+  background: radial-gradient(ellipse 56rem 26rem at 78% -3rem, rgb(255 216 160 / 0.07), rgb(255 216 160 / 0.025) 50%, transparent 74%);
+}
+.ambience--light-lamp {               /* a reading lamp above the bookcase */
+  background: radial-gradient(ellipse 48rem 30rem at 50% 6rem, rgb(255 205 140 / 0.09), rgb(255 205 140 / 0.03) 50%, transparent 76%);
+}
+
+/* ---- Pages settle into place (short; never hides content without JS) ------ */
+@keyframes leaf-settle {
+  from { opacity: 0; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+:root[data-ambient="on"] .leaf { animation: leaf-settle 460ms var(--ease-out) backwards; }
+
+/* ---- A breeze in the ribbon and key: anchored at the top, a degree at most,
+   long pauses between stirrings, never a steady pendulum ------------------ */
+@keyframes breeze {
+  0% { rotate: 0deg; }
+  8% { rotate: 0.9deg; }
+  15% { rotate: 0.35deg; }
+  23% { rotate: -0.6deg; }
+  31% { rotate: -0.15deg; }
+  37% { rotate: 0.3deg; }
+  44%, 100% { rotate: 0deg; }
+}
+.drollery--breeze { transform-origin: 50% 0; }
+:root[data-ambient="on"] .drollery--breeze { animation: breeze 19s ease-in-out 3s infinite; }
+:root[data-ambient="on"] .drollery--breeze-late { animation-duration: 23s; animation-delay: 9s; }
+
+/* ---- Photographs lift a little from the page --------------------------------
+   Hover, keyboard focus or a touch: a few pixels up, a deeper shadow, any
+   tilt straightened. Proportions and layout never change (transform only). */
+.album__link,
+.photo .mount {
+  transition: transform 420ms var(--ease-out), translate 420ms var(--ease-out), box-shadow 420ms var(--ease-out);
+}
+.album__link::after,
+.photo .mount::after { transition: filter 420ms ease; }
+.album .album__item .album__link.mount:is(:hover, :focus-visible),
+.photo .mount:hover {
+  transform: none;
+  translate: 0 -4px;
+  box-shadow: 0 1px 0 rgb(255 240 210 / 0.06) inset, 0 30px 34px -18px rgb(0 0 0 / 0.95);
+}
+.album .album__item .album__link.mount:active { transform: none; translate: 0 -2px; }
+/* the brass corners catch the light */
+.album__link:is(:hover, :focus-visible)::after,
+.photo .mount:hover::after { filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.6)) brightness(1.17) saturate(1.08); }
+
+/* ---- Gilt catching the light on the things you can use ---------------------- */
+.tabs__tab::after { transition: border-color var(--dur-medium) ease, box-shadow var(--dur-medium) ease; }
+.tabs__tab:is(:hover, :focus-visible)::after {
+  border-color: rgb(226 204 152 / 0.85);
+  box-shadow: inset 0 0 7px rgb(226 204 152 / 0.16);
+}
+.mount::after { transition: filter 420ms ease; }
+.shot:hover .mount::after,
+.carousel:hover .mount::after { filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.6)) brightness(1.12); }
+.bookplate { transition: transform var(--dur-medium) var(--ease-out), box-shadow var(--dur-medium) var(--ease-out); }
+.bookplate:hover { transform: rotate(-0.4deg) translateY(-2px); box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 20px 26px -12px rgb(0 0 0 / 0.85); }
+
+/* ---- Correspondence: the letter arrives; the seal catches the light once ---- */
+@keyframes letter-arrive {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes seal-glint {
+  0%, 100% { filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.45)); }
+  45% { filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.45)) brightness(1.2) saturate(1.08); }
+}
+:root[data-ambient="on"] .letter-sheet { animation: letter-arrive 720ms 140ms var(--ease-out) backwards; }
+:root[data-ambient="on"] .letter-sheet__seal { animation: seal-glint 2.6s 1.1s ease-in-out 1; }
+.letter-sheet__seal { transition: filter var(--dur-medium) ease; }
+.letter-sheet__signoff:hover .letter-sheet__seal { filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.45)) brightness(1.15); }
+
+/* ---- "Ambient effects: On / Off" in the colophon (JavaScript only) ---------- */
+.ambience-toggle {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.1rem;
+  font-size: var(--size-caption);
+  line-height: 1.3;
+  color: var(--ivory-muted);
+}
+:root[data-ambient] .ambience-toggle { display: flex; }
+.ambience-toggle__label { margin-right: 0.25rem; }
+.ambience-toggle__option {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: var(--size-caption);
+  color: var(--gold);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.22em;
+}
+.ambience-toggle__option:hover { color: var(--ivory); text-decoration-color: currentColor; }
+.ambience-toggle__option[aria-pressed="true"] { color: var(--ivory); text-decoration: none; cursor: default; }
+.ambience-toggle__slash { color: var(--brass-dim); }
+@media (max-width: 43.99em) { .ambience-toggle { justify-content: center; } }

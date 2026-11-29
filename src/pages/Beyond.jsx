@@ -182,7 +182,7 @@ export default function Beyond() {
               <p className="reading__reflection" key={reflection}>{reflection}</p>
             ))}
           </div>
-            <Marginalia art="ribbon" className="reading__ribbon" />
+            <Marginalia art="ribbon" className="reading__ribbon drollery--breeze drollery--breeze-late" />
           </div>
           <p className="reading__invite">
             <ChapterLink to="/beyond/library/">Step into the Personal Library</ChapterLink>

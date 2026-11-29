@@ -56,6 +56,28 @@
   -webkit-mask: var(--img-frieze-centre) center / 100% 100% no-repeat;
           mask: var(--img-frieze-centre) center / 100% 100% no-repeat;
 }
+/* A fine engraved double rule, fading at its ends, with a brass lozenge */
+.section-header__ornament--rule {
+  position: relative;
+  width: 10.5rem;
+  height: 5px;
+  margin-top: 0.75rem;
+  background:
+    linear-gradient(90deg, transparent, var(--brass) 14% 43%, transparent 43% 57%, var(--brass) 57% 86%, transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--brass-dim) 10% 43%, transparent 43% 57%, var(--brass-dim) 57% 90%, transparent) bottom / 100% 1px no-repeat;
+  -webkit-mask: none;
+          mask: none;
+}
+.section-header__ornament--rule::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--brass);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
 
 /* ---- The spread: author on the left, welcome letter on the right ---------- */
 .spread {

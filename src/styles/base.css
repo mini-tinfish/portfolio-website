@@ -61,9 +61,11 @@ body {
   min-height: 100vh;
   overflow-x: clip;
   background-color: var(--olive-deep);
+  /* The wallpaper frames the folio, it does not compete with it: slightly
+     dimmed, and darker towards the far edges of wide screens. */
   background-image:
-    radial-gradient(ellipse 85% 70% at 50% 35%, transparent 40%, rgb(12 10 7 / 0.5) 100%),
-    linear-gradient(rgb(18 15 10 / 0.24), rgb(18 15 10 / 0.24)),
+    radial-gradient(ellipse 85% 70% at 50% 35%, transparent 40%, rgb(12 10 7 / 0.55) 100%),
+    linear-gradient(rgb(18 15 10 / 0.32), rgb(18 15 10 / 0.32)),
     var(--img-botanical);
   background-size: 100% 100vh, auto, var(--wallpaper-size) auto;
   background-repeat: no-repeat, repeat, repeat;
@@ -141,9 +143,12 @@ a:hover { color: var(--ivory); text-decoration-color: currentColor; }
 }
 .skip-link:focus { transform: none; }
 
-/* ---- Reduced motion: honour it everywhere ----------------------------------- */
+/* ---- Reduced motion: honoured everywhere, unless the visitor has switched the
+   ambient effects on themselves (the only way data-ambient is "on" here) --- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  :root:not([data-ambient="on"]) *,
+  :root:not([data-ambient="on"]) *::before,
+  :root:not([data-ambient="on"]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

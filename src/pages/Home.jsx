@@ -12,6 +12,7 @@ import { SectionHeader } from '../components/content/Headings.jsx';
 import { AwardEntry, ChapterLink, WorkEntry } from '../components/content/Entries.jsx';
 import { DateRange } from '../components/content/Text.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
+import { Ambience } from '../components/ornament/Ambience.jsx';
 
 /* Supplied artwork layered around two of the project mounts */
 const WORK_DECORATIONS = {
@@ -38,7 +39,8 @@ export default function Home() {
 
   return (
     <div className="study">
-      <div className="spread surface-leather">
+      <div className="spread surface-leather ambient-host">
+        <Ambience dust="study" light="window" />
         {/* ------------------------------------------------------ author */}
         <aside className="author" aria-label="About Ericka">
           <div className="author__portrait">
@@ -111,7 +113,7 @@ export default function Home() {
             </p>
             <div className="accomplishments__book">
               <Marginalia art="dragon" sizes="9rem" className="accomplishments__dragon" />
-              <Marginalia art="ribbon" className="accomplishments__ribbon" />
+              <Marginalia art="ribbon" className="accomplishments__ribbon drollery--breeze" />
               <Ledger tallies={grc.tallies} />
             </div>
           </section>
@@ -132,7 +134,8 @@ export default function Home() {
       </section>
 
       {/* ----------------------------------------- awards & curiosities */}
-      <div className="pair surface-leather surface-leather--deep">
+      <div className="pair surface-leather surface-leather--deep ambient-host">
+        <Ambience dust="quiet" light="high" />
         <section className="awards" aria-labelledby="awards-title">
           <Marginalia art="rabbit" sizes="8rem" className="awards__herald" />
           <SectionHeader id="awards-title" title="Awards" />
