@@ -10,6 +10,12 @@ https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-
   publish without Ericka's explicit approval. `portfolio-revamp` holds the static Phase 1
   prototype (local tag `phase1-static-prototype`); leave it as it is. All current work happens on
   `react-revamp`, which was branched from that checkpoint.
+- **Commit attribution (29 November 2026):** commits are Ericka's alone, under her name and her
+  GitHub no-reply address (set in `.git/config`). Never add `Co-Authored-By: Claude…`, Anthropic
+  co-author lines, `Claude-Session` links or "Generated with Claude Code" signatures to commit
+  messages or pull requests; `.claude/settings.local.json` (git-ignored) turns them off. Check each
+  new commit's message (`git log -1 --format=%B`) after committing. Keep genuine human co-authors
+  and licence notices. A future clean deployment branch must not carry the older trailers.
 - Work in approved phases. Make one local commit per phase, then stop for review. Do not start
   the next phase until it is approved.
 - Show any installation commands before running them. Keep dependencies minimal; commit

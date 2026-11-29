@@ -11,10 +11,22 @@ dist/
 dist-ssr/
 *.local
 
-# Local tooling
+# Local tooling and personal settings
+.claude/settings.local.json
 __pycache__/
 *.pyc
 .venv/
+venv/
+*.log
+.env
+.env.*
+
+# Editor and operating-system clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
 
 # Private drafts and review notes: never built, never committed
 drafts/
