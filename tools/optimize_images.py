@@ -31,7 +31,6 @@ JOBS = {
     "ornaments/ribbon-bookmark.png":     ([149], 88, True, 0),        # ribbon with bead and key
     "ornaments/ornament-paperclip.png":  ([140, 283], 90, True, 0),   # brass bulldog clip
     "ornaments/ornament-lace.png":       ([800, 1200], 86, True, 0),  # scalloped lace trim
-    "textures/texture-leather.jpg":      ([1200], 80, False),         # not seamless: used at cover size
     "textures/paper-manuscript.png":     ([400, 735], 84, True, 0),   # handwritten letter
     "ornaments/botanical-fern.png":      ([300, 600], 86, True),
     "ornaments/botanical-flower2.png":   ([300, 600], 86, True),      # burgundy roses (for Contact)
@@ -41,7 +40,7 @@ JOBS = {
     "vignettes/vignette-medieval.png":   ([400, 800], 86, True),
     "vignettes/vignette-2.png":          ([300, 600], 86, True),   # rabbit with trumpet
     "vignettes/vignette-3.png":          ([300, 600], 86, True),   # fox carrying a goose
-    "textures/texture-walnut.jpg":       ([1200], 78, False),
+    # Leather and walnut: made into seamless tiles by seamless_textures() below.
     "banners/banner-illustration.png":   ([900, 1400, 1800], 82, False),
     "ornaments/botanical-flower1.png":   ([300, 600], 86, True),
     "ornaments/seal-wax.png":            ([160, 320], 88, True),
@@ -96,7 +95,52 @@ def report(dest: Path, im: Image.Image) -> None:
     print(f"  -> {dest.relative_to(ROOT)} ({im.width}x{im.height}, {dest.stat().st_size // 1024} KB)")
 
 
+# Leather and walnut are repeated across the page, so each is made into a
+# seamless tile: the original is crossfaded, near its edges only, with a copy
+# of itself offset by half its size (whose edges are the original's middle,
+# so the result wraps without a join). Nothing is generated or retouched;
+# the grain is the supplied texture's own. Name -> (master, quality, band).
+SEAMLESS = {
+    "texture-leather-tile": ("textures/texture-leather.jpg", 84, 0.22),
+    "texture-walnut-tile": ("textures/texture-walnut.jpg", 82, 0.18),
+}
+
+
+def seamless_tile(im: Image.Image, band: float) -> Image.Image:
+    im = im.convert("RGB")
+    w, h = im.size
+    from PIL import ImageChops
+    shifted = ImageChops.offset(im, w // 2, h // 2)
+    # weight: 1 in the middle, easing to 0 within `band` of any edge
+    ramp_w, ramp_h = max(1, int(w * band)), max(1, int(h * band))
+    def ease(t: float) -> float:
+        t = min(max(t, 0.0), 1.0)
+        return t * t * (3 - 2 * t)
+    xs = [ease(min(x, w - 1 - x) / ramp_w) for x in range(w)]
+    ys = [ease(min(y, h - 1 - y) / ramp_h) for y in range(h)]
+    mask = Image.new("L", (w, h))
+    mask.putdata([round(255 * min(xv, yv)) for yv in ys for xv in xs])
+    return Image.composite(im, shifted, mask)
+
+
+def seamless_textures() -> None:
+    for name, (rel, quality, band) in SEAMLESS.items():
+        src = MASTERS / rel
+        if not src.exists():
+            print(f"skip (missing): {rel}")
+            continue
+        tile = seamless_tile(clean_copy(Image.open(src)), band)
+        dest = dest_for(rel, f"{name}-{tile.width}.webp")
+        tile.save(dest, "WEBP", quality=quality, method=6)
+        report(dest, tile)
+        stale = dest_for(rel, f"{Path(rel).stem}-{tile.width}.webp")   # the old, non-tiling copy
+        if stale.exists():
+            stale.unlink()
+            print(f"  removed: {stale.relative_to(ROOT)}")
+
+
 def run() -> None:
+    seamless_textures()
     for rel, (widths, quality, crop, *rest) in JOBS.items():
         src = MASTERS / rel
         if not src.exists():

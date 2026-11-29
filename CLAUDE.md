@@ -102,8 +102,9 @@ and thoughtful composition, not from generated ornament.
   survives; never the full strip squeezed small). No chapter numbers on the homepage; inner pages
   may use "Chapter II" kickers or category kickers (Academic, Technical, Personal, Community).
   Section links sit in the heading row or at the end of a section.
-- **Materials** vary by section rather than repeating one surface: softened leather (album board,
-  at cover size; it is not a seamless tile), dark green book cloth (`.surface-cloth`: green over a
+- **Materials** vary by section rather than repeating one surface: softened leather (album board: a
+  seamless tile made from the supplied texture, repeated at `--leather-size` so it stays sharp;
+  stretched to `cover` it blurred on tall sections), dark green book cloth (`.surface-cloth`: green over a
   faint leather grain), walnut for the frame and rails, and several papers. The botanical
   wallpaper stays outside the folio. The torn parchment (`.paper`, border-image) is used at most
   once per page; elsewhere use clean-cut paper (`.paper-sheet`: a seamless tile mirrored from the
@@ -296,8 +297,10 @@ and thoughtful composition, not from generated ornament.
     Specimen: `tools/specimen/typography.html` (via `npm run dev`).
 - **Paper:** `.paper` uses the supplied parchment as a CSS `border-image` (slice 40, `fill`,
   `round`) so torn edges keep their size on any shape; `.paper-sheet` shows only its clean centre.
-  **Photo corners:** `.mount::after` border-image (slice 128). **Leather:** `--img-leather` at
-  cover size with a dark overlay (ivory stays above 11:1).
+  **Photo corners:** `.mount::after` border-image (slice 128). **Leather:** `--img-leather` (a
+  seamless tile) repeated at `--leather-size` (960px) with a dark overlay (ivory stays above 11:1).
+  Leather and walnut tiles are made by `seamless_textures()` in `tools/optimize_images.py`: the
+  supplied texture crossfaded near its edges with a half-offset copy of itself (no generated grain).
 - Never put entrance animations on essential text such as the name.
 
 ## Architecture (React + Vite, statically pre-rendered)

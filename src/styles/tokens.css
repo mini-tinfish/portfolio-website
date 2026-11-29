@@ -107,8 +107,9 @@
   --img-photo-corner: url("../assets/img/ornaments/photo-corner-300.webp");
   --img-paper:       url("../assets/img/textures/paper-scrap-900.webp");
   --img-paper-tile:  url("../assets/img/textures/paper-sheet-tile.webp");   /* seamless, clean-cut */
-  --img-leather:     url("../assets/img/textures/texture-leather-1200.webp");
-  --img-walnut:      url("../assets/img/textures/texture-walnut-1200.webp");
+  --img-leather:     url("../assets/img/textures/texture-leather-tile-1200.webp");
+  --img-walnut:      url("../assets/img/textures/texture-walnut-tile-1200.webp");
+  --leather-size:    960px;          /* the leather tile's repeat (from a 1200px source: sharp) */
   --img-botanical:   url("../assets/img/textures/texture-botanical-tile-722.webp");
 
   /* ---- Motion ------------------------------------------------------------ */

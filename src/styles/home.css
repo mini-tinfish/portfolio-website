@@ -5,13 +5,14 @@
    ========================================================================== */
 
 /* ---- Surfaces ---------------------------------------------------------------
-   The leather is not a seamless tile, so it is laid at cover size per
-   section. Overlays are tuned for contrast: ivory text stays above 11:1 and
+   The leather is a seamless tile made from the supplied texture
+   (tools/optimize_images.py), repeated at its own scale so it stays sharp
+   however tall a section is (stretched to cover, it blurred). Overlays are tuned for contrast: ivory text stays above 11:1 and
    gold above 7:1 on the lightest patches of either material.             */
 .surface-leather {
   background-color: #2A1E17;
   background-image: linear-gradient(rgb(22 16 12 / 0.6), rgb(22 16 12 / 0.6)), var(--img-leather);
-  background-size: auto, cover;
+  background-size: auto, var(--leather-size);
   background-position: center;
 }
 .surface-leather--deep {
@@ -21,7 +22,7 @@
 .surface-cloth {
   background-color: #222C23;
   background-image: linear-gradient(rgb(31 41 32 / 0.9), rgb(31 41 32 / 0.9)), var(--img-leather);
-  background-size: auto, cover;
+  background-size: auto, var(--leather-size);
   background-position: center;
   border-block: 1px solid var(--brass-dim);
   box-shadow: inset 0 16px 22px -16px rgb(0 0 0 / 0.75), inset 0 -16px 22px -16px rgb(0 0 0 / 0.75);
