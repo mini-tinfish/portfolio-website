@@ -42,6 +42,7 @@ export default function Bookshelf() {
   const [peek, setPeek] = useState(null);         // hovered or focused book (for the card)
   const [drawing, setDrawing] = useState(null);   // the book being drawn out before the dialog opens
   const [open, setOpen] = useState(null);         // index of the book in the dialog
+  const [ends, setEnds] = useState({ start: true, end: false });   // is the shelf scrolled to either end?
 
   useEffect(() => setEnhanced(true), []);
 
@@ -74,14 +75,26 @@ export default function Bookshelf() {
     }
   }, []);
 
+  const measureEnds = useCallback(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    const start = scroller.scrollLeft <= 2;
+    const end = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+    setEnds((previous) => (previous.start === start && previous.end === end ? previous : { start, end }));
+  }, []);
+
   useIsomorphicLayoutEffect(() => {
     if (!enhanced) return undefined;
     curve();
+    measureEnds();
     const scroller = scrollerRef.current;
     let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(curve);
+      frame = requestAnimationFrame(() => {
+        curve();
+        measureEnds();
+      });
     };
     scroller.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
@@ -90,7 +103,13 @@ export default function Bookshelf() {
       scroller.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [enhanced, shown, curve]);
+  }, [enhanced, shown, curve, measureEnds]);
+
+  /* ---- the brass buttons at either end: most of a shelf-width at a time ---- */
+  const nudge = (direction) => {
+    const scroller = scrollerRef.current;
+    scroller?.scrollBy({ left: direction * scroller.clientWidth * 0.8, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  };
 
   /* ---- dragging with a mouse (touch and trackpads scroll natively) ------- */
   const onPointerDown = (event) => {
@@ -220,7 +239,19 @@ export default function Bookshelf() {
       </p>
 
       <div className="bookcase">
-        <div className="bookcase__room">
+        <div className={`bookcase__room${ends.start ? '' : ' has-more-before'}${ends.end ? '' : ' has-more-after'}`}>
+          {enhanced && shown.length > 0 && (
+            <>
+              <button type="button" className="bookcase__nudge bookcase__nudge--before" onClick={() => nudge(-1)} disabled={ends.start}
+                aria-label="Move along the shelf to the left" aria-controls={`${id}-shelf`}>
+                <span aria-hidden="true">‹</span>
+              </button>
+              <button type="button" className="bookcase__nudge bookcase__nudge--after" onClick={() => nudge(1)} disabled={ends.end}
+                aria-label="Move along the shelf to the right" aria-controls={`${id}-shelf`}>
+                <span aria-hidden="true">›</span>
+              </button>
+            </>
+          )}
           {peeked && (
             <div className="book-card" ref={cardRef} aria-hidden="true">
               <p className="book-card__title">{peeked.title}</p>
@@ -230,6 +261,7 @@ export default function Bookshelf() {
           )}
           <div
             className="bookcase__scroller"
+            id={`${id}-shelf`}
             ref={scrollerRef}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -280,7 +312,7 @@ export default function Bookshelf() {
         <div className="bookcase__plank" aria-hidden="true" />
       </div>
       <p className="library-shelf__hint" hidden={!enhanced}>
-        Scroll or drag along the shelf, or use the arrow keys; choose a book to take it down.
+        Scroll or drag along the shelf, use the brass buttons at either end or the arrow keys; choose a book to take it down.
       </p>
 
       <dialog className="volume" ref={dialogRef} onClose={onDialogClose} onKeyDown={onDialogKeyDown} aria-labelledby={`${id}-volume-title`}>

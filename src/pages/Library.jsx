@@ -5,13 +5,15 @@ import { ChapterLink } from '../components/content/Entries.jsx';
 import Bookshelf from '../components/library/Bookshelf.jsx';
 import { BookCover } from '../components/library/BookCover.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
+import { Ambience } from '../components/ornament/Ambience.jsx';
 
 const number = (n) => n.toLocaleString('en-US');
 
 /**
  * The Personal Library (/beyond/library/), opened from the Literary Corner.
  *
- *   opening      breadcrumb, title (h1) and a short introduction       (leather)
+ *   opening      breadcrumb, title (h1), a handwritten welcome and a short
+ *                introduction; lamplight and dust in the room          (leather)
  *   bookcase     genre labels and search, then the walnut bookcase with the
  *                interactive shelf (see Bookshelf)
  *   reading      On the Reading Table (books in progress) beside the
@@ -19,13 +21,15 @@ const number = (n) => n.toLocaleString('en-US');
  *   favourites,  shown only once Ericka approves them
  *   journal
  *   catalogue    every book as a plain ledger list: the whole library without
- *                JavaScript, and for anyone who prefers to read a list
+ *                JavaScript, and for anyone who prefers to read a list (the
+ *                long "Read" list folds away in a native <details>)
  */
 export default function Library() {
   const read = books.filter((book) => book.status === 'read');
 
   return (
-    <div className="library-page surface-leather surface-leather--deep">
+    <div className="library-page surface-leather surface-leather--deep ambient-host">
+      <Ambience dust="library" light="lamp" />
       <div className="library-opening">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <ol role="list">
@@ -38,6 +42,7 @@ export default function Library() {
           <p className="chapter-head__kicker">Chapter IV · Beyond the Desk</p>
           <h1 className="chapter-head__title">The Personal Library</h1>
         </header>
+        <p className="library-opening__welcome handwritten">Welcome to my library.</p>
         <p className="library-opening__intro">
           The books I’ve read and the ones I’m reading now, brought over from my Goodreads library. Browse the shelf, take a book
           down for a closer look, or search by title, author or genre.
@@ -113,9 +118,8 @@ export default function Library() {
         <SectionHeader id="catalogue-title" title="The Catalogue" />
         <p className="library-catalogue__intro">Every volume on the shelf, by author.</p>
         <div className="library-catalogue__sheet paper-sheet">
-          {[['Currently reading', readingNow], ['Read', read]].map(([label, list]) => (
-            <div className="library-catalogue__group" key={label}>
-              <h3 className="library-catalogue__heading">{label} <span className="library-catalogue__count">{list.length}</span></h3>
+          {[['Currently reading', readingNow], ['Read', read]].map(([label, list]) => {
+            const entries = (
               <ul className="catalogue-ledger" role="list">
                 {list.map((book) => (
                   <li key={book.id}>
@@ -125,8 +129,26 @@ export default function Library() {
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
+            );
+            const heading = (
+              <h3 className="library-catalogue__heading">{label} <span className="library-catalogue__count">{list.length}</span></h3>
+            );
+            // The long list of finished books folds away (a native <details>: no JavaScript needed)
+            return label === 'Read' ? (
+              <details className="library-catalogue__group library-catalogue__fold" key={label}>
+                <summary className="library-catalogue__summary">
+                  {heading}
+                  <span className="library-catalogue__toggle" aria-hidden="true" />
+                </summary>
+                {entries}
+              </details>
+            ) : (
+              <div className="library-catalogue__group" key={label}>
+                {heading}
+                {entries}
+              </div>
+            );
+          })}
         </div>
         <p className="chapter-turn">
           <ChapterLink to="/beyond/">Back to the Cabinet of Curiosities</ChapterLink>

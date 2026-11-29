@@ -12,6 +12,7 @@ import { ChapterLink } from '../components/content/Entries.jsx';
 import { DateRange } from '../components/content/Text.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
 import { MountedPhoto } from '../components/ornament/Ornaments.jsx';
+import { Ambience } from '../components/ornament/Ambience.jsx';
 
 /* The journal's entries, in order (also the "In this chapter" index) */
 const ENTRIES = [
@@ -49,7 +50,8 @@ export default function About() {
   return (
     <div className="about">
       {/* ------------------------------------------------------- opening */}
-      <div className="about-opening surface-leather">
+      <div className="about-opening surface-leather ambient-host">
+        <Ambience dust="quiet" light="window" />
         <div className="about-opening__text">
           <ChapterHead page={page} />
           {profile.about.map((paragraph, index) => (

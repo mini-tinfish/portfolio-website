@@ -63,6 +63,27 @@
 :root[data-ambient="on"] .drollery--breeze { animation: breeze 19s ease-in-out 3s infinite; }
 :root[data-ambient="on"] .drollery--breeze-late { animation-duration: 23s; animation-delay: 9s; }
 
+/* ---- A pressed flower stirring: from its stem, a degree, long stillness ----- */
+@keyframes stir {
+  0%, 100% { rotate: 0deg; }
+  10% { rotate: -0.9deg; }
+  19% { rotate: 0.4deg; }
+  27% { rotate: -0.3deg; }
+  34%, 100% { rotate: 0deg; }
+}
+.drollery--stir { transform-origin: 50% 92%; }
+:root[data-ambient="on"] .drollery--stir { animation: stir 21s ease-in-out 5s infinite; }
+:root[data-ambient="on"] .drollery--stir-late { animation-duration: 26s; animation-delay: 12s; }
+
+/* ---- Paper nudged when you look closely: the manuscript behind a note or a
+   photograph shifts a few pixels (hover only; nothing depends on it) ----- */
+.note-stack__manuscript,
+.about-opening__manuscript,
+.desk__manuscript { transition: translate 600ms var(--ease-out), rotate 600ms var(--ease-out); }
+.note-stack:hover .note-stack__manuscript { translate: -4px -3px; rotate: -1.2deg; }
+.about-opening__keepsake:hover .about-opening__manuscript { translate: -5px 2px; rotate: -1.5deg; }
+.desk__letter:hover .desk__manuscript { translate: 4px -3px; rotate: 1.2deg; }
+
 /* ---- Photographs lift a little from the page --------------------------------
    Hover, keyboard focus or a touch: a few pixels up, a deeper shadow, any
    tilt straightened. Proportions and layout never change (transform only). */

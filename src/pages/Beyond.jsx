@@ -144,7 +144,7 @@ export default function Beyond() {
           className="album-set--travel"
           sizes={(index) => (index === 0 ? '(max-width: 47.99em) 92vw, 40rem' : '(max-width: 47.99em) 90vw, 18rem')}
           decorations={{
-            0: <Marginalia art="flower" sizes="8rem" className="album__flower" />,
+            0: <Marginalia art="flower" sizes="8rem" className="album__flower drollery--stir" />,
             6: <Marginalia art="fern" sizes="7rem" className="album__fern" />,
           }}
         />
@@ -237,7 +237,7 @@ export default function Beyond() {
         <div className="pursuits__layout">
           {pursuits.map((pursuit) => (
             <article className={`pursuit pursuit--${pursuit.id}`} key={pursuit.id} aria-labelledby={`${pursuit.id}-title`}>
-              {pursuit.id === 'baking' && <Marginalia art="flower" sizes="7rem" className="pursuit__flower" />}
+              {pursuit.id === 'baking' && <Marginalia art="flower" sizes="7rem" className="pursuit__flower drollery--stir drollery--stir-late" />}
               <div className={`pursuit__body${pursuit.id === 'design' ? '' : ' paper-sheet'}`}>
                 <h3 className="pursuit__title" id={`${pursuit.id}-title`}>{pursuit.title}</h3>
                 <p>{pursuit.text}</p>

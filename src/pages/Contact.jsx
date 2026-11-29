@@ -7,6 +7,7 @@ import { ChapterHead } from '../components/content/Headings.jsx';
 import { ChapterLink } from '../components/content/Entries.jsx';
 import { ExternalLink } from '../components/content/Text.jsx';
 import { Marginalia } from '../components/ornament/Marginalia.jsx';
+import { Ambience } from '../components/ornament/Ambience.jsx';
 
 /**
  * Correspondence: a writing desk. One composition on dark walnut rather
@@ -30,7 +31,8 @@ export default function Contact() {
   ];
 
   return (
-    <div className="desk">
+    <div className="desk ambient-host">
+      <Ambience light="high" />
       <div className="desk__letter-side">
         <ChapterHead page={page} />
         <div className="desk__letter">
@@ -63,7 +65,7 @@ export default function Contact() {
                   <a className="address-entry__link" href={entry.href}>{entry.display}</a>
                 ) : (
                   <ExternalLink className="address-entry__link" href={entry.href}>
-                    Visit {entry.label}
+                    Visit {entry.label} <span className="address-entry__mark" aria-hidden="true">→</span>
                   </ExternalLink>
                 )}
               </li>
