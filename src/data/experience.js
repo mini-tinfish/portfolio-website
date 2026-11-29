@@ -37,12 +37,24 @@ export const positions = [
       { figure: 20, label: 'Standard Device Configuration Exception to Policy memos drafted and reviewed' },
       { figure: 15, label: 'Security Operations Center tours delivered' },
     ],
-    // Photographs of awareness outreach (albums.js; cleared in approved-assets.json)
-    outreach: {
-      title: 'Awareness outreach',
-      text: 'Part of the cybersecurity awareness initiatives across Augusta University: sharing and putting up awareness posters around campus.',
-      photos: ['grcsoc1', 'grcsoc2'],
-    },
+    // Supporting notes with photographs (albums.js; cleared in approved-assets.json)
+    supplements: [
+      {
+        id: 'outreach',
+        title: 'Awareness outreach',
+        text: ['Part of the cybersecurity awareness initiatives across Augusta University: sharing and putting up awareness posters around campus.'],
+        photos: ['grcsoc1', 'grcsoc2'],
+      },
+      {
+        id: 'operations',
+        title: 'Learning the Operational Impact Behind SRRs',
+        text: [
+          'Hands-on exposure to simulation technologies and enterprise systems at the Dental College of Georgia (DCG) helped deepen my understanding of the operational environments impacted by cybersecurity governance, software risk reviews, and policy exception workflows.',
+          'Understanding the operational context behind security risk reviews helps connect cybersecurity governance decisions with the environments, technologies, and users affected by them.',
+        ],
+        photos: ['grcsoc3'],
+      },
+    ],
   },
   {
     id: 'creative-recovery-la',
@@ -121,6 +133,7 @@ export const leadership = [
     summary:
       'Managed a centralized Google Sheets workbook during sorority recruitment, developing spreadsheet formulas to streamline the matching of active chapter members with prospective new members across recruitment rounds. Supported recruitment logistics through accurate data organization, formula-based matching, and time-sensitive updates in a fast-paced environment.',
     strengths: ['Spreadsheet formula development', 'Data organization', 'Process optimization', 'Operational coordination', 'Time-sensitive problem-solving'],
+    photo: 'zta6',   // the logistics team during philanthropy round
   },
   {
     id: 'jaghacks',
@@ -135,7 +148,9 @@ export const leadership = [
 
 /* General memberships (kept concise) */
 export const memberships = [
-  { id: 'zta', name: 'Zeta Tau Alpha', detail: 'Eta Mu Chapter', role: 'Member', photo: 'zta6', start: { label: 'September 2025', iso: '2025-09' },
+  { id: 'zta', name: 'Zeta Tau Alpha', detail: 'Eta Mu Chapter', role: 'Member', photo: 'zta1',
+    // A collective chapter result, not an individual total or an award.
+    philanthropy: { event: 'Hoops for Hope', figure: '$10,697', text: 'raised by our chapter for the Zeta Tau Alpha Foundation, supporting breast cancer education and awareness.' }, start: { label: 'September 2025', iso: '2025-09' },
     summary: 'Participate in chapter activities, philanthropic initiatives, and community service while developing leadership, teamwork, and professional skills.' },
   { id: 'acm', name: 'Association for Computing Machinery', detail: 'Augusta University Chapter', role: 'Member', start: { label: 'October 2025', iso: '2025-10' },
     summary: 'Participate in technical workshops, speaker events, professional networking, and collaborative learning opportunities within the computing community.' },

@@ -11,6 +11,8 @@
  *   location  optional
  *   credit    optional photographer credit
  *   caption   optional, in Ericka's words (the previous site's where it existed)
+ *   note      optional short handwritten annotation shown with the caption
+ *   group     optional: a group within its album (see the album's `groups`)
  *   alt       what the photograph shows, without identifying anyone
  *
  * Together with its entry in scripts/approved-assets.json (status, rights,
@@ -24,7 +26,16 @@ export const albums = [
   { id: 'vandyhacks', title: 'VandyHacks XII', group: 'hackathons', project: 'uvie' },
   { id: 'swamphacks', title: 'SwampHacks XII', group: 'hackathons', project: 'outfit-darling' },
   { id: 'gwc-mini-hackathon', title: 'Girls Who Code Mini Hackathon', group: 'hackathons', project: 'studysync-ai' },
-  { id: 'zeta-tau-alpha', title: 'Zeta Tau Alpha', group: 'campus' },
+  {
+    id: 'zeta-tau-alpha',
+    title: 'Zeta Tau Alpha',
+    group: 'campus',
+    groups: [
+      { id: 'philanthropy', title: 'Philanthropy & Community' },
+      { id: 'recruitment', title: 'Recruitment & Sisterhood' },
+      { id: 'family', title: 'Big & Twins' },
+    ],
+  },
   { id: 'university', title: 'University' },
   { id: 'hackathons', title: 'Hackathons & Competitions' },
   { id: 'leadership', title: 'Clubs & Leadership' },
@@ -75,50 +86,50 @@ export const photoDetails = {
     album: 'study-abroad',
     title: 'Hampton Court Palace',
     date: 'Summer 2026',
-    caption: 'Our study abroad group at Hampton Court Palace.',
-    alt: 'A large group of students standing in front of the red-brick Tudor gatehouse of Hampton Court Palace under a cloudy sky.',
+    caption: 'Visiting Hampton Court Palace with the USG Goes Global London programme.',
+    alt: 'A large group of students standing in front of the red-brick Tudor gatehouse of Hampton Court Palace under a cloudy sky.'
   },
   abroad1: {
     album: 'study-abroad',
-    title: 'On the train',
+    title: 'Travelling by Rail',
     date: 'Summer 2026',
-    caption: 'A train journey with friends.',
-    alt: 'Four students smiling from their seats on a train at a station, another train visible on the platform outside.',
+    caption: 'Exploring England by train with friends during my summer abroad.',
+    alt: 'Four students smiling from their seats on a train at a station, another train visible on the platform outside.'
   },
   abroad3: {
     album: 'study-abroad',
-    title: 'In a line',
+    title: 'The Prime Meridian',
     date: 'Summer 2026',
-    caption: 'A group photograph along a line set into the pavement.',
-    alt: 'A selfie of a line of students standing one behind another along a metal strip in the pavement, trees and a city skyline behind a railing.',
+    caption: 'Standing along the Prime Meridian at the Royal Observatory in Greenwich.',
+    alt: 'A selfie of students lined up one behind another along the metal meridian line in the pavement, London visible beyond a railing.'
   },
   abroad4: {
     album: 'study-abroad',
-    title: 'A model of London',
+    title: 'The London Skyline',
     date: 'Summer 2026',
-    caption: 'Classmates examining an architectural model of London.',
-    alt: 'Students gathered around a large white architectural model of central London, with the River Thames picked out in blue.',
+    caption: 'Learning how urban planning and protected sightlines influence the development of London’s skyline during our City of London tour.',
+    alt: 'Students gathered around a large white architectural model of central London, with the River Thames picked out in blue.'
   },
   abroad5: {
     album: 'study-abroad',
-    title: 'The London skyline',
+    title: 'Summer in London',
     date: 'Summer 2026',
-    caption: 'Our study abroad group with the London skyline behind us.',
-    alt: 'About twenty students and a faculty member at a railing on a sunny day, with the London skyline behind them.',
+    caption: 'Exploring London with my study abroad classmates.',
+    alt: 'About twenty students and a faculty member at a railing on a sunny day, with the London skyline behind them.'
   },
   abroad6: {
     album: 'study-abroad',
-    title: 'A colourful mural',
+    title: 'Museum of Brands',
     date: 'Summer 2026',
-    caption: 'A group photograph against a colourful advertising mural.',
-    alt: 'A group of students posing in front of a large, brightly painted mural of vintage product advertisements.',
+    caption: 'Exploring the history of advertising, branding, packaging, and consumer culture at the Museum of Brands.',
+    alt: 'A group of students posing in front of a large, brightly painted mural of vintage product advertisements.'
   },
   abroad7: {
     album: 'study-abroad',
-    title: 'A museum visit',
+    title: 'Science Museum',
     date: 'Summer 2026',
-    caption: 'Classmates during a museum visit.',
-    alt: 'A group of students standing together in a dimly lit museum gallery beside a display case and a sign reading “Exchange”.',
+    caption: 'Exploring the history of science, technology, and innovation at London’s Science Museum.',
+    alt: 'A group of students standing together in a dimly lit gallery beside a display case and a sign reading “Exchange”.'
   },
 
   // ---- Professional experiences: cybersecurity awareness outreach ------------
@@ -135,12 +146,19 @@ export const photoDetails = {
     alt: 'Two students pinning a dark cybersecurity awareness poster about not clicking on links to a bulletin board of university flyers.',
   },
 
+  grcsoc3: {
+    album: 'professional',
+    title: 'Simulation technology at the Dental College of Georgia',
+    caption: 'Hands-on exposure to simulation technology at the Dental College of Georgia.',
+    alt: 'A student seated at a white simulation training unit with her hands on its controls, a second unit beside it.',
+  },
+
   // ---- Hackathons ---------------------------------------------------------------
   vandyhacks1: {
     album: 'vandyhacks',
     title: 'The Uvie team',
-    caption: 'Our four-person team at VandyHacks XII.',
-    alt: 'Four students standing arm in arm in front of a chalkboard with a doodle of Garfield.',
+    caption: 'The Uvie development team at VandyHacks XII. From left to right: Carolina Perestrelo De Sousa, Jade Huynh, Ericka Mae Tyndall, and Reagan Crockett.',
+    alt: 'Four students standing arm in arm in front of a chalkboard with a doodle of Garfield.'
   },
   vandyhacks2: {
     album: 'vandyhacks',
@@ -189,47 +207,54 @@ export const photoDetails = {
   },
   studysync: {
     album: 'gwc-mini-hackathon',
-    title: 'StudySync AI',
+    title: 'Best Use of AI',
     date: 'November 2026',
-    caption: 'StudySync AI — Girls Who Code Mini Hackathon, November 2026.',
-    alt: 'Two students holding small boxed prizes in front of the projected title slide of StudySync AI.',
+    caption: 'Receiving Best Use of AI for StudySync AI at the Girls Who Code Mini Hackathon, November 2026.',
+    alt: 'Two students holding small boxed prizes in front of the projected title slide of StudySync AI.'
   },
 
-  // ---- Zeta Tau Alpha (membership; not the recruitment logistics role) -------
-  zta6: {
-    album: 'zeta-tau-alpha',
-    title: 'Think Pink',
-    caption: 'Think Pink, for Zeta Tau Alpha’s breast cancer awareness.',
-    alt: 'Five students in matching white Think Pink T-shirts with a pink ribbon, in front of a rose-covered backdrop.',
-  },
-  zta3: {
-    album: 'zeta-tau-alpha',
-    title: 'With my sisters',
-    caption: 'Outdoors with ZTA sisters.',
-    alt: 'Four students in light blue dresses making a hand sign together by a lake at sunset.',
-  },
+  // ---- Zeta Tau Alpha: confirmed descriptions (no event dates) -----------------
   zta1: {
     album: 'zeta-tau-alpha',
-    title: 'Think Pink',
-    caption: 'With the floral ZTA letters.',
-    alt: 'Three students in pink Think Pink T-shirts sitting on the floor in front of large white Zeta Tau Alpha letters decorated with pink roses.',
+    group: 'philanthropy',
+    title: 'Hoops for Hope',
+    caption: 'Our chapter hosted a basketball tournament where campus organizations formed teams and competed against one another. Through admission fees, we raised $10,697 for the Zeta Tau Alpha Foundation in support of breast cancer education and awareness.',
+    alt: 'Three students in pink T-shirts sitting on a gym floor in front of large white Zeta Tau Alpha letters decorated with pink roses.',
+  },
+  zta6: {
+    album: 'zeta-tau-alpha',
+    group: 'philanthropy',
+    title: 'Recruitment Logistics Team — Philanthropy Round',
+    caption: 'Working alongside the recruitment logistics team during philanthropy round, when we shared the importance of breast cancer education and awareness with potential new members.',
+    note: 'Until one in eight is none in eight.',
+    alt: 'Five students in matching white Think Pink T-shirts with a pink ribbon, in front of a rose-covered backdrop.',
   },
   zta2: {
     album: 'zeta-tau-alpha',
-    title: 'Zeta Tau Alpha',
-    caption: 'At a ZTA event.',
+    group: 'recruitment',
+    title: 'Panhellenic Recruitment',
+    caption: 'Connecting with prospective members, answering questions about recruitment, and helping women explore opportunities to find their home in Greek life.',
     alt: 'Three students smiling together at an indoor event, one in a Zeta Tau Alpha T-shirt.',
   },
   zta4: {
     album: 'zeta-tau-alpha',
-    title: 'In white',
-    caption: 'A group photograph in white.',
+    group: 'recruitment',
+    title: 'Preference Round',
+    caption: 'Sharing the history, values, and meaning of our sisterhood with potential new members while celebrating the bonds within our chapter.',
     alt: 'Seven students in white dresses in front of sheer curtains, string lights and a banner.',
   },
   zta5: {
     album: 'zeta-tau-alpha',
-    title: 'The chapter',
-    caption: 'A larger chapter group photograph in coordinated blue.',
+    group: 'recruitment',
+    title: 'Sisterhood Round',
+    caption: 'Our chapter’s recruitment team coming together to share our sisterhood and prepare to welcome new members into Zeta Tau Alpha.',
     alt: 'A large group of students in navy and blue dresses gathered in a doorway and on a staircase, two standing in front on either side.',
+  },
+  zta3: {
+    album: 'zeta-tau-alpha',
+    group: 'family',
+    title: 'My Sorority Family',
+    caption: 'Spending quality time with my big and my twins, building friendships and making memories together.',
+    alt: 'Four students in light blue dresses making a hand sign together by a lake at sunset.',
   },
 };

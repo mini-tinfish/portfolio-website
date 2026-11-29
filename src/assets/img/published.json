@@ -195,6 +195,20 @@
     "height": 867,
     "sha256": "6074a1a861eda0f2049ad01c4a26a2415bdb3ae5922fcb81616fcc7135105b59"
   },
+  "photos/professional/grcsoc3-600.webp": {
+    "asset": "grcsoc3",
+    "kind": "photo",
+    "width": 600,
+    "height": 632,
+    "sha256": "f0ffc864031c18f685e8261d4230bc87f7c004c2a0b0f9a568b2306d6c582166"
+  },
+  "photos/professional/grcsoc3-729.webp": {
+    "asset": "grcsoc3",
+    "kind": "photo",
+    "width": 729,
+    "height": 768,
+    "sha256": "a06b5a02d38b4e75cae7bb5d4a309064aa1a8f76d0604aed25b91274f0e64cdb"
+  },
   "photos/hackathons/gwc-mini-hackathon/studysync-600.webp": {
     "asset": "studysync",
     "kind": "photo",

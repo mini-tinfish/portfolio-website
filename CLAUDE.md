@@ -59,7 +59,9 @@ https://mini-tinfish.github.io/portfolio-website/ (repo `mini-tinfish/portfolio-
 - B.S. Information Technology, minor in Business Administration, expected May 2027.
 - Web & Graphic Design Intern, Creative Recovery LA, October – December 2025.
 - Vice President, Girls Who Code; Executive of Marketing, AU JagHacks.
-- Best Design at VandyHacks XII for Uvie. Team MVP and third place, NCAE Cyber Games Southeast
+- Best Use of AI at the Girls Who Code Mini Hackathon (November 2026) for StudySync AI (Google
+  Gemini as its AI integration). Best Design at VandyHacks XII for Uvie (team: Carolina Perestrelo
+  De Sousa, Jade Huynh, Ericka Mae Tyndall, Reagan Crockett). Team MVP and third place, NCAE Cyber Games Southeast
   Region 1. Top ~7.5% in picoCTF 2026.
 - Featured projects (Selected Works plates I–IV): GRC Reporting Automation Dashboard (Excel, VBA,
   PowerPoint; never imply an enterprise product; no workplace data), StudySync AI (Girls Who Code
@@ -187,7 +189,8 @@ and thoughtful composition, not from generated ornament.
   grcsoc2 QR codes, swamphacks1-2 badges, vandyhacks3 laptop screens, zta2 ID card) are published
   only from `masters/photos/redacted/*.png` (lossless, sRGB; regions in `tools/redact_photos.py`,
   `python tools/redact_photos.py <name>` redoes one); their originals are blocked by fingerprint.
-  `grcsoc3` is private until Ericka confirms its context.
+  `grcsoc3` (DCG simulation technology, context confirmed) is preview: never suggest dental
+  procedures, patient care or medical training.
   Review a video at every scene change (keyboard suggestion bars, notifications, home screens).
 - **Photograph albums (November 2026):** 25 photographs in `masters/photos/` (study-abroad/,
   professional/grc-soc/, hackathons/{gwc-mini-hackathon,swamphacks,vandyhacks}/,
@@ -202,8 +205,13 @@ and thoughtful composition, not from generated ornament.
   a pressed flower), a "Hackathon Albums" entry (VandyHacks staggered, SwampHacks on lace, the mini
   hackathon alone), the ZTA album in Life on Campus (Think Pink first, a fern); About — abroad5
   with the programme and a link under Education; Experience — grcsoc1/2 as "Awareness outreach"
-  beneath the GRC ledger (`outreach` in experience.js), zta6 beside the memberships (membership,
-  not the recruitment logistics role); case studies — a `teamSection` part (Team & Development for
+  beneath the GRC ledger, grcsoc3 under "Learning the Operational Impact Behind SRRs"
+  (`supplements` in experience.js); zta6 (the logistics team at philanthropy round, with the
+  handwritten "Until one in eight is none in eight.") beside the Logistics Team Member sheet; zta1
+  and the Hoops for Hope ledger entry ($10,697, raised by the chapter: never an individual total)
+  beside the ZTA membership; the Cabinet ZTA album in handwritten groups (Philanthropy &
+  Community, Recruitment & Sisterhood, Big & Twins: `groups` on the album, `group` per photo;
+  a photo's `note` is a short handwritten annotation); case studies — a `teamSection` part (Team & Development for
   Uvie and Outfit Darling, Team & Recognition for StudySync, no award claimed). Photographs keep
   their proportions (upright ones are mounted narrower); no filters. Styles in `albums.css`.
 - **Unconfirmed content** is kept out of the site and listed in `drafts/private-content.js`

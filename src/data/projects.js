@@ -82,13 +82,14 @@ export const projects = [
     kind: 'AI-assisted web application',
     dates: { label: 'November 2026' },
     categories: ['ai', 'web', 'full-stack'],
-    materials: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express'],
+    materials: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'Google Gemini'],
     brief:
       'An AI-assisted study application that turns uploaded materials and notes into study guides, flashcards, practice quizzes and a conversational study assistant.',
     summary:
-      'An AI-assisted study application that transforms uploaded study materials into interactive learning resources: study guides, flashcards and practice quizzes, with a conversational study assistant and a rich-text editor for notes.',
+      'An AI-assisted study tool that transforms uploaded study materials into interactive learning resources: study guides, flashcards and practice quizzes, with a conversational study assistant and a rich-text editor for notes. Google Gemini provides its AI integration.',
     context: 'Developed during the Girls Who Code mini hackathon in November 2026.',
-    // Team details and any recognition: awaiting confirmation (drafts/private-content.js).
+    distinction: 'gwc-best-ai',
+    // The teammate's full name and individual contributions: awaiting confirmation.
     teamSection: { title: 'Team & Recognition', photos: ['studysync'], album: 'gwc-mini-hackathon' },
     features: [
       'Upload study materials or paste notes.',
@@ -108,6 +109,7 @@ export const projects = [
     home: true,
     kind: 'Full-stack web application',
     dates: null, // proposed March – April 2026, awaiting confirmation
+    team: ['Carolina Perestrelo De Sousa', 'Jade Huynh', 'Ericka Mae Tyndall', 'Reagan Crockett'],
     categories: ['full-stack', 'web', 'ai'],
     materials: ['Python', 'Flask', 'JavaScript', 'HTML/CSS', 'SQLAlchemy', 'SQLite', 'Gemini 2.5 Flash', 'Open-Meteo', 'Progressive Web App', 'Web Notifications API'],
     brief:

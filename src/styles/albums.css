@@ -65,13 +65,19 @@
 .album-set--gwc-mini-hackathon .album { grid-template-columns: minmax(0, 24rem); }
 .album-set--gwc-mini-hackathon .album__item .album__link { transform: rotate(1.3deg); }
 
-/* ---- Zeta Tau Alpha: Think Pink first and largest ------------------------------ */
-.album-set--zta .album { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.album-set--zta .album__item:first-child { grid-column: 1 / span 2; }
-.album-set--zta .album__item:nth-child(2) { margin-top: 2.25rem; }
-.album-set--zta .album__item:nth-child(3) { margin-top: 0.75rem; }
-.album-set--zta .album__item:nth-child(5) { margin-top: 2rem; }
-.album-set--zta .album__item:nth-child(6) { margin-top: 0.75rem; }
+/* ---- Zeta Tau Alpha: small sets of memories, each under a handwritten label ------ */
+.album-group { margin-top: var(--space-xl); }
+.album-group__title { font-size: 1.9rem; line-height: 1.2; color: var(--gold); }
+.album-group .album { margin-top: var(--space-xs); }
+.album-group--philanthropy .album { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.album-group--philanthropy .album__item:nth-child(2) { margin-top: 2.5rem; }
+.album-group--recruitment .album { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.album-group--recruitment .album__item:nth-child(2) { margin-top: 2rem; }
+.album-group--recruitment .album__item:nth-child(3) { margin-top: 0.75rem; }
+.album-group--family { max-width: 30rem; margin-inline-start: auto; }   /* set apart, to the right */
+
+/* A short handwritten annotation under a caption */
+.album__note { display: block; margin-top: 0.35rem; font-size: 1.55rem; line-height: 1.25; color: var(--gold); }
 
 /* Upright photographs are mounted narrower, so they do not tower over the rest */
 .album-set .album__item--portrait .album__photo { width: 78%; margin-inline: auto; }
@@ -119,6 +125,17 @@
 .xp-memberships__keepsake { margin-top: 0.5rem; }
 .xp-memberships__album { margin-top: var(--space-xs); }
 
+/* Experience: the logistics working sheet beside the logistics team's photograph */
+.record__pair { display: grid; grid-template-columns: minmax(0, 46rem) minmax(0, 17rem); gap: var(--space-m) var(--space-xl); align-items: start; }
+.record__photo { margin-top: 1.6rem; }
+.record__pair .record__sheet--clipped .record__title { padding-right: 4.5rem; }   /* clear of the clip on a narrower sheet */
+
+/* Experience: the chapter's philanthropic record, a small ledger entry */
+.philanthropy { margin-top: var(--space-m); padding: var(--space-s) var(--space-m); color: var(--ink); box-shadow: 0 12px 20px -14px rgb(0 0 0 / 0.9); }
+.philanthropy__event { font-family: var(--font-display); font-size: var(--size-small); color: var(--ink-red); }
+.philanthropy__figure { margin: 0.1rem 0 0; font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1.1; color: var(--ink); }
+.philanthropy__text { margin: 0.25rem 0 0; font-size: var(--size-small); line-height: 1.5; color: var(--ink-muted); }
+
 /* Case studies: team photographs */
 .album--team { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin-top: var(--space-s); }
 .album--team .album__item:nth-child(2) { margin-top: 3rem; }
@@ -136,10 +153,11 @@
   .album-set--travel .album__item:first-child { grid-column: 1 / -1; grid-row: auto; }
   .album-set--travel .album__item:nth-child(n) { margin-top: 0; }
   .album-set--travel .album__item:nth-child(odd):not(:first-child) { margin-top: 2rem; }
-  .album-set--zta .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .album-set--zta .album__item:first-child { grid-column: 1 / -1; grid-row: auto; }
-  .album-set--zta .album__item:nth-child(n) { margin-top: 0; }
-  .album-set--zta .album__item:nth-child(odd):not(:first-child) { margin-top: 2rem; }
+  .album-group--recruitment .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album-group .album__item:nth-child(n) { margin-top: 0; }
+  .album-group--family { margin-inline-start: 0; }
+  .record__pair { grid-template-columns: minmax(0, 1fr); }
+  .record__photo { margin-top: 0; max-width: 20rem; }
   .outreach { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); }
   .outreach__note { padding-right: calc(7% + 2.9rem); }   /* clear of the ribbon hanging from the ledger */
   .xp-memberships__layout { grid-template-columns: minmax(0, 1fr); }
@@ -147,7 +165,7 @@
 }
 @media (max-width: 47.99em) {
   .album-set--travel .album,
-  .album-set--zta .album,
+  .album-group .album,
   .album-set--vandyhacks .album,
   .album-set--swamphacks .album,
   .album--team,
@@ -161,3 +179,6 @@
   .album__flower { width: 4.75rem; right: -0.75rem; top: -2.2rem; }
   .album__fern { width: 4.5rem; left: -0.75rem; top: -2rem; }
 }
+
+/* A keepsake whose story is told beside it (e.g. the philanthropy ledger): title only */
+.album--title-only .album__text { display: none; }

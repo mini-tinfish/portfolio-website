@@ -176,7 +176,7 @@
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Reviewed at full resolution 28 November 2026: a group selfie along a metal line set in the pavement (possibly the Greenwich meridian: location to confirm, not stated on the site). Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "notes": "Reviewed at full resolution 28 November 2026: a group selfie along a metal line set in the pavement (the Prime Meridian at the Royal Observatory, Greenwich: confirmed 29 Nov 2026). Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
       "sha256": "e9329c4b172f1ecbdc60092e8993b56cff3ce59670d40117e1d525d07e532989"
     },
     "abroad4": {
@@ -186,7 +186,7 @@
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Reviewed at full resolution 28 November 2026: classmates around an architectural model of London; lanyard cards are not legible even at full size. Other people appear: their consent and the photographer credit to confirm.",
+      "notes": "Reviewed at full resolution 28 November 2026: classmates around an architectural model of London; lanyard cards are not legible even at full size. Other people appear: their consent and the photographer credit to confirm. The City of London tour's exhibition venue is not remembered and is not named on the site.",
       "sha256": "01af059857665a11e3d58941ee81eb03e1113e51d8224795180b6183a7e34a8c"
     },
     "abroad5": {
@@ -206,7 +206,7 @@
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Reviewed at full resolution 28 November 2026: the group against a painted advertising mural (possibly the Museum of Brands: to confirm, not stated on the site); a café A-board. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "notes": "Reviewed at full resolution 28 November 2026: the group against a painted advertising mural (the Museum of Brands: confirmed 29 Nov 2026); a café A-board. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
       "sha256": "f88fb72b2778eec3d39f5b26fae5618a973bbd2e794f0ecd013cba5febce2c3d"
     },
     "abroad7": {
@@ -216,7 +216,7 @@
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Reviewed at full resolution 28 November 2026: classmates in a museum gallery (\"Exchange\" display); museum to confirm, not stated. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
+      "notes": "Reviewed at full resolution 28 November 2026: classmates in a museum gallery (\"Exchange\" display); the Science Museum, confirmed 29 Nov 2026. Nothing sensitive. Other people appear: their consent and the photographer credit to confirm.",
       "sha256": "3cc84f072bd75b1c362d43f39cd4c827fac11b0031d5be0ef33d70359768bf65"
     },
     "grcsoc1": {
@@ -247,10 +247,10 @@
       "kind": "photo",
       "album": "professional",
       "source": "masters/photos/professional/grc-soc/grcsoc3.webp",
-      "status": "private",
+      "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Reviewed at full resolution 28 November 2026: using what appears to be a dental simulation or training unit (small equipment displays, another person at a second unit). PRIVATE at Ericka's request until its activity, context and suitability are confirmed; it must not suggest dental procedures or medical training.",
+      "notes": "Reviewed at full resolution 28-29 November 2026: hands-on exposure to simulation technology at the Dental College of Georgia (context confirmed by Ericka, 29 Nov 2026). The units' small displays show only simulator controls (no patient or personal data, not legible); a second person appears only as a sleeve and hands; a manufacturer's label. No redaction needed. Must never suggest dental procedures, patient care or medical training. PREVIEW only: the Dental College of Georgia's permission and Ericka's approval to confirm.",
       "sha256": "a3d4db6a521a427ca6f4c9a7a418254a730d23d9cfeefb31386d944dd1a59cc8"
     },
     "studysync": {
@@ -260,7 +260,7 @@
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Reviewed at full resolution 28 November 2026: two people holding small prizes in front of the projected \"Study Sync AI — Ericka and Ryan\" slide (presentation toolbar visible, nothing else on screen). The other person's consent and the team details to confirm; the exact recognition is unconfirmed and not stated.",
+      "notes": "Reviewed at full resolution 28 November 2026: two people holding small prizes in front of the projected \"Study Sync AI — Ericka and Ryan\" slide (presentation toolbar visible, nothing else on screen). The other person's consent and the team details to confirm; recognition confirmed 29 Nov 2026: Best Use of AI. The teammate's full name is still to confirm.",
       "sha256": "9acdf5e33fccafe475c3de34ca7962cfac357a9225026268ead86abc09cbab1d"
     },
     "swamphacks1": {
@@ -314,7 +314,7 @@
       "status": "preview",
       "approved": null,
       "rights": "to-confirm",
-      "notes": "Reviewed at full resolution 28 November 2026: the four-person team before a chalkboard: a Garfield doodle, \"Henry W was here\" and a few partial words (a stranger's first name; nothing else). Not redacted: Ericka to decide. Teammates' consent to confirm.",
+      "notes": "Reviewed at full resolution 28 November 2026: the four-person team before a chalkboard: a Garfield doodle, \"Henry W was here\" and a few partial words (a stranger's first name; nothing else). Not redacted: Ericka to decide. Teammates' consent to confirm. Team names confirmed 29 Nov 2026 (left to right: Carolina Perestrelo De Sousa, Jade Huynh, Ericka Mae Tyndall, Reagan Crockett) and shown in the caption.",
       "sha256": "91b4ebb3a678f88a29240b61c2bf5b84ff864c219c1bf85cd05f991df092112d"
     },
     "vandyhacks2": {

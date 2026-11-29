@@ -4,6 +4,17 @@
  */
 export const distinctions = [
   {
+    id: 'gwc-best-ai',
+    title: 'Best Use of AI',
+    event: 'Girls Who Code Mini Hackathon',
+    detail: 'for StudySync AI',
+    date: { label: 'November 2026', iso: '2026-11' },
+    project: 'studysync-ai',
+    points: [
+      'Built StudySync AI, an AI-assisted study tool that transforms uploaded study materials into interactive learning resources, with Google Gemini as its AI integration.',
+    ],
+  },
+  {
     id: 'vandyhacks',
     title: 'Best Design',
     event: 'VandyHacks XII',

@@ -57,6 +57,7 @@ export function PhotoAlbum({ photos, label, className, sizes = '(max-width: 47.9
                 {photo.date && <span className="album__date"> · {photo.date}</span>}
                 {photo.location && <span className="album__date"> · {photo.location}</span>}
                 {photo.caption && <span className="album__text">{photo.caption}</span>}
+                {photo.note && <span className="album__note handwritten">{photo.note}</span>}
                 {photo.credit && <span className="album__credit">Photograph: {photo.credit}</span>}
               </figcaption>
             </figure>
@@ -128,6 +129,7 @@ export function ImageViewer({ items, current, onChange, onClose, label = 'Image'
             {shown.title && <span className="album__title">{shown.title}</span>}
             {shown.date && <span className="album__date"> · {shown.date}</span>}
             {shown.caption && <span className="album__text">{shown.caption}</span>}
+            {shown.note && <span className="album__note handwritten">{shown.note}</span>}
             {items.length > 1 && (
               <span className="viewer__count">
                 {current + 1} of {items.length}
@@ -157,15 +159,29 @@ export function ImageViewer({ items, current, onChange, onClose, label = 'Image'
 
 /**
  * One themed album with its own heading (and an optional link, e.g. to the
- * project it belongs to). `id` is the anchor other pages link to.
+ * project it belongs to). `id` is the anchor other pages link to. With
+ * `groups` ([{ id, title }], matched to each photo's `group`) the album is
+ * laid out as a few small sets of memories, each under a handwritten label.
  */
-export function AlbumSet({ id, title, intro, photos, link, className, children, ...albumProps }) {
+export function AlbumSet({ id, title, intro, photos, groups, link, className, children, ...albumProps }) {
   if (!photos.length) return null;
+  const sets = groups
+    ?.map((group) => ({ ...group, photos: photos.filter((photo) => photo.group === group.id) }))
+    .filter((group) => group.photos.length > 0);
   return (
     <section className={cx('album-set', className)} id={id} aria-labelledby={`${id}-title`}>
       <h3 className="album-set__title" id={`${id}-title`}>{title}</h3>
       {intro && <p className="album-set__intro">{intro}</p>}
-      <PhotoAlbum photos={photos} label={title} {...albumProps} />
+      {sets ? (
+        sets.map((group) => (
+          <div className={cx('album-group', `album-group--${group.id}`)} key={group.id}>
+            <h4 className="album-group__title handwritten" id={`${id}-${group.id}`}>{group.title}</h4>
+            <PhotoAlbum photos={group.photos} label={`${title}: ${group.title}`} {...albumProps} />
+          </div>
+        ))
+      ) : (
+        <PhotoAlbum photos={photos} label={title} {...albumProps} />
+      )}
       {children}
       {link && (
         <p className="album-set__link">

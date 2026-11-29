@@ -1,7 +1,7 @@
 import { pages } from '../data/pages.js';
 import { profile } from '../data/profile.js';
 import { cabinetIntro, campus, littleCuriosities, music, pursuits, reading, travels } from '../data/cabinet.js';
-import { albumPhotos, albums, photos } from '../data/photos.js';
+import { albumById, albumPhotos, albums, photos } from '../data/photos.js';
 import { caseStudyPath, projects } from '../data/projects.js';
 import { books as libraryBooks } from '../data/library.js';
 import { ChapterHead, SectionHeader } from '../components/content/Headings.jsx';
@@ -267,9 +267,9 @@ export default function Beyond() {
           id="album-zeta-tau-alpha"
           title="Zeta Tau Alpha"
           photos={albumPhotos('zeta-tau-alpha')}
+          groups={albumById('zeta-tau-alpha').groups}
           className="album-set--zta"
-          sizes={(index) => (index === 0 ? '(max-width: 47.99em) 92vw, 34rem' : '(max-width: 47.99em) 90vw, 16rem')}
-          decorations={{ 1: <Marginalia art="fern" sizes="7rem" className="album__fern" /> }}
+          sizes="(max-width: 47.99em) 90vw, 32rem"
         />
       </section>
 

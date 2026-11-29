@@ -93,20 +93,25 @@ export default function Experience() {
               </div>
               <Marginalia art="ribbon" className="record__ribbon" />
             </div>
-            {grc.outreach && grc.outreach.photos.some((id) => photos[id]) && (
-              <aside className="outreach" aria-labelledby="outreach-title">
-                <div className="outreach__note">
-                  <h4 className="outreach__title" id="outreach-title">{grc.outreach.title}</h4>
-                  <p>{grc.outreach.text}</p>
-                </div>
-                <PhotoAlbum
-                  photos={grc.outreach.photos.map((id) => photos[id]).filter(Boolean)}
-                  label={grc.outreach.title}
-                  className="album--outreach"
-                  sizes={(index) => (index === 0 ? '(max-width: 47.99em) 80vw, 15rem' : '(max-width: 47.99em) 80vw, 17rem')}
-                />
-              </aside>
-            )}
+            {grc.supplements
+              ?.map((note) => ({ ...note, shots: note.photos.map((id) => photos[id]).filter(Boolean) }))
+              .filter((note) => note.shots.length > 0)
+              .map((note) => (
+                <aside className={`outreach outreach--${note.id}`} key={note.id} aria-labelledby={`${note.id}-title`}>
+                  <div className="outreach__note">
+                    <h4 className="outreach__title" id={`${note.id}-title`}>{note.title}</h4>
+                    {note.text.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                  <PhotoAlbum
+                    photos={note.shots}
+                    label={note.title}
+                    className="album--outreach"
+                    sizes={(index) => (index === 0 ? '(max-width: 47.99em) 80vw, 15rem' : '(max-width: 47.99em) 80vw, 17rem')}
+                  />
+                </aside>
+              ))}
           </article>
 
           {otherPositions.map((position) => (
@@ -163,6 +168,7 @@ export default function Experience() {
               <When start={role.start} end={role.end} />
               <div className="record__body">
                 {role.strengths ? (
+                  <div className={photos[role.photo] ? 'record__pair' : undefined}>
                   <div className="record__sheet record__sheet--clipped paper-sheet">
                     <Marginalia art="clip" sizes="4.25rem" className="record__clip" />
                     <h3 className="record__title" id={`${role.id}-title`}>{role.title}</h3>
@@ -173,6 +179,15 @@ export default function Experience() {
                         <li key={strength}>{strength}</li>
                       ))}
                     </ul>
+                  </div>
+                  {photos[role.photo] && (
+                    <PhotoAlbum
+                      photos={[photos[role.photo]]}
+                      label={`${role.organisation}: ${role.title}`}
+                      className="album--single record__photo"
+                      sizes="(max-width: 47.99em) 85vw, 19rem"
+                    />
+                  )}
                   </div>
                 ) : (
                   <>
@@ -205,7 +220,14 @@ export default function Experience() {
         </ul>
         {memberships.filter((membership) => photos[membership.photo]).map((membership) => (
           <aside className="xp-memberships__keepsake" key={membership.id} aria-label={`${membership.name}: a photograph`}>
-            <PhotoAlbum photos={[photos[membership.photo]]} label={membership.name} className="album--single" sizes="(max-width: 47.99em) 85vw, 20rem" />
+            <PhotoAlbum photos={[photos[membership.photo]]} label={membership.name} className={`album--single${membership.philanthropy ? " album--title-only" : ""}`} sizes="(max-width: 47.99em) 85vw, 20rem" />
+            {membership.philanthropy && (
+              <dl className="philanthropy paper-sheet">
+                <dt className="philanthropy__event">{membership.philanthropy.event}</dt>
+                <dd className="philanthropy__figure">{membership.philanthropy.figure}</dd>
+                <dd className="philanthropy__text">{membership.philanthropy.text}</dd>
+              </dl>
+            )}
             <p className="xp-memberships__album">
               <ChapterLink to="/beyond/#album-zeta-tau-alpha">More in the Cabinet of Curiosities</ChapterLink>
             </p>
